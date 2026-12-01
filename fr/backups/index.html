@@ -1246,6 +1246,56 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#secrets-encrypted-at-rest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Secrets chiffrés au repos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Secrets chiffrés au repos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#moving-an-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Déplacer une installation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-the-key-file-is-damaged" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quand le fichier de clé est abîmé
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rotating-the-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changer de clé
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#restore-a-backup" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2503,6 +2553,8 @@
       
         
       
+        
+      
     
     
     
@@ -2722,11 +2774,41 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../administration/automations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Automations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
         
           
+        
+      
         
       
         
@@ -2748,7 +2830,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2770,14 +2852,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_7" id="__nav_6_7_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2787,6 +2869,34 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/playback-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Écrire un client de lecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
               
             
               
@@ -3208,6 +3318,56 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#secrets-encrypted-at-rest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Secrets chiffrés au repos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Secrets chiffrés au repos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#moving-an-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Déplacer une installation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-the-key-file-is-damaged" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quand le fichier de clé est abîmé
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rotating-the-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changer de clé
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#restore-a-backup" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3350,6 +3510,49 @@ vide toujours ces tables.</p>
 de données et une courte description avec son empreinte (SHA256) et sa
 version de schéma.</p>
 </details>
+<h2 id="secrets-encrypted-at-rest">Secrets chiffrés au repos<a class="headerlink" href="#secrets-encrypted-at-rest" title="Permanent link">¶</a></h2>
+<p>Les identifiants qu'Evey doit relire sont stockés chiffrés dans la base de
+données : les clés d'API des métadonnées et des sous-titres, le mot de passe
+SMTP, le secret client SSO, la clé privée des notifications push (VAPID), les
+champs secrets des réglages d'un plugin, la clé de la destination réseau local
+d'un plugin, et le secret de signature et les en-têtes personnalisés de chaque
+webhook. Les mots de passe des comptes, les clés d'API, les sessions et les
+liens de réinitialisation n'y figurent pas : la base n'en garde qu'une empreinte.</p>
+<p>La clé maîtresse est le fichier <code>./evey-data/keys/secrets.key</code> (dans le
+conteneur <code>/data/keys/secrets.key</code>, ou le chemin de <code>EVEY_SECRETS_KEY_FILE</code>).
+Evey le crée au premier démarrage, lisible par le serveur seul. Il n'est jamais
+écrit dans la base de données, donc jamais dans une sauvegarde, et aucun bac à
+sable de plugin ne peut le lire.</p>
+<ul>
+<li><strong>Ce que cela protège :</strong> un dump de la base ou un fichier de sauvegarde seul.
+  Copié, divulgué ou restauré ailleurs, il ne contient aucun identifiant
+  utilisable.</li>
+<li><strong>Ce que cela ne protège pas :</strong> quiconque accède à la machine, ou possède une
+  copie complète de <code>./evey-data</code> avec son dossier <code>keys</code>, a la clé à côté des
+  données. Protégez ce dossier comme les mots de passe qu'il garde.</li>
+</ul>
+<h3 id="moving-an-installation">Déplacer une installation<a class="headerlink" href="#moving-an-installation" title="Permanent link">¶</a></h3>
+<p>Copiez <code>keys/secrets.key</code> avec la sauvegarde (une copie de tout le dossier
+<code>./evey-data</code> l'inclut). Restaurée sans sa clé, la base fonctionne, mais chaque
+secret chiffré se lit comme vide : le panneau d'administration marque chacun
+<strong>À ressaisir</strong> et le tableau de bord les liste. Une valeur ressaisie est
+stockée avec la clé en place ; remettre l'ancien fichier de clé les rend toutes
+lisibles à nouveau.</p>
+<h3 id="when-the-key-file-is-damaged">Quand le fichier de clé est abîmé<a class="headerlink" href="#when-the-key-file-is-damaged" title="Permanent link">¶</a></h3>
+<p>Un <code>secrets.key</code> présent mais illisible n'est jamais écrasé. Le serveur démarre,
+le tableau de bord indique que la clé est illisible, et chaque enregistrement
+d'un secret est refusé tant que le fichier n'est pas réparé : un secret n'est
+jamais stocké en clair. Un fichier absent est remplacé par une nouvelle clé, et
+les valeurs chiffrées avec l'ancienne sont à ressaisir.</p>
+<h3 id="rotating-the-key">Changer de clé<a class="headerlink" href="#rotating-the-key" title="Permanent link">¶</a></h3>
+<p>Le fichier contient une clé par ligne, <code>id:clé</code> (la clé en base64), la première
+ligne étant celle qui chiffre les nouveaux secrets. Pour changer de clé, arrêtez
+le serveur, ajoutez une nouvelle première ligne en gardant l'ancienne en
+dessous, puis démarrez-le : à chaque démarrage, Evey rechiffre chaque secret
+avec la première clé. Quand le tableau de bord n'a plus rien à ressaisir,
+l'ancienne ligne peut partir.</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">printf</span><span class="w"> </span><span class="s1">'%s:%s\n'</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>openssl<span class="w"> </span>rand<span class="w"> </span>-hex<span class="w"> </span><span class="m">4</span><span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>openssl<span class="w"> </span>rand<span class="w"> </span>-base64<span class="w"> </span><span class="m">32</span><span class="k">)</span><span class="s2">"</span>
+</span></code></pre></div>
 <h2 id="restore-a-backup">Restaurer une sauvegarde<a class="headerlink" href="#restore-a-backup" title="Permanent link">¶</a></h2>
 <p><strong>Administration → Sauvegarde BDD et restauration</strong> liste les sauvegardes.
 Restaurez-en une depuis la liste, ou envoyez un fichier avec <strong>Restaurer
@@ -3368,8 +3571,8 @@ de secours faites avant une mise à jour (<code>pre-migration-*.sql.gz</code>), 
 sauvegardes <code>.tar.gz</code> de ce panneau : voir <a href="../runbooks/recovery/">Récupération</a>.</p>
 <h2 id="updating-evey">Mettre à jour Evey<a class="headerlink" href="#updating-evey" title="Permanent link">¶</a></h2>
 <p>Dans le dossier qui contient votre fichier compose :</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>pull<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>logs<span class="w"> </span>-f<span class="w"> </span>evey
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>pull<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>logs<span class="w"> </span>-f<span class="w"> </span>evey
 </span></code></pre></div>
 <p>C'est toute la mise à jour.</p>
 <ul>

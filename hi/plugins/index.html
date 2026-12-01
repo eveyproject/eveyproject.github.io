@@ -2389,6 +2389,8 @@
       
         
       
+        
+      
     
     
     
@@ -2569,6 +2571,28 @@
     <span class="md-ellipsis">
       
         मेटाडेटा प्लगइन
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#give-a-plugin-access-to-a-server-of-your-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        प्लगइन को अपने नेटवर्क के किसी सर्वर तक पहुँच दें
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#import-watch-history-from-jellyfin-or-plex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jellyfin या Plex से देखने का इतिहास आयात करें
       
     </span>
   </a>
@@ -2763,11 +2787,41 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../administration/automations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Automations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
         
           
+        
+      
         
       
         
@@ -2792,7 +2846,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2814,14 +2868,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_7" id="__nav_6_7_label" tabindex="">
+              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2831,6 +2885,34 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/playback-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    प्लेबैक क्लाइंट लिखना
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
               
             
               
@@ -3302,6 +3384,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#give-a-plugin-access-to-a-server-of-your-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        प्लगइन को अपने नेटवर्क के किसी सर्वर तक पहुँच दें
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#import-watch-history-from-jellyfin-or-plex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jellyfin या Plex से देखने का इतिहास आयात करें
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-a-plugin-can-do-on-your-host" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3412,6 +3516,12 @@
 <td>प्लगइन</td>
 <td>संभावित डुप्लिकेट और नंबर वाली फ़िल्म शृंखला में छूटी फ़िल्मों की सूची देता है। यह लाइब्रेरी को पढ़ता है और किसी फ़ाइल को कभी नहीं छूता।</td>
 <td><a href="https://github.com/eveyproject/evey-plugin-librarian">evey-plugin-librarian</a></td>
+</tr>
+<tr>
+<td>Switcher</td>
+<td>प्लगइन</td>
+<td>किसी Jellyfin या Plex सर्वर के उपयोगकर्ताओं ने जो देखा, और बाकी जो आप चुनें, उसे एक सर्वर से या कई से लाता है (<a href="#import-watch-history-from-jellyfin-or-plex">नीचे</a>)।</td>
+<td><a href="https://github.com/eveyproject/evey-plugin-switcher">evey-plugin-switcher</a></td>
 </tr>
 <tr>
 <td>CShell</td>
@@ -3534,8 +3644,7 @@ API से पूछती है और सिर्फ़ रिपॉज़�
 हर पते के लिए घंटे में 60 रिक्वेस्ट मिलती हैं: हर फ़ॉलो किए गए प्लगइन के लिए
 घंटे में एक; कोटा ख़त्म होने पर जाँच अगली बार तक रुक जाती है।</p>
 <h2 id="manage-the-installed-plugins">इंस्टॉल किए गए प्लगइन संभालें<a class="headerlink" href="#manage-the-installed-plugins" title="Permanent link">¶</a></h2>
-<p>हर कार्ड प्लगइन की स्थिति (<strong>सक्षम</strong> या <strong>अक्षम</strong>) दिखाता है और ये विकल्प देता
-है:</p>
+<p>हर कार्ड प्लगइन की स्थिति (<strong>सक्षम</strong> या <strong>अक्षम</strong>) दिखाता है और नीचे के विकल्प देता है। <strong>पुराना API</strong> बैज तब दिखता है जब चल रहे प्लगइन ने शुरू होने के बाद प्लगइन API का कोई पुराना (deprecated) फ़ील्ड भेजा हो: वह पहले की तरह काम करता है, और उसका tooltip फ़ील्ड और उसका विकल्प बताता है। प्लगइन अपडेट करें, या उसके लेखक से मौजूदा फ़ील्ड इस्तेमाल करने को कहें।</p>
 <table>
 <thead>
 <tr>
@@ -3643,12 +3752,228 @@ TMDB से आते हैं। प्लगइन का टेक्स्�
 करने पर हट जाता है।</p>
 <p>सीज़न और एपिसोड TMDB का टेक्स्ट रखते हैं, और खोज अब भी TMDB के टाइटल से
 मिलान करती है।</p>
+<h2 id="give-a-plugin-access-to-a-server-of-your-network">प्लगइन को अपने नेटवर्क के किसी सर्वर तक पहुँच दें<a class="headerlink" href="#give-a-plugin-access-to-a-server-of-your-network" title="Permanent link">¶</a></h2>
+<p><code>network.lan</code> अनुमति वाला प्लगइन आपके अपने नेटवर्क के उन सर्वरों से बात कर सकता
+है जिन तक आप उसे पहुँच दें: कोई Jellyfin, कोई Plex, कोई NAS, एक या कई। उसका
+manifest किसी सर्वर का नाम नहीं लेता: इंस्टॉल के बाद, प्लगइन के पेज पर <strong>आपके
+नेटवर्क का सर्वर</strong> में आप हर एक को जोड़ते हैं, और जब तक आप नहीं जोड़ते, प्लगइन
+किसी तक नहीं पहुँचता। प्लगइन को किसी सर्वर का पता या उसकी कुंजी कभी पता नहीं
+चलती; वह Evey सर्वर से अपने किसी सर्वर पर एक पाथ माँगता है, और बाकी Evey जोड़ता
+है।</p>
+<p>हर सर्वर का अपना कार्ड होता है, उसके नाम, प्रकार और पते के साथ: <strong>सर्वर जोड़ें</strong>
+नीचे वाला फ़ॉर्म खोलता है, दो और फ़ील्ड के साथ। <strong>लेबल</strong> उसके लिए आपका अपना नाम
+है ("बैठक का Jellyfin"), ज़रूरी और प्लगइन के लिए अनोखा। <strong>सर्वर का प्रकार</strong>
+(<em>अपने आप पता लगाएँ</em>, <em>Jellyfin</em>, <em>Plex</em>) प्लगइन को बताता है कि वह किससे बात कर
+रहा है; कोई प्रकार चुनने पर कुंजी भेजने का तरीका भी पहले से चुन लिया जाता है।
+<em>अपने आप पता लगाएँ</em> पर छोड़ने से प्लगइन खुद पता लगा लेता है।</p>
+<ol>
+<li><strong>सर्वर का पता लिखें</strong> <strong>सर्वर का पता</strong> में, scheme, होस्ट और पोर्ट, बिना
+   पाथ के: <code>http://192.168.1.10:8096</code>, <code>https://192.168.1.10:8920</code>, या उसी
+   Docker नेटवर्क के किसी container का नाम, <code>http://jellyfin:8096</code>। <strong>जाँचें</strong>
+   उससे जुड़ता है और दिखाता है कि Evey को क्या मिला।</li>
+<li><strong>पते की पुष्टि करें</strong> (<strong>यह पता मेरा सर्वर है</strong>)। जाँच वह IP पता दिखाती है
+   जिस पर नाम हल होता है। Evey उसी पते से जुड़ता है और किसी और से नहीं: अगर बाद
+   में नाम कहीं और इशारा करे (नई DHCP lease, बदली हुई DNS एंट्री), तो प्लगइन के
+   अनुरोध अस्वीकार किए जाते हैं और कार्ड बताता है कि पता बदल गया है, जब तक आप
+   नए पते की पुष्टि नहीं करते। जिस Docker नेटवर्क में Evey है, उसके किसी container
+   का नाम (container का अपना नाम, नेटवर्क alias नहीं) अपवाद है: container का पता
+   हर restart पर बदलता है, इसलिए Evey हर request पर उसी container को फिर से
+   पहचानता है और सिर्फ़ उसी से जुड़ता है; पुष्टि करने के लिए कोई पता नहीं होता।
+   बिना बिंदु वाला कोई और नाम बाकी नामों की तरह पुष्टि किया जाता है।</li>
+<li><strong>HTTPS पर, प्रमाणपत्र की पुष्टि करें।</strong> जाँच प्रमाणपत्र की सार्वजनिक कुंजी
+   का SHA-256 फ़िंगरप्रिंट, उसके विषय और समाप्ति के साथ दिखाती है। इसे अपने
+   सर्वर के प्रमाणपत्र से मिलाएँ। पुष्टि करने के बाद Evey वही कुंजी स्वीकार करता
+   है और कोई दूसरी नहीं। इसी से self-signed प्रमाणपत्र, या <code>*.plex.direct</code> के
+   लिए Plex का प्रमाणपत्र, काम करता है: इनमें से किसी को भी उस तरह जाँचा नहीं
+   जा सकता जैसे किसी सार्वजनिक साइट के प्रमाणपत्र को, इसलिए आपकी पुष्टि की हुई
+   कुंजी ही जाँच है। जिस सर्वर को नई कुंजी मिलती है (दोबारा इंस्टॉल, नई कुंजी
+   के साथ नवीनीकृत प्रमाणपत्र) उसे तब तक अस्वीकार किया जाता है जब तक आप नए
+   फ़िंगरप्रिंट की पुष्टि नहीं करते। सादा HTTP चेतावनी के साथ अनुमत है: तब कुंजी
+   और डेटा आपके नेटवर्क पर बिना एन्क्रिप्शन के जाते हैं।</li>
+<li>
+<p><strong>कुंजी दें और बताएँ कि वह कैसे भेजी जाती है।</strong> <strong>सर्वर का प्रकार</strong> में अपना
+   सर्वर चुनें, कुंजी <strong>कुंजी</strong> में चिपकाएँ, फिर <strong>पहुँच दें</strong>। किसी दूसरे सर्वर के
+   लिए <strong>कस्टम</strong> चुनें: <strong>कुंजी कैसे भेजी जाती है</strong> में <strong>एक हेडर में</strong> या <strong>एक
+   क्वेरी पैरामीटर में</strong> लें, उसका नाम <strong>हेडर या पैरामीटर का नाम</strong> में लिखें और,
+   जब सर्वर अकेली कुंजी से ज़्यादा चाहता है, पूरा मान <strong>भेजा जाने वाला मान</strong> में
+   लिखें, जहाँ कुंजी जाती है वहाँ एक बार <code>{key}</code> के साथ। प्लगइन का README बताता
+   है कि उसे क्या चाहिए; दो आम सर्वरों के लिए:</p>
+<table>
+<thead>
+<tr>
+<th>सर्वर का प्रकार</th>
+<th>किस रूप में भेजी जाती है</th>
+<th>कुंजी</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jellyfin (Authorization हेडर)</td>
+<td>हेडर <code>Authorization: MediaBrowser Token="&lt;कुंजी&gt;"</code></td>
+<td>Jellyfin के <strong>Dashboard &gt; API Keys</strong> से एक API कुंजी।</td>
+</tr>
+<tr>
+<td>Jellyfin (ApiKey क्वेरी पैरामीटर, विकल्प)</td>
+<td>क्वेरी पैरामीटर <code>ApiKey</code></td>
+<td>वही Jellyfin API कुंजी। सिर्फ़ तब जब हेडर Jellyfin तक नहीं पहुँचता (नीचे देखें)।</td>
+</tr>
+<tr>
+<td>Plex (X-Plex-Token)</td>
+<td>क्वेरी पैरामीटर <code>X-Plex-Token</code></td>
+<td>सर्वर के मालिक का token।</td>
+</tr>
+</tbody>
+</table>
+<p>कुंजी Evey सर्वर पर सहेजी जाती है, फिर कभी नहीं दिखाई जाती, और सिर्फ़ उसी
+सर्वर को भेजी जाती है: एक सर्वर की कुंजी कभी दूसरे के लिए नहीं खुलती।
+<strong>बदलें</strong> अनुमति को संपादित करता है; पता बदलने पर कुंजी हट जाती है: उसे फिर से
+लिखें।</p>
+</li>
+</ol>
+<p>प्लगइन को वही मिलता है जो वह सर्वर जवाब देता है, और प्लगइन उसे अपने widget में
+उन लोगों को दिखा सकता है जो व्यवस्थापक नहीं हैं। सर्वर सिर्फ़ उसी प्लगइन को दें
+जिस पर आप उस कुंजी से पढ़ी जा सकने वाली चीज़ों के लिए भरोसा करते हैं।</p>
+<p><strong>रद्द करें</strong> उस सर्वर को तुरंत हटा देता है, उसकी सहेजी गई कुंजी, उसके
+उपयोगकर्ताओं के मिलान और उसके पिछले आयात की रिपोर्ट के साथ; प्लगइन के बाकी सर्वर
+जैसे हैं वैसे रहते हैं। प्लगइन का कोई अपडेट जो कोई अनुमति जोड़ता या हटाता है, वह
+उसके हर सर्वर को हटा देता है, और नई अनुमतियाँ पढ़ने के बाद आप उन्हें फिर से देते
+हैं। हर अनुमति, बदलाव और रद्दीकरण audit log में
+लिखा जाता है, कुंजी के बिना।</p>
+<h2 id="import-watch-history-from-jellyfin-or-plex">Jellyfin या Plex से देखने का इतिहास आयात करें<a class="headerlink" href="#import-watch-history-from-jellyfin-or-plex" title="Permanent link">¶</a></h2>
+<p>Switcher प्लगइन पढ़ता है कि किसी Jellyfin या Plex सर्वर के हर उपयोगकर्ता ने क्या
+देखा, और Evey आपके चुने हुए प्रोफ़ाइलों में वही फ़िल्में और एपिसोड चिह्नित करता
+है: देखा गया या नहीं, प्लेबैक कहाँ रुका, कितनी बार, और कब। वह कई सर्वर साथ-साथ
+रख सकता है, जैसे एक Jellyfin और एक Plex: हर एक का अपना मिलान, अपना सिमुलेशन और
+अपनी रिपोर्ट होती है, प्लगइन के पेज पर उसके कार्ड में।</p>
+<p><strong>आयात क्या कॉपी करता है।</strong> देखने का इतिहास, हमेशा। और, सिर्फ़ तब जब आप किसी
+उपयोगकर्ता के लिए उन्हें चेक करें: ऑडियो और सबटाइटल भाषाएँ, पसंदीदा, पसंद और
+नापसंद, प्लेलिस्ट, तस्वीर, अभिभावक सीमाएँ, और लाइब्रेरी पहुँच।</p>
+<p><strong>वह किसे कभी नहीं छूता।</strong> Evey के शीर्षक और उनकी पहचान, जो कुछ पहले से देखा
+हुआ है (आयात कभी भी कुछ अनदेखा नहीं करता), पासवर्ड, और स्रोत सर्वर, जिसे सिर्फ़
+पढ़ा जाता है।</p>
+<ol>
+<li><strong>Switcher इंस्टॉल करें</strong>
+   <a href="#official-plugins">आधिकारिक प्लगइन</a> से। यह <code>network.lan</code> और
+   <code>history.import</code> माँगता है।</li>
+<li><strong>उसे अपने सर्वर दें</strong>, जैसा <a href="#give-a-plugin-access-to-a-server-of-your-network">ऊपर</a> बताया गया है,
+   हर सर्वर के लिए एक कार्ड।</li>
+<li><strong>उपयोगकर्ताओं का मिलान करें।</strong> एडमिन में प्लगइन का अपना पेज खोलें, उसके
+   कार्ड पर दिए लिंक से, और जिस सर्वर से आयात करना है उसका कार्ड। <strong>उपयोगकर्ता
+   लोड करें</strong> उस सर्वर के उपयोगकर्ता दिखाता है। हर
+   एक के लिए वह <strong>Evey उपयोगकर्ता</strong> और वह <strong>प्रोफ़ाइल</strong> चुनें जिसमें उसका इतिहास
+   जाएगा, फिर मिलान सहेजें। <strong>आयात न करें</strong> पर छोड़ा गया स्रोत उपयोगकर्ता छोड़
+   दिया जाता है: उसका कुछ भी नहीं लिखा जाता।
+   सूची में हर उपयोगकर्ता की तस्वीर और भाषा सेटिंग्स भी दिखती हैं, जब स्रोत के पास हों। जब किसी स्रोत उपयोगकर्ता का नाम ठीक एक Evey उपयोगकर्ता का हो, तो वह उपयोगकर्ता सुझाया जाता है, उसी नाम की उसकी प्रोफ़ाइल के साथ, वरना उसकी डिफ़ॉल्ट प्रोफ़ाइल के साथ: जब तक आप सहेजते नहीं, कुछ नहीं रखा जाता।</li>
+<li><strong>सिमुलेट करें।</strong> प्लगइन हर मिलाए गए उपयोगकर्ता का इतिहास पृष्ठभूमि में, एक
+   के बाद एक पढ़ता है, और Evey हिसाब लगाता है कि आयात क्या बदलेगा, अभी कुछ लिखे
+   बिना। प्लगइन के लिए एक समय में एक ही सिमुलेशन चलता है: अगले सर्वर वाला उसके
+   खत्म होने तक रुकता है। तब दो सर्वरों के पूर्वावलोकन साथ-साथ इंतज़ार कर सकते हैं,
+   हर एक अलग से लागू किया जाता है।</li>
+<li><strong>पूर्वावलोकन देखें।</strong> हर उपयोगकर्ता के लिए: पहली बार देखे गए के रूप में
+   चिह्नित मीडिया, जोड़ी गई फिर से शुरू करने की स्थितियाँ, Evey की वे स्थितियाँ
+   जिन्हें आयात बदल देगा (अलग से दिखाई जाती हैं: स्रोत की नई स्थिति Evey की
+   पुरानी स्थिति पर भारी पड़ती है), Evey की वे स्थितियाँ जो नई होने के कारण रखी
+   जाती हैं, उन शीर्षकों पर बढ़ी हुई प्ले गिनतियाँ जिन्हें Evey पहले से देखा हुआ
+   मानता था, अपडेट की गई आखिरी बार देखने की तारीखें, और न मिले मीडिया। किसी
+   उपयोगकर्ता को इस आयात से बाहर रखने के लिए उसे बाहर करें। नीचे वे श्रेणियाँ
+   आती हैं जिन्हें आप जोड़ सकते हैं, हर एक अनचेक छोड़े गए बॉक्स के साथ, और सिर्फ़
+   तब दिखाई जाती हैं जब करने को कुछ हो:</li>
+<li><strong>भाषाएँ</strong>, जब स्रोत की ऑडियो या सबटाइटल भाषा प्रोफ़ाइल की भाषा से अलग हो।</li>
+<li><strong>पसंदीदा</strong>: नए वाले; कोई पसंदीदा कभी हटाया नहीं जाता।</li>
+<li><strong>पसंद</strong>: सिर्फ़ वहाँ लगाई जाती है जहाँ प्रोफ़ाइल की कोई राय नहीं है; Evey
+     में कोई दूसरी राय रखी जाती है।</li>
+<li><strong>प्लेलिस्ट</strong>, प्रोफ़ाइल पर नाम से: मिले मीडिया के साथ, स्रोत के क्रम में,
+     एक नई बनाई जाती है; जो पहले से है उसमें वे मीडिया जोड़े जाते हैं जो उसमें
+     नहीं हैं। उस नाम की स्मार्ट प्लेलिस्ट को छुआ नहीं जाता।</li>
+<li><strong>तस्वीर</strong>: स्रोत की तस्वीर प्रोफ़ाइल की तस्वीर की जगह लेती है।</li>
+<li><strong>अभिभावक सीमाएँ</strong>: स्रोत की आयु सीमा और ब्लॉक किए गए टैग प्रोफ़ाइल वालों
+     की जगह लेते हैं, अभिभावक नियंत्रण चालू करके। PIN और बच्चों की प्रोफ़ाइल
+     वाला निशान कभी नहीं बदले जाते: जो प्रोफ़ाइल बच्चों की प्रोफ़ाइल नहीं है,
+     उस पर सीमा तभी लागू होती है जब उसका PIN हो।</li>
+<li><strong>लाइब्रेरी पहुँच</strong>: Evey उपयोगकर्ता के लिए, यानी उसकी हर प्रोफ़ाइल के लिए।
+     स्रोत की लाइब्रेरी आपकी लाइब्रेरी से नाम से मिलाई जाती हैं, वरना उनके
+     फ़ोल्डर के नाम से; जिसका कोई जोड़ीदार नहीं, वह दिखाई जाती है। जब एक ही Evey
+     उपयोगकर्ता से मिलाए गए दो स्रोत उपयोगकर्ता अलग-अलग लाइब्रेरी देखते हैं, तो
+     यह पेश नहीं किया जाता।</li>
+<li><strong>लागू करें।</strong> Evey बाहर न किए गए उपयोगकर्ताओं के लिए ठीक वही लिखता है जो
+   पूर्वावलोकन ने दिखाया, और वे श्रेणियाँ जो आपने चेक कीं: भाषाएँ प्रोफ़ाइल
+   सेटिंग्स में और उसमें जिससे Evey ऑडियो और सबटाइटल ट्रैक चुनता है, बाकी ऊपर
+   बताए अनुसार। एक पूर्वावलोकन एक घंटे तक लागू किया जा सकता है। वह मना हो जाता
+   है जब सिमुलेशन के बाद किसी प्रोफ़ाइल ने उसका कोई मीडिया चलाया हो, जब कोई
+   प्रोफ़ाइल, उपयोगकर्ता या प्लेलिस्ट जिसमें लागू करना लिखता है बदल गई हो, या जब
+   किसी शामिल उपयोगकर्ता का मिलान बदल गया हो: फिर से सिमुलेट करें, नया
+   पूर्वावलोकन मौजूदा स्थिति से शुरू होता है। इस बीच आपके लगाए पसंदीदा या पसंद
+   बस रखे जाते हैं। <strong>Discard</strong> कुछ भी लिखे बिना पूर्वावलोकन हटा देता है।</li>
+<li><strong>रिपोर्ट पढ़ें</strong> लागू किए गए आयात की: यह कब और किसने लागू किया, फिर हर
+   शामिल उपयोगकर्ता के लिए एक वाक्य कि उसे क्या मिला (देखे गए बने शीर्षक, जोड़े
+   या बदले गए फिर से शुरू करने के बिंदु, बढ़ी हुई प्ले गिनतियाँ, और लिखी गई
+   वैकल्पिक श्रेणियाँ, जैसे जोड़े गए पसंदीदा या बनाई गई प्लेलिस्ट), यह याद
+   दिलाना कि कुछ भी अचिह्नित नहीं हुआ, और मिले रिकॉर्ड, जो लिखे गए, पहले से
+   अद्यतन और Evey में न मिले में बँटे हैं। नीचे न मिले मीडिया (पहले वाले, उनके
+   शीर्षक और साल के साथ), बिना मिलान वाले उपयोगकर्ता, और वे त्रुटियाँ जो किसी
+   स्रोत उपयोगकर्ता को मिलीं, दिखाई जाती हैं।</li>
+</ol>
+<p>इसे फिर से चलाना सुरक्षित है: आयात देखी गई चीज़ को कभी अचिह्नित नहीं करता,
+प्ले की गिनती कभी कम नहीं करता, और किसी ज़्यादा हाल की तारीख को कभी नहीं बदलता,
+इसलिए दूसरी बार चलाने से वह कुछ नहीं बदलता जो पहली बार हो चुका है, और उसके
+बाद जो देखा गया वह जुड़ जाता है।</p>
+<p><strong>मीडिया कैसे ढूँढे जाते हैं।</strong> पहले उनकी फ़ाइल से: लाइब्रेरी के अंदर फ़ाइल का
+path, फिर उसका नाम और आकार। इस तरह मिली फ़ाइल फ़ैसला करती है, तब भी जब स्रोत की
+id किसी दूसरे शीर्षक की ओर इशारा करें, और Evey का अपना मिलान कभी नहीं बदला जाता।
+फ़ाइल न हो तो उनकी id से (TMDB, IMDb, TVDB), जैसा स्रोत सर्वर उन्हें जानता है,
+फिर शीर्षक और वर्ष से (जिस फ़िल्म का वर्ष स्रोत नहीं जानता, वह सिर्फ़ अपनी id से
+ढूँढी जाती है)। एपिसोड उसकी फ़ाइल से ढूँढा जाता है, वरना उसकी सीरीज़ के ज़रिए,
+फिर उसके सीज़न और नंबर से। जो मीडिया आपकी दो लाइब्रेरी में है, वह
+दोनों में चिह्नित होता है। जो मीडिया Evey नहीं ढूँढ पाता, वह रिपोर्ट में
+सूचीबद्ध होता है और उसके लिए कुछ नहीं लिखा जाता: Evey में उसका मिलान जाँचें,
+फिर आयात फिर से चलाएँ।</p>
+<p><strong>हर स्रोत क्या दे सकता है।</strong> दोनों में से कोई सर्वर ईमेल पता नहीं देता, इसलिए सुझाव सिर्फ़ नाम से होता है। भाषाएँ उस दो अक्षर वाले कोड में आती हैं जो Evey रखता है; जो भाषा स्रोत ने सेट नहीं की, या जिसे Evey नहीं जानता, वह नहीं दिखाई जाती।</p>
+<ul>
+<li><strong>Plex.</strong> प्लगइन सिर्फ़ आपके सर्वर से बात करता है, plex.tv से कभी नहीं, मालिक
+  के token के साथ। सर्वर के मालिक के लिए वह पूरी स्थिति पढ़ता है: देखा गया,
+  रिज़्यूम की स्थिति, प्ले की गिनती और तारीखें। दूसरे खातों (managed users, वे
+  दोस्त जिन्होंने सर्वर पर चलाया) के लिए Plex अपने इतिहास में सिर्फ़ वे प्ले
+  रखता है जो अंत तक गए: वे देखे गए के रूप में आते हैं, अपनी गिनती और तारीख के
+  साथ, पर रिज़्यूम की स्थिति के बिना, और जो चीज़ बिना चलाए हाथ से देखी गई चिह्नित
+  की गई, वह छूट जाती है। अगर Plex का <strong>Secure connections</strong> <strong>Required</strong> पर
+  है, तो <code>https</code> पता इस्तेमाल करें: सादा <code>http</code> अस्वीकार किया जाता है।
+  जो सर्वर किसी Plex खाते से नहीं जुड़ा है, उसके लिए भी टोकन दें: ऐसा सर्वर
+  बिना टोकन के सिर्फ़ उन नेटवर्क को जवाब देता है जिन्हें वह लोकल मानता है, और
+  Docker में यह सिर्फ़ उसके पहले नेटवर्क का सबनेट है, इसलिए किसी दूसरे Docker
+  नेटवर्क से आए अनुरोध को <em>401</em> मिलता है।
+  plex.tv पर रखी तस्वीर, जो Plex से जुड़े खाते में आम बात है, नहीं दिखाई जाती: प्लगइन इंटरनेट तक नहीं पहुँचता।
+  सर्वर अपने कोई पसंदीदा नहीं रखता, इसलिए कोई नहीं आता; प्लेलिस्ट मालिक की होती
+  हैं, 8 और उससे ऊपर की रेटिंग पसंद है और 2 तक की रेटिंग नापसंद; किसी खाते की
+  अभिभावक सीमाएँ और लाइब्रेरी पहुँच plex.tv पर होती हैं, इसलिए उनमें से कुछ भी
+  पेश नहीं किया जाता।</li>
+<li><strong>Jellyfin.</strong> हर उपयोगकर्ता की पूरी स्थिति, उसकी तस्वीर, भाषा सेटिंग्स,
+  पसंदीदा, पसंद (पसंद या नापसंद के बिना कोई स्कोर पसंद नहीं गिना जाता),
+  प्लेलिस्ट, अभिभावक सीमाएँ और लाइब्रेरी पहुँच के साथ। <strong>Jellyfin (Authorization हेडर)</strong>
+  सर्वर प्रकार इस्तेमाल करें। Jellyfin 12 से <code>X-Emby-Token</code> और <code>api_key</code> डिफ़ॉल्ट
+  रूप से अस्वीकार किए जाते हैं। <strong>Jellyfin (ApiKey क्वेरी पैरामीटर, विकल्प)</strong>
+  सर्वर प्रकार भी काम करता है, पर वह कुंजी को URL में रखता है, जहाँ किसी प्रॉक्सी
+  के लॉग उसे रख सकते हैं: इसे सिर्फ़ तब चुनें जब हेडर Jellyfin तक नहीं पहुँचता,
+  किसी ऐसे रिवर्स प्रॉक्सी के पीछे जो <code>Authorization</code> को हटा देता है या बदल देता
+  है। Evey अपने आप कभी इस पर नहीं जाता: जब तक आप सर्वर प्रकार नहीं बदलते, <em>401</em>
+  <em>401</em> ही रहता है।</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Jellyfin एक खाली 503 लौटाता है</p>
+<p>जब Jellyfin का <strong>LAN networks</strong> भरा हो और रिमोट कनेक्शन बंद हों, तो Jellyfin
+उन नेटवर्क के बाहर के किसी भी क्लाइंट को एक खाली <code>503</code> से मना कर देता है, और
+Evey, अपने Docker नेटवर्क में, उनके बाहर है। Jellyfin के <strong>Dashboard &gt;
+Networking</strong> में Evey का Docker subnet <strong>LAN networks</strong> में जोड़ें, या रिमोट
+कनेक्शन की अनुमति दें। subnet यह दिखाता है:
+<code>docker network inspect &lt;network&gt; --format '{{(index .IPAM.Config 0).Subnet}}'</code>।</p>
+</div>
 <h2 id="what-a-plugin-can-do-on-your-host">प्लगइन आपके होस्ट पर क्या कर सकता है<a class="headerlink" href="#what-a-plugin-can-do-on-your-host" title="Permanent link">¶</a></h2>
 <p>उसका manifest कुछ भी कहे, प्लगइन:</p>
 <ul>
 <li>सिर्फ़ अपना फ़ोल्डर देखता है, सर्वर का डेटा या मीडिया फ़ाइलें नहीं;</li>
 <li>के पास सीधा नेटवर्क नहीं होता: <code>network</code> अनुमति वाला प्लगइन सिर्फ़ अपने बताए
-  होस्ट तक, सर्वर के ज़रिए, <code>GET</code> और <code>HEAD</code> से पहुँचता है;</li>
+  होस्ट तक, सर्वर के ज़रिए, <code>GET</code> और <code>HEAD</code> से पहुँचता है; <code>network.lan</code>
+  अनुमति वाला प्लगइन आपके नेटवर्क के उन सर्वरों तक पहुँचता है जो आपने उसे
+  दिए हैं, और किसी और तक नहीं;</li>
 <li>child process शुरू नहीं कर सकता, जब तक वह <code>subprocess</code> न बताए;</li>
 <li>ऊपर की संसाधन सीमाओं के अंदर चलता है, और जब होस्ट अनुमति दे, एक अलग
   उपयोगकर्ता के रूप में।</li>
@@ -3718,6 +4043,7 @@ runtimes: internal/adapters/driven/pluginrunner/runtime_availability.go - runtim
 cosign policy: internal/config/config.go - CosignPolicy, CosignPublicKey ; internal/adapters/driven/pluginrunner/cosign.go
 update, version higher, escalation, hash re-checked: internal/app/plugin/install.go - resolveExistingPlugin ; internal/app/plugin/update.go - ApplyUpdate ; internal/app/plugin/permissions.go - DiffPermissions ; i18n admin.plugin.update, admin.plugins.permissionEscalation.*
 card actions: i18n admin.plugin.enabled, disabled, config, logs, uninstall ; secrets masked: internal/domain/plugin/model.go - IsSecretConfigField ; internal/adapters/driving/grpcapi/admin_plugin.go
+deprecated API badge: frontend/apps/web/src/features/admin/PluginCard.tsx ; i18n admin.plugin.deprecatedApi, deprecatedApiHint ; internal/domain/plugin/api_usage.go
 resource limits defaults and env: internal/config/config.go - Plugins (MemoryMB, PIDsMax, DiskMaxMB, CPUNice, SandboxMode) ; i18n admin.plugins.resourceLimits.*
 security dashboard, host sandbox: i18n admin.plugins.security.* ; internal/app/plugin/security_dashboard_service.go
 plugins enabled flag: internal/config/config.go - PluginsEnabled
@@ -3726,6 +4052,8 @@ subprocess: docs/plugins/security-model.md (Permissions catalog)
 slots: internal/domain/plugin/slots.go - AllowedSlots
 scoped token, public/prefs: docs/adr/0012-plugin-token-deny-by-default.md ; internal/pkg/auth/plugin_jwt.go - AllowedPluginScopes
 theme selection: frontend/apps/web/src/features/user/ThemeSettings.tsx ; i18n common.appearance, common.theme
+LAN destination: proto/evey/v1/admin_plugin.proto - ListPluginLanDestinations, GetPluginLanDestination, ProbePluginLanDestination, SetPluginLanDestination ; internal/app/plugin/lan_destination.go - MaxLanSources, checkLabelAndKind, pickSource ; internal/domain/plugin/lan_destination.go - NormalizeLanLabel, NormalizeLanServerKind ; migration 000205 ; internal/adapters/driving/pluginhost/fetch_lan.go - FetchLan ; internal/pkg/ssrf/lan.go ; frontend/apps/web/src/features/admin/PluginLanDestination.tsx ; i18n admin.plugin.lan.*
+history import: internal/app/historyimport/ (resolve.go - Resolve, tally, preview.go - ApplyChoices, sourceinfo.go - AvatarDataURL, NormalizeLanguage, EffectiveLanguages, extras.go - previewExtras, resolveSourceLibraries, gatherExtras, writeExtras, libraryConflicts) ; internal/adapters/driven/postgres/history_import_extras.go ; internal/pkg/avatarfile ; proto/evey/v1/admin_plugin.proto - StartHistoryImportPreview, GetHistoryImportPreview, ApplyHistoryImport, DiscardHistoryImportPreview, GetHistoryImportStatus ; frontend/apps/web/src/features/admin/PluginHistoryImport.tsx ; i18n admin.plugin.historyImport.*
 automatic updates: internal/app/plugin/auto_update.go - AutoUpdater, updateFromRelease ; install_source.go - resolveInstallSource, followRepository, settleUpdateState ; internal/adapters/driven/pluginrelease/github.go ; frontend/apps/web/src/features/admin/PluginAutoUpdate.tsx ; i18n admin.plugin.autoUpdate.*, common.notifications.pluginUpdateHeld, pluginUpdateRefused
 -->
 

@@ -2389,6 +2389,8 @@
       
         
       
+        
+      
     
     
     
@@ -2612,6 +2614,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="6. Accéder à l'extérieur">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#servers-of-the-administrators-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Serveurs du réseau de l'administrateur
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2796,11 +2815,41 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../administration/automations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Automations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
         
           
+        
+      
         
       
         
@@ -2825,7 +2874,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2847,14 +2896,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_7" id="__nav_6_7_label" tabindex="">
+              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2864,6 +2913,34 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/playback-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Écrire un client de lecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
               
             
               
@@ -3343,6 +3420,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="6. Accéder à l'extérieur">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#servers-of-the-administrators-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Serveurs du réseau de l'administrateur
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3636,6 +3730,12 @@ fichier du paquet.</p>
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">  </span><span class="nx">callback</span><span class="p">(</span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">success</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">});</span>
 </span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="p">},</span>
 </span></code></pre></div>
+<p>Le nouveau code lit le contenu d'un événement dans <code>payload_json</code> et
+sa date dans <code>occurred_at</code>, et répond dans un champ typé ou dans
+<code>result_json</code> ; les champs <code>google.protobuf.Struct</code> sont obsolètes,
+mais toujours remplis et lus. Un plugin qui en envoie un reçoit le
+badge <strong>API obsolète</strong> sur sa carte (<a href="../api-reference/#types-and-deprecated-fields">types et champs
+obsolètes</a>).</p>
 </li>
 <li>
 <p><strong>Compressez-le.</strong> Le manifeste doit être à la racine de l'archive, pas
@@ -3680,10 +3780,13 @@ d'aucune permission :</p>
   (déclarées dans <code>config_schema</code>), <code>SetConfig</code> laisse le plugin y conserver
   ses propres clés ;</li>
 <li><code>GetData</code> / <code>SetData</code> / <code>DeleteData</code> / <code>ListDataKeys</code> est le stockage
-  clé/valeur privé du plugin, effacé à la désinstallation.</li>
+  clé/valeur privé du plugin, effacé à la désinstallation. Il est stocké en
+  clair : un identifiant va dans un champ de configuration marqué secret
+  (<code>type: password</code> ou <code>secret: true</code>), que le serveur chiffre au repos.</li>
 </ul>
 <p><code>GetMediaItem</code> et <code>ListMediaItems</code> demandent <code>api.library</code> ou <code>media.read</code> ;
-<code>Fetch</code> demande <code>network</code>. Le tableau complet, avec les méthodes déclarées
+<code>Fetch</code> demande <code>network</code>, <code>FetchLan</code> demande <code>network.lan</code> et
+<code>ImportWatchHistory</code> demande <code>history.import</code>. Le tableau complet, avec les méthodes déclarées
 dans le contrat mais pas encore servies, est dans la
 <a href="../api-reference/#hostservice-what-the-plugin-can-call">référence de l'API</a>.</p>
 <h2 id="5-add-an-interface">5. Ajouter une interface<a class="headerlink" href="#5-add-an-interface" title="Permanent link">¶</a></h2>
@@ -3728,6 +3831,40 @@ Les règles sont dans
 approuver tout ajout à la mise à jour. Limitez-la à ce dont le plugin a
 besoin, et indiquez dans votre README ce que chaque hôte reçoit.</p>
 </div>
+<h3 id="servers-of-the-administrators-network">Serveurs du réseau de l'administrateur<a class="headerlink" href="#servers-of-the-administrators-network" title="Permanent link">¶</a></h3>
+<p><code>Fetch</code> refuse les adresses privées, donc un plugin qui parle à des serveurs
+du propre réseau de l'administrateur (un Jellyfin, un Plex, un NAS) déclare
+plutôt <code>network.lan</code>. Le manifeste ne nomme aucun hôte : le choix des
+serveurs revient à l'administrateur, qui le fait sur la carte du plugin après
+l'installation. Chaque serveur est une <em>source</em> : une étiquette, une adresse,
+une clé d'API et la façon de l'envoyer, et en option son type (<code>jellyfin</code>,
+<code>plex</code>, ou vide si le plugin le détermine lui-même). L'administrateur peut en
+accorder plusieurs.</p>
+<div class="language-yaml highlight"><span class="filename">plugin.yaml</span><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nt">permissions</span><span class="p">:</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">network.lan</span>
+</span></code></pre></div>
+<p>Le plugin appelle ensuite <code>FetchLan</code> avec un chemin, jamais une URL, et le
+<code>source_id</code> de la source à lire ; le serveur ajoute le schéma, l'hôte, le port
+et la clé. Les événements <code>history.users</code> et <code>history.export</code> donnent le
+<code>source_id</code> (et le <code>server_kind</code>) dans leur payload. Un <code>source_id</code> vide ne
+vaut que si le plugin a exactement une source ; avec plusieurs, l'appel
+répond <code>FAILED_PRECONDITION</code> ("several sources: say which one") :</p>
+<div class="language-js highlight"><span class="filename">main.js (extrait)</span><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="nx">host</span><span class="p">.</span><span class="nx">FetchLan</span><span class="p">({</span><span class="w"> </span><span class="nx">source_id</span><span class="o">:</span><span class="w"> </span><span class="nx">payload</span><span class="p">.</span><span class="nx">source_id</span><span class="p">,</span><span class="w"> </span><span class="nx">path</span><span class="o">:</span><span class="w"> </span><span class="s2">"/System/Info"</span><span class="p">,</span><span class="w"> </span><span class="nx">method</span><span class="o">:</span><span class="w"> </span><span class="s2">"GET"</span><span class="p">,</span><span class="w"> </span><span class="nx">headers</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Accept</span><span class="o">:</span><span class="w"> </span><span class="s2">"application/json"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="p">(</span><span class="nx">err</span><span class="p">,</span><span class="w"> </span><span class="nx">res</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">err</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">err</span><span class="p">.</span><span class="nx">code</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="nx">grpc</span><span class="p">.</span><span class="nx">status</span><span class="p">.</span><span class="nx">FAILED_PRECONDITION</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">    </span><span class="c1">// aucun serveur accordé pour l'instant, ou son adresse a changé : prévenir l'administrateur</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="p">});</span>
+</span></code></pre></div>
+<p>Le plugin ne sait jamais où se trouve un serveur ni quelle est sa clé, donc il
+ne peut pas les envoyer ailleurs. Indiquez dans votre README quel serveur le
+plugin attend, de quelle clé il a besoin (une clé d'API, un jeton) et si elle
+passe dans un en-tête ou dans un paramètre d'URL, pour que l'administrateur
+remplisse correctement le formulaire. Tant qu'aucun serveur n'est accordé,
+chaque appel répond <code>FAILED_PRECONDITION</code> : affichez cet état plutôt que de
+réessayer en boucle. Révoquer une source fait oublier à l'hôte sa
+correspondance d'import et son dernier rapport. Les règles, les limites et les
+codes d'erreur sont dans
+<a href="../security-model/#lan-destination-rules">Permissions et emplacements</a>.</p>
 <h2 id="7-sign-your-plugin">7. Signer son plugin<a class="headerlink" href="#7-sign-your-plugin" title="Permanent link">¶</a></h2>
 <div class="admonition info">
 <p class="admonition-title">Ce que prouve une signature</p>
@@ -3751,28 +3888,28 @@ lesquelles le format d'Evey est vérifié.</p>
 <ol>
 <li>
 <p><strong>Une fois : générez une paire de clés.</strong></p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1"># choisissez une vraie phrase de passe ; cosign.key reste privée, ne la committez jamais</span>
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="nv">COSIGN_PASSWORD</span><span class="o">=</span><span class="s2">"votre-phrase-de-passe"</span><span class="w"> </span>cosign<span class="w"> </span>generate-key-pair
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="c1"># -&gt; cosign.key (privée) et cosign.pub (le fichier que vous distribuez)</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># choisissez une vraie phrase de passe ; cosign.key reste privée, ne la committez jamais</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="nv">COSIGN_PASSWORD</span><span class="o">=</span><span class="s2">"votre-phrase-de-passe"</span><span class="w"> </span>cosign<span class="w"> </span>generate-key-pair
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="c1"># -&gt; cosign.key (privée) et cosign.pub (le fichier que vous distribuez)</span>
 </span></code></pre></div>
 </li>
 <li>
 <p><strong>À chaque version : placez votre clé publique à la racine du plugin,
    compressez, puis signez</strong> le fichier exact que vous distribuerez.</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>cp<span class="w"> </span>cosign.pub<span class="w"> </span>hello-plugin/cosign.pub
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="nb">cd</span><span class="w"> </span>hello-plugin<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>zip<span class="w"> </span>-r<span class="w"> </span>../hello-plugin.zip<span class="w"> </span>.<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>..
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>
-</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="nv">COSIGN_PASSWORD</span><span class="o">=</span><span class="s2">"votre-phrase-de-passe"</span><span class="w"> </span>cosign<span class="w"> </span>sign-blob<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="w">  </span>--key<span class="w"> </span>cosign.key<span class="w"> </span>--tlog-upload<span class="o">=</span><span class="nb">false</span><span class="w"> </span>--yes<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="w">  </span>--output-signature<span class="w"> </span>hello-plugin.zip.sig<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="w">  </span>hello-plugin.zip
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>cp<span class="w"> </span>cosign.pub<span class="w"> </span>hello-plugin/cosign.pub
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="nb">cd</span><span class="w"> </span>hello-plugin<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>zip<span class="w"> </span>-r<span class="w"> </span>../hello-plugin.zip<span class="w"> </span>.<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>..
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="nv">COSIGN_PASSWORD</span><span class="o">=</span><span class="s2">"votre-phrase-de-passe"</span><span class="w"> </span>cosign<span class="w"> </span>sign-blob<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="w">  </span>--key<span class="w"> </span>cosign.key<span class="w"> </span>--tlog-upload<span class="o">=</span><span class="nb">false</span><span class="w"> </span>--yes<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="w">  </span>--output-signature<span class="w"> </span>hello-plugin.zip.sig<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="w">  </span>hello-plugin.zip
 </span></code></pre></div>
 </li>
 <li>
 <p><strong>Vérifiez avant de livrer</strong>, avec la même vérification que fait le
    serveur :</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>cosign<span class="w"> </span>verify-blob<span class="w"> </span>--key<span class="w"> </span>cosign.pub<span class="w"> </span>--signature<span class="w"> </span>hello-plugin.zip.sig<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">  </span>--insecure-ignore-tlog<span class="w"> </span>hello-plugin.zip<span class="w">      </span><span class="c1"># -&gt; Verified OK</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>cosign<span class="w"> </span>verify-blob<span class="w"> </span>--key<span class="w"> </span>cosign.pub<span class="w"> </span>--signature<span class="w"> </span>hello-plugin.zip.sig<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">  </span>--insecure-ignore-tlog<span class="w"> </span>hello-plugin.zip<span class="w">      </span><span class="c1"># -&gt; Verified OK</span>
 </span></code></pre></div>
 </li>
 <li>
@@ -3944,9 +4081,14 @@ version est poussée.</p>
 <td>Ajoutez les hôtes, ou retirez la permission.</td>
 </tr>
 <tr>
-<td><code>plugin already installed at version 1.0.0, new version must be higher</code></td>
-<td>Le ZIP porte la version déjà installée.</td>
-<td>Incrémentez <code>version</code>, ou désinstallez d'abord.</td>
+<td><code>FetchLan</code> répond <code>FAILED_PRECONDITION</code></td>
+<td>Aucun serveur n'est accordé au plugin, l'accès a été révoqué (une mise à jour qui a changé les permissions le révoque), ou le nom du serveur se résout maintenant vers une autre adresse.</td>
+<td>Sur la carte du plugin, accordez le serveur, ou confirmez sa nouvelle adresse.</td>
+</tr>
+<tr>
+<td>« La version 1.0.0 est déjà installée » (l'envoi répond <code>409</code>, code <code>plugin_version_installed</code>, ou <code>plugin_version_older</code> pour un ZIP plus ancien)</td>
+<td>Le ZIP porte la version déjà installée, ou une version plus ancienne.</td>
+<td>Incrémentez <code>version</code> au-delà de la version installée, ou désinstallez d'abord.</td>
 </tr>
 <tr>
 <td><code>signature does not match the package and its signing key</code></td>
@@ -3983,7 +4125,7 @@ example: examples/plugins/nodejs-example/main.js, plugin.yaml
 env vars: internal/adapters/driven/pluginrunner/runner_start.go (EVEY_PLUGIN_ID, EVEY_PLUGIN_SOCK, EVEY_HOST_SOCK)
 upload route, fields: internal/adapters/driving/http/plugin_asset_handler.go (plugin, sig, accept_permission_changes)
 host RPC permissions: internal/adapters/driving/grpcapi/plugin_interceptor.go ; peer auth: internal/adapters/driving/pluginhost/peer_creds.go
-host RPCs: internal/adapters/driving/pluginhost/host_server.go - Log, GetConfig, SetConfig, GetData ; fetch.go - Fetch (GET/HEAD, maxFetchBytes, fetchTimeout)
+host RPCs: internal/adapters/driving/pluginhost/host_server.go - Log, GetConfig, SetConfig, GetData ; fetch.go - Fetch (GET/HEAD, maxFetchBytes, fetchTimeout) ; fetch_lan.go - FetchLan
 frame connect-src: frontend/packages/client/src/plugins/hostProtocol.ts - buildConnectSrc ; internal/adapters/driving/http/plugin_frame_handler.go - pluginFramePolicy
 bridge: frontend/packages/client/src/plugins/bridgeScript.ts - EveyBridge
 cosign: internal/adapters/driven/pluginrunner/cosign.go - NewCosignVerifier, readPackageKey, verifyBlobSignature ; cosign 3 vs --tlog-upload=false: release run of the project's plugin repositories (cosign-installer default) ; internal/config/config.go - CosignPolicy validation

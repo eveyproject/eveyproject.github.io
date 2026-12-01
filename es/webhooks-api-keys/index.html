@@ -13,7 +13,7 @@
         <link rel="prev" href="../themes/">
       
       
-        <link rel="next" href="../api/">
+        <link rel="next" href="../administration/automations/">
       
       
         
@@ -2389,6 +2389,8 @@
       
         
       
+        
+      
     
     
     
@@ -2680,11 +2682,41 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../administration/automations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Automations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
         
           
+        
+      
         
       
         
@@ -2709,7 +2741,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2731,14 +2763,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_7" id="__nav_6_7_label" tabindex="">
+              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2748,6 +2780,34 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/playback-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Escribir un cliente de reproducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
               
             
               
@@ -3331,8 +3391,13 @@ administrador.</p>
 <td><code>admin:write</code></td>
 <td>Modificar los ajustes de administración</td>
 </tr>
+<tr>
+<td><code>qoe:read</code></td>
+<td>Leer la calidad de reproducción sesión por sesión (<code>/api/v1/admin/qoe/sessions</code>), para una herramienta de supervisión; nada más de la administración</td>
+</tr>
 </tbody>
 </table>
+<p>Una clave <code>qoe:read</code> da el historial de visionado con nombres: quién vio qué, cuándo y en qué dispositivo, durante todo el tiempo que se conservan las sesiones de reproducción. La pantalla que crea la clave lo avisa al marcar el alcance; dásela solo a una herramienta de confianza.</p>
 <p>Una clave creada sin ningún alcance (<strong>Todos (heredado)</strong>) tiene acceso
 completo a los métodos que no son de administración, como su dueño, pero los
 métodos de administración siempre exigen su alcance: una clave heredada no
@@ -3408,13 +3473,13 @@ api keys: internal/adapters/driving/grpcapi/interceptors/auth.go - authenticateA
         
         
           
-          <a href="../api/" class="md-footer__link md-footer__link--next" aria-label="Siguiente: API del servidor">
+          <a href="../administration/automations/" class="md-footer__link md-footer__link--next" aria-label="Siguiente: Automations">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Siguiente
               </span>
               <div class="md-ellipsis">
-                API del servidor
+                Automations
               </div>
             </div>
             <div class="md-footer__button md-icon">

@@ -13,7 +13,7 @@
         <link rel="prev" href="../themes/">
       
       
-        <link rel="next" href="../api/">
+        <link rel="next" href="../administration/automations/">
       
       
         
@@ -2389,6 +2389,8 @@
       
         
       
+        
+      
     
     
     
@@ -2680,11 +2682,41 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../administration/automations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Automations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
         
           
+        
+      
         
       
         
@@ -2709,7 +2741,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2731,14 +2763,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_7" id="__nav_6_7_label" tabindex="">
+              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2748,6 +2780,34 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/playback-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    प्लेबैक क्लाइंट लिखना
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
               
             
               
@@ -3321,8 +3381,13 @@ delivery id भी याद रखता है, तो पकड़ा गय�
 <td><code>admin:write</code></td>
 <td>प्रशासन की सेटिंग्स बदलना</td>
 </tr>
+<tr>
+<td><code>qoe:read</code></td>
+<td>एक-एक सेशन करके प्लेबैक की गुणवत्ता पढ़ना (<code>/api/v1/admin/qoe/sessions</code>), किसी निगरानी टूल के लिए; प्रशासन का और कुछ नहीं</td>
+</tr>
 </tbody>
 </table>
+<p><code>qoe:read</code> वाली कुंजी नाम के साथ देखने का इतिहास देती है: किसने क्या, कब और किस डिवाइस पर देखा, जब तक प्लेबैक सेशन रखे जाते हैं। कुंजी बनाने वाली स्क्रीन यह दायरा चुनने पर यही बताती है; इसे सिर्फ़ उसी टूल को दें जिस पर आपको भरोसा है।</p>
 <p>बिना किसी दायरे के बनी कुंजी (<strong>सभी (लेगेसी)</strong>) के पास गैर-प्रशासनिक method पर
 पूरी पहुँच होती है, अपने मालिक की तरह, पर प्रशासन वाले method हमेशा अपना दायरा
 माँगते हैं: लेगेसी कुंजी उन तक नहीं पहुँच सकती। script को जिन दायरों की ज़रूरत है,
@@ -3397,13 +3462,13 @@ api keys: internal/adapters/driving/grpcapi/interceptors/auth.go - authenticateA
         
         
           
-          <a href="../api/" class="md-footer__link md-footer__link--next" aria-label="आगामी: सर्वर API">
+          <a href="../administration/automations/" class="md-footer__link md-footer__link--next" aria-label="आगामी: Automations">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 आगामी
               </span>
               <div class="md-ellipsis">
-                सर्वर API
+                Automations
               </div>
             </div>
             <div class="md-footer__button md-icon">

@@ -2389,6 +2389,8 @@
       
         
       
+        
+      
     
     
     
@@ -2583,6 +2585,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#types-and-deprecated-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tipos y campos obsoletos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#pluginservice-what-the-server-calls" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2612,6 +2625,45 @@
       
     </span>
   </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#watch-history-import" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Importación del historial de visionado
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Importación del historial de visionado">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#watchrecord" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        WatchRecord
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sourceplaylist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SourcePlaylist
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
         
@@ -2923,11 +2975,41 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../administration/automations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Automations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
         
           
+        
+      
         
       
         
@@ -2952,7 +3034,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2974,14 +3056,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_7" id="__nav_6_7_label" tabindex="">
+              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2991,6 +3073,34 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/playback-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Escribir un cliente de reproducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
               
             
               
@@ -3413,6 +3523,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#types-and-deprecated-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tipos y campos obsoletos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#pluginservice-what-the-server-calls" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3442,6 +3563,45 @@
       
     </span>
   </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#watch-history-import" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Importación del historial de visionado
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Importación del historial de visionado">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#watchrecord" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        WatchRecord
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sourceplaylist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SourcePlaylist
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
         
@@ -3747,7 +3907,7 @@ máximo.</p>
 </tr>
 <tr>
 <td><code>permissions</code></td>
-<td>Cada valor tiene que estar en el <a href="../security-model/#permissions-catalog">catálogo de permisos</a>. <code>network</code> exige un <code>external_fetch</code> no vacío.</td>
+<td>Cada valor tiene que estar en el <a href="../security-model/#permissions-catalog">catálogo de permisos</a>. <code>network</code> exige un <code>external_fetch</code> no vacío. <code>network.lan</code> no nombra ningún host: el administrador concede el destino después de la instalación (<a href="../security-model/#lan-destination-rules">reglas de destino LAN</a>).</td>
 </tr>
 <tr>
 <td><code>external_fetch</code></td>
@@ -3777,7 +3937,10 @@ máximo.</p>
 se entrega al backend como cualquier otro, pero vuelve enmascarado en todas
 las rutas de lectura, incluido el panel <strong>Configuración</strong> de administración. Guardar
 el panel con la máscara sin tocar conserva el valor guardado, así que editar
-otro campo nunca borra un secreto.</p>
+otro campo nunca borra un secreto. El servidor lo cifra en reposo y solo lo
+descifra para el backend. Un campo que una nueva versión del plugin marca
+como secreto lo cifra la propia actualización; sin la clave maestra del
+servidor, esa actualización se rechaza.</p>
 <h2 id="backend-the-two-services">Backend: los dos servicios<a class="headerlink" href="#backend-the-two-services" title="Permanent link">¶</a></h2>
 <p>El proceso del backend y el servidor se comunican por gRPC mediante dos sockets Unix cuyas
 rutas llegan en el entorno:</p>
@@ -3791,6 +3954,76 @@ llamadas se limitan a 600 por minuto por plugin.
 <code>proto/plugin/v1/plugin_api.proto</code> es el contrato; los stubs para los
 lenguajes incluidos se copian junto al entrypoint cuando arranca el plugin
 (<a href="../dev-setup/#1-prerequisites">requisitos previos</a>).</p>
+<h3 id="types-and-deprecated-fields">Tipos y campos obsoletos<a class="headerlink" href="#types-and-deprecated-fields" title="Permanent link">¶</a></h3>
+<p>Los campos nuevos de la API de plugins solo usan tipos que todos los lenguajes
+leen igual: <code>string</code>, <code>int32</code>, <code>double</code>, <code>bool</code>, mensajes, <code>repeated</code> y
+<code>map&lt;string, string&gt;</code>. No tienen <code>google.protobuf.Struct</code>, <code>Value</code>, <code>Any</code> ni
+<code>Timestamp</code>, ni enteros de 64 bits. Los ids son cadenas, las fechas son
+cadenas RFC 3339 en UTC, y un contenido libre es un objeto JSON en un campo de
+texto cuyo nombre termina en <code>_json</code>.</p>
+<p>Seis campos anteriores a esta regla están obsoletos (<code>[deprecated = true]</code> en
+el proto). Siguen funcionando, y cada uno tiene un sustituto que conviene
+preferir:</p>
+<table>
+<thead>
+<tr>
+<th>Campo obsoleto</th>
+<th>Sustituto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EventNotification.payload</code> (Struct)</td>
+<td><code>payload_json</code>, un objeto JSON (<code>{}</code> cuando está vacío)</td>
+</tr>
+<tr>
+<td><code>EventNotification.timestamp</code> (Timestamp)</td>
+<td><code>occurred_at</code>, RFC 3339</td>
+</tr>
+<tr>
+<td><code>EventResponse.result</code> (Struct)</td>
+<td>la respuesta tipada del evento (<code>metadata</code>, <code>history_users</code>, <code>history_export</code>), si no <code>result_json</code></td>
+</tr>
+<tr>
+<td><code>EmitEventRequest.payload</code> (Struct)</td>
+<td><code>payload_json</code></td>
+</tr>
+<tr>
+<td><code>MediaItem.extra_fields</code> (Struct)</td>
+<td><code>extra_fields_json</code></td>
+</tr>
+<tr>
+<td><code>MediaStream.bitrate</code> (int64)</td>
+<td><code>bitrate_bps</code> (int32, bits por segundo)</td>
+</tr>
+</tbody>
+</table>
+<p>Tres campos de <code>WatchRecord</code> cambiaron de tipo en su sitio, sin conservar la
+forma antigua: <code>last_played_at</code> es una cadena RFC 3339 (vacía cuando se
+desconoce), y <code>position_ms</code> y <code>duration_ms</code> son <code>int32</code>.</p>
+<p><strong>Lo que lee el servidor.</strong> En una respuesta, primero va el campo tipado que
+corresponde al evento que preguntó, después <code>result_json</code>, después el <code>result</code>
+obsoleto. <code>result_json</code> y <code>payload_json</code> deben contener un objeto JSON (se
+admiten espacios alrededor; una cadena vacía cuenta como ausente). Cualquier
+otra cosa se rechaza, nunca se adivina: una respuesta cuyo <code>result_json</code> no es
+un objeto hace fallar esa petición con un error que nombra el plugin y el
+campo, y un <code>EmitEvent</code> cuyo <code>payload_json</code> no lo es responde
+<code>INVALID_ARGUMENT</code>. Ambos se limitan a 1 MiB.</p>
+<p><strong>Lo que envía el servidor.</strong> Siempre las dos formas, a todos los plugins: el
+<code>payload</code> y el <code>timestamp</code> Struct de un evento junto a <code>payload_json</code> y
+<code>occurred_at</code>, <code>MediaItem.extra_fields</code> junto a <code>extra_fields_json</code>, y
+<code>MediaStream.bitrate</code> junto a <code>bitrate_bps</code>. Un plugin puede migrar campo a
+campo, y ningún plugin declara ni negocia nada.</p>
+<p><strong>Aviso de obsolescencia.</strong> Cuando un plugin envía un campo obsoleto
+(<code>EventResponse.result</code> o <code>EmitEventRequest.payload</code>), el servidor registra
+una advertencia con el plugin, el campo y su sustituto, una vez por campo y
+por arranque del plugin, y la tarjeta del plugin en <strong>Admin &gt; Plugins</strong>
+muestra una insignia <strong>API obsoleta</strong> mientras ese plugin se ejecuta. La
+insignia refleja lo que el plugin en ejecución envió de verdad, nunca una
+versión declarada: un plugin que recibe las dos formas pero solo envía campos
+actuales no la tiene. Un valor Struct sin tipo definido (un <code>Value</code> vacío, que
+algunas bibliotecas escriben para un null) se registra como advertencia con el
+plugin y la ruta del campo.</p>
 <h3 id="pluginservice-what-the-server-calls">PluginService: lo que llama el servidor<a class="headerlink" href="#pluginservice-what-the-server-calls" title="Permanent link">¶</a></h3>
 <table>
 <thead>
@@ -3813,12 +4046,12 @@ lenguajes incluidos se copian junto al entrypoint cuando arranca el plugin
 <td>Cuando el plugin se desactiva, se actualiza, se desinstala o el servidor se para. Termina poco después de responder.</td>
 </tr>
 <tr>
-<td><code>OnEvent(event_type, payload, source)</code></td>
-<td>Solo <code>metadata.request</code>, a un plugin con la capacidad <code>metadata.provider</code> (<a href="#metadata-requests">peticiones de metadatos</a> más abajo). Cualquier otro plugin no recibe ningún evento: responde <code>handled: false</code>.</td>
+<td><code>OnEvent(event_type, payload_json, occurred_at, source)</code></td>
+<td><code>metadata.request</code>, a un plugin con la capacidad <code>metadata.provider</code> (<a href="#metadata-requests">peticiones de metadatos</a> más abajo); <code>history.users</code> y <code>history.export</code>, a un plugin con el permiso <code>history.import</code> mientras el administrador prepara o ejecuta una importación (<a href="#watch-history-import">importación del historial de visionado</a> más abajo). Responde <code>handled: false</code> a cualquier otro evento.</td>
 </tr>
 <tr>
 <td><code>GetCapabilities()</code></td>
-<td>Está definido en el contrato; hoy el servidor no lo llama.</td>
+<td>Definido en el contrato; hoy el servidor no lo llama.</td>
 </tr>
 </tbody>
 </table>
@@ -3852,9 +4085,9 @@ enumeran para que un stub no te confunda.</p>
 <td>El <a href="#data-store">almacén de datos</a> de abajo.</td>
 </tr>
 <tr>
-<td><code>EmitEvent(event_type, payload)</code></td>
+<td><code>EmitEvent(event_type, payload_json)</code></td>
 <td>ninguno</td>
-<td>Se publica en el bus de eventos del servidor como <code>plugin.event.&lt;event_type&gt;</code>, al que se pueden suscribir los webhooks.</td>
+<td>Se publica en el bus de eventos del servidor como <code>plugin.event.&lt;event_type&gt;</code>, al que se pueden suscribir los webhooks. <code>payload_json</code> es un objeto JSON; cualquier otra cosa responde <code>INVALID_ARGUMENT</code>.</td>
 </tr>
 <tr>
 <td><code>GetMediaItem(id)</code>, <code>ListMediaItems(library_id, type, parent_id, limit, offset)</code></td>
@@ -3867,7 +4100,22 @@ enumeran para que un stub no te confunda.</p>
 <td>La única salida del sandbox: <code>http</code> o <code>https</code>, <code>GET</code> o <code>HEAD</code>, un host de <code>external_fetch</code>, las direcciones privadas rechazadas después de la resolución y a través de las redirecciones. El cuerpo se limita a 8 MiB (<code>truncated</code> lo indica) y la petición entera a 20 segundos. El servidor no añade ninguna credencial propia.</td>
 </tr>
 <tr>
-<td><code>SearchMedia</code>, <code>GetMediaStreams</code>, <code>GetChapters</code>, <code>GetSubtitles</code></td>
+<td><code>FetchLan(path, method, headers, source_id)</code></td>
+<td><code>network.lan</code></td>
+<td>Un servidor de la red del administrador al que el administrador ha dado acceso a este plugin, una <em>fuente</em>. Un plugin puede tener varias; <code>source_id</code> nombra una, tal como la dan los payloads de <code>history.users</code> y <code>history.export</code>. Un <code>source_id</code> vacío solo funciona cuando el plugin tiene exactamente una fuente; con ninguna, o con varias, la llamada responde <code>FAILED_PRECONDITION</code> («several sources: say which one»), igual que para un <code>source_id</code> desconocido. El plugin da una ruta con su consulta (<code>/Users?limit=50</code>); el servidor construye la URL a partir del acceso concedido de esa fuente y añade su clave de API, que el plugin nunca ve. <code>GET</code> o <code>HEAD</code>; un 3xx se devuelve tal cual, nunca se sigue. Los mismos límites que <code>Fetch</code> (<a href="../security-model/#lan-destination-rules">reglas de destino LAN</a>).</td>
+</tr>
+<tr>
+<td><code>ImportWatchHistory(records, playlists, source_id)</code></td>
+<td><code>history.import</code></td>
+<td>Entrega al servidor hasta 500 registros de visionado y 50 listas de reproducción leídos de otro servidor multimedia, solo mientras se ejecuta para este plugin, y para la fuente que nombra <code>source_id</code>, una importación que el administrador ha iniciado (<a href="#watch-history-import">importación del historial de visionado</a> más abajo).</td>
+</tr>
+<tr>
+<td><code>GetMediaStreams(id)</code></td>
+<td><code>api.library</code> o <code>media.read</code></td>
+<td>Los flujos de vídeo, audio y subtítulos de un medio tal como se sondearon (sin adjuntos), con todos los campos de <code>MediaStream</code> rellenos y <code>bitrate_bps</code> y el antiguo <code>bitrate</code> ambos informados. Misma regla de acceso que <code>GetMediaItem</code>; un id desconocido responde <code>NOT_FOUND</code>.</td>
+</tr>
+<tr>
+<td><code>SearchMedia</code>, <code>GetChapters</code>, <code>GetSubtitles</code></td>
 <td><code>api.library</code> o <code>media.read</code></td>
 <td><em>No servido.</em></td>
 </tr>
@@ -3892,7 +4140,7 @@ enumeran para que un stub no te confunda.</p>
 <p>Cada vez que el servidor identifica o actualiza una película o una serie desde
 TMDB, envía a cada plugin <code>metadata.provider</code> activado un <code>OnEvent</code> con
 <code>event_type</code> <code>metadata.request</code>, un plugin tras otro, y espera hasta 15
-segundos a cada uno. El contenido:</p>
+segundos a cada uno. <code>payload_json</code> contiene:</p>
 <table>
 <thead>
 <tr>
@@ -3931,20 +4179,18 @@ segundos a cada uno. El contenido:</p>
 </tr>
 </tbody>
 </table>
-<p>Responde <code>handled: true</code> con un <code>result</code> de la forma:</p>
-<div class="language-json highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="p">{</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">"locale"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fr"</span><span class="p">,</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="nt">"overview"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">  </span><span class="nt">"tagline"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span>
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">  </span><span class="nt">"translations"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">    </span><span class="nt">"de"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"overview"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="w"> </span><span class="p">}</span>
-</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">  </span><span class="p">}</span>
-</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="p">}</span>
+<p>Responde <code>handled: true</code> con <code>metadata</code>, un <code>MetadataResult</code> cuyos <code>texts</code>
+contienen un <code>MetadataText</code> por idioma:</p>
+<div class="language-js highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="p">{</span><span class="w"> </span><span class="nx">handled</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nx">metadata</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">texts</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nx">locale</span><span class="o">:</span><span class="w"> </span><span class="s2">"fr"</span><span class="p">,</span><span class="w"> </span><span class="nx">title</span><span class="o">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span><span class="w"> </span><span class="nx">overview</span><span class="o">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span><span class="w"> </span><span class="nx">tagline</span><span class="o">:</span><span class="w"> </span><span class="s2">"..."</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nx">locale</span><span class="o">:</span><span class="w"> </span><span class="s2">"de"</span><span class="p">,</span><span class="w"> </span><span class="nx">overview</span><span class="o">:</span><span class="w"> </span><span class="s2">"..."</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="p">]</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
 </span></code></pre></div>
-<p>Los campos de primer nivel están en el idioma <code>locale</code>, o en el <code>language</code>
-de la petición cuando falta <code>locale</code>; <code>translations</code> añade otros idiomas. Omite un
-campo que no cubras. Las etiquetas de idioma se reducen a su idioma (<code>fr-FR</code>
+<p>Un texto sin <code>locale</code> está en el <code>language</code> de la petición. Deja vacío un
+campo que no cubras. Un plugin sin el campo tipado puede seguir respondiendo
+lo mismo como objeto JSON en <code>result_json</code>: <code>{"locale": "fr", "title": "...",
+"overview": "...", "tagline": "...", "translations": {"de": {"overview":
+"..."}}}</code>. Las etiquetas de idioma se reducen a su idioma (<code>fr-FR</code>
 se lee <code>fr</code>), y un campo de más de 8 KiB se ignora. Una respuesta sustituye
 todo lo que aportaste antes para el elemento; <code>handled: false</code>, o una
 respuesta sin texto, indica que no conoces el elemento y borra lo que aportaste. Si hay un
@@ -3953,6 +4199,278 @@ error o se agota el tiempo, se conserva lo que aportaste.</p>
 texto, y puede consultarte por toda la biblioteca de una vez
 (<a href="../#metadata-plugins">Plugins de metadatos</a>). Las temporadas y los
 episodios no se envían.</p>
+<h3 id="watch-history-import">Importación del historial de visionado<a class="headerlink" href="#watch-history-import" title="Permanent link">¶</a></h3>
+<p>Un plugin con el permiso <code>history.import</code> lee lo que han visto los usuarios de
+otro servidor multimedia y se lo entrega a Evey, que encuentra por sí mismo los
+contenidos y los perfiles. En la práctica lee ese servidor a través de
+<a href="../security-model/#lan-destination-rules"><code>FetchLan</code></a>, así que declara también
+<code>network.lan</code>. El plugin puede tener varias fuentes (servidores con acceso
+concedido, cada uno con su dirección, su clave, su etiqueta y su tipo de
+servidor), y todo en la importación es por fuente: la asociación, la
+simulación, la aplicación y el informe. El administrador dirige la
+importación de cada fuente: asocia cada uno de sus usuarios a un usuario y un
+perfil de Evey, simula la importación, revisa lo que cambiaría y después la
+aplica
+(<a href="../#import-watch-history-from-jellyfin-or-plex">Importar el historial de visionado</a>).
+El plugin solo participa en la simulación; la aplicación escribe lo que la
+simulación mostró, sin volver a preguntar al plugin.
+El plugin recibe dos <code>OnEvent</code>. Ambos payloads llevan <code>source_id</code>, la fuente
+que hay que leer, que se pasa a cada llamada a <code>FetchLan</code> y a
+<code>ImportWatchHistory</code>, y <code>server_kind</code>, lo que el administrador ha dicho que es
+el servidor (<code>jellyfin</code>, <code>plex</code>), vacío cuando dejó que el plugin lo
+averiguara:</p>
+<table>
+<thead>
+<tr>
+<th>Evento</th>
+<th><code>payload_json</code></th>
+<th>Respuesta (<code>handled: true</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>history.users</code></td>
+<td><code>{"source_id": "...", "server_kind": "..."}</code></td>
+<td><code>history_users</code>: <code>users</code>, una lista de <code>HistoryUser</code> (abajo), los usuarios del servidor de origen, en 60 segundos como máximo. Si falla, <code>error</code> con una frase que lee el administrador.</td>
+</tr>
+<tr>
+<td><code>history.export</code></td>
+<td><code>{"source_id": "...", "server_kind": "...", "source_user_id": "...", "source_user_name": "..."}</code></td>
+<td>Se envía una vez por cada usuario de origen asociado, uno tras otro; el servidor espera hasta 30 minutos cada respuesta. Lee el historial de ese usuario en el origen, página a página, y llama a <code>ImportWatchHistory</code> por cada lote; después responde <code>history_export</code> con <code>sent</code>, el número de registros entregados, y <code>error</code> cuando la exportación se detuvo antes de tiempo.</td>
+</tr>
+</tbody>
+</table>
+<p>Un <code>HistoryUser</code> lleva lo que el administrador necesita para asociar al usuario:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code>, <code>name</code></td>
+<td>El identificador y el nombre del usuario en el servidor de origen.</td>
+</tr>
+<tr>
+<td><code>avatar_base64</code></td>
+<td>La foto del usuario, en base64, pequeña (pide al servidor unos 96 px). El servidor solo la conserva si ocupa como mucho 32 KiB una vez decodificada y sus bytes son una imagen PNG, JPEG, GIF o WebP; cualquier otra cosa se descarta, y el usuario aparece sin foto. Vacío cuando el usuario no tiene.</td>
+</tr>
+<tr>
+<td><code>audio_language</code>, <code>subtitle_language</code></td>
+<td>Los ajustes de idioma del usuario, tal como los guarda el origen (<code>fre</code>, <code>en</code>, <code>pt-BR</code>); vacíos cuando no están definidos. El servidor los lleva al código ISO 639-1 de dos letras que guarda Evey (<code>fre</code> y <code>fra</code> a <code>fr</code>, <code>pt-BR</code> a <code>pt</code>) y descarta un valor que no nombra ningún idioma (<code>und</code>, el <code>C.</code> de Plex).</td>
+</tr>
+<tr>
+<td><code>subtitle_mode</code></td>
+<td>La palabra propia del origen para su modo de subtítulos (<code>Always</code>, <code>OnlyForced</code> o el número de Plex), que se muestra tal cual al administrador, 32 caracteres como máximo.</td>
+</tr>
+<tr>
+<td><code>has_parental_limit</code>, <code>parental_max_age</code></td>
+<td>El límite de edad del usuario en el origen: <code>parental_max_age</code> es la clasificación por edad más alta que el usuario puede ver (<code>0</code> solo para todos los públicos), leída solo cuando <code>has_parental_limit</code> está activado. El servidor conserva una edad entre 0 y 99.</td>
+</tr>
+<tr>
+<td><code>blocked_tags</code></td>
+<td>Las etiquetas bloqueadas para el usuario en el origen, 100 como máximo, cada una sin espacios sobrantes y conservada una sola vez.</td>
+</tr>
+<tr>
+<td><code>all_libraries</code>, <code>libraries</code></td>
+<td>El usuario ve todas las bibliotecas (<code>all_libraries</code>), o solo <code>libraries</code>, cada una un <code>SourceLibrary</code> con su <code>name</code> y las rutas raíz (<code>paths</code>) de sus carpetas tal como las ve el origen. El servidor asocia cada una a la biblioteca de Evey con el mismo nombre (sin distinguir mayúsculas), si no a aquella cuya carpeta termina con el mismo nombre de carpeta; una que no puede asociar se indica como tal. No enviar ninguno de los dos no dice nada: el servidor no ofrece entonces ningún cambio de acceso a las bibliotecas, nunca "ninguna biblioteca".</td>
+</tr>
+</tbody>
+</table>
+<p>El servidor también lee <code>history.users</code> una vez al comienzo de cada
+simulación, para los idiomas, la foto, los límites parentales y las
+bibliotecas que muestra en la vista previa; un fallo en ese momento solo los
+deja fuera.</p>
+<p><code>ImportWatchHistory</code> solo se acepta entre el inicio de una simulación y su
+final, que es el tiempo durante el que el servidor espera las respuestas a
+<code>history.export</code>, y solo con el <code>source_id</code> de esa simulación. Solo se
+ejecuta una simulación a la vez por plugin, sea cual sea su fuente; las vistas
+previas de dos fuentes de un mismo plugin pueden esperar lado a lado al
+administrador. No escribe nada: los registros forman la vista previa de la
+simulación. Fuera de esa ventana, o para otra fuente, responde
+<code>FAILED_PRECONDITION</code>, y a un lote
+de más de 500 registros, de más de 50 listas de reproducción o a una lista de
+más de 2000 elementos, <code>INVALID_ARGUMENT</code>. Su respuesta hace el recuento de
+los registros del lote:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Registros</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>imported</code></td>
+<td>Asociados a un contenido: en la vista previa, escritos si el administrador la aplica.</td>
+</tr>
+<tr>
+<td><code>unmatched</code></td>
+<td>Cuyo contenido no está en las bibliotecas; se listan en el informe del administrador.</td>
+</tr>
+<tr>
+<td><code>skipped_user</code></td>
+<td>De un usuario de origen que el administrador no ha asociado; no se escribe nada.</td>
+</tr>
+<tr>
+<td><code>ignored</code></td>
+<td>Sin nada que merezca conservarse: no reproducidos, con menos de un minuto visto, y que no son ni favorito ni valoración.</td>
+</tr>
+</tbody>
+</table>
+<p>Una página del origen que falla no es el final de la biblioteca: detente y
+responde con el <code>error</code>, en lugar de responder como si se hubiera enviado todo.</p>
+<h4 id="watchrecord">WatchRecord<a class="headerlink" href="#watchrecord" title="Permanent link">¶</a></h4>
+<p>Un registro es lo que un usuario de origen hizo con una película o con un
+episodio.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>source_user_id</code></td>
+<td>El id del usuario en el servidor de origen, tal como lo listó <code>history.users</code>.</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td><code>movie</code> o <code>episode</code>.</td>
+</tr>
+<tr>
+<td><code>ids</code></td>
+<td>Los ids <strong>propios</strong> del elemento, claves <code>tmdb</code>, <code>imdb</code>, <code>tvdb</code>: los de la película, o los del episodio. Nunca pongas aquí los ids de una serie para un episodio.</td>
+</tr>
+<tr>
+<td><code>show_ids</code></td>
+<td>Solo episodio: los ids de la <strong>serie</strong>, con las mismas claves.</td>
+</tr>
+<tr>
+<td><code>title</code>, <code>original_title</code></td>
+<td>El título de la película, o el título de la <strong>serie</strong> para un episodio, nunca el del episodio.</td>
+</tr>
+<tr>
+<td><code>year</code></td>
+<td>El año de la película, o el primer año de la serie; <code>0</code> si se desconoce.</td>
+</tr>
+<tr>
+<td><code>season</code>, <code>episode</code></td>
+<td>Solo episodio. La temporada <code>0</code> son los especiales.</td>
+</tr>
+<tr>
+<td><code>episode_end</code></td>
+<td>Solo episodio: el último episodio de un archivo que contiene varios (<code>episode</code> 1, <code>episode_end</code> 2); <code>0</code> en caso contrario. Un intervalo se recorta a 10 episodios.</td>
+</tr>
+<tr>
+<td><code>played</code></td>
+<td>El origen lo cuenta como visto.</td>
+</tr>
+<tr>
+<td><code>position_ms</code>, <code>duration_ms</code></td>
+<td>La posición de reanudación y la duración, en milisegundos <code>int32</code> (unos 24 días como máximo); <code>0</code> cuando no la hay o se desconoce.</td>
+</tr>
+<tr>
+<td><code>play_count</code></td>
+<td>Cuántas veces se ha visto.</td>
+</tr>
+<tr>
+<td><code>last_played_at</code></td>
+<td>Cuándo se vio por última vez, en RFC 3339 (<code>2023-11-14T22:13:20Z</code>). Déjalo vacío cuando el origen no lo sabe: nunca pongas ahí la hora de la exportación.</td>
+</tr>
+<tr>
+<td><code>source_item_id</code></td>
+<td>El id del elemento en el origen, para el informe.</td>
+</tr>
+<tr>
+<td><code>files</code></td>
+<td>Los archivos del elemento tal como los ve el origen, un <code>SourceFile</code> por versión: <code>path</code> (absoluto, en el origen), <code>library_relative_path</code> (relativo a la raíz de su biblioteca de origen, separado por <code>/</code>; vacío cuando se desconoce) y <code>size_bytes</code> (un <code>double</code>, exacto hasta 2^53; <code>0</code> cuando se desconoce).</td>
+</tr>
+<tr>
+<td><code>favorite</code></td>
+<td>El usuario marcó el elemento como favorito en el origen.</td>
+</tr>
+<tr>
+<td><code>rating</code></td>
+<td>La opinión propia del usuario, llevada a la de Evey: <code>1</code> le gusta, <code>-1</code> no le gusta, <code>0</code> ninguna. Traduce solo una opinión explícita: un origen que guarda una puntuación la convierte con una regla documentada (los plugins oficiales: solo un «me gusta» o «no me gusta» de Jellyfin; en Plex, <code>8</code> o más le gusta, por encima de <code>0</code> hasta <code>2</code> no le gusta, el resto ninguna). El servidor conserva el signo.</td>
+</tr>
+</tbody>
+</table>
+<p>Un registro puede llevar solo <code>favorite</code> o <code>rating</code>, sin reproducción: envía
+así los favoritos y las opiniones del usuario, incluso para un elemento nunca
+visto.</p>
+<h4 id="sourceplaylist">SourcePlaylist<a class="headerlink" href="#sourceplaylist" title="Permanent link">¶</a></h4>
+<p><code>playlists</code> lleva las listas de reproducción de películas y episodios del
+usuario, 50 como máximo por llamada. Un <code>SourcePlaylist</code> tiene el
+<code>source_user_id</code>, su <code>id</code> en el origen, su <code>name</code> y sus <code>items</code> en orden, 2000
+como máximo: cada uno un <code>WatchRecord</code> que designa el contenido como
+cualquier registro (<code>kind</code>, ids, títulos, números, <code>files</code>), cuyos campos de
+visionado no se leen. Una lista enviada en varias llamadas con el mismo <code>id</code>
+es una sola, con sus elementos añadidos al final. El servidor asocia los
+elementos como los registros, conserva el orden y cuenta los elementos que no
+encuentra; las listas de un usuario de origen tienen un límite de 200.</p>
+<p>Omite un id que el origen no tiene de verdad (<code>0</code>, <code>none</code>, una cadena vacía),
+y escribe un id de IMDb en su forma <code>tt...</code>.</p>
+<p>Lo que hace el servidor con un registro:</p>
+<ul>
+<li><strong>Encontrar el contenido.</strong> Primero va el archivo: un <code>library_relative_path</code>
+  igual a la ruta de un archivo de Evey relativa a la raíz de su biblioteca
+  (exacta primero, después sin distinguir mayúsculas cuando solo coincide un
+  archivo), si no el mismo nombre de archivo con el mismo tamaño. Un archivo
+  encontrado así decide el elemento, aunque los ids del registro apunten a
+  otro sitio; la vista previa cuenta esos ids divergentes a título
+  informativo, y un episodio encontrado por su archivo no necesita temporada
+  ni número. Sin coincidencia de archivo, una película se busca por sus ids,
+  después por su título (o título original) y su año; una película sin año
+  solo se encuentra por sus ids. Un episodio se busca a través de su serie
+  (por <code>show_ids</code>, después por el título y el año de la serie), después por su
+  temporada y su número, y por último por sus propios <code>ids</code>. Se escribe cada
+  copia del contenido encontrada, en cada biblioteca. La importación nunca
+  cambia los metadatos ni la identificación de Evey.</li>
+<li><strong>Conservar lo que cuenta.</strong> Un registro no reproducido y con menos de un
+  minuto visto se ignora. Una posición al 90 % o más de una duración conocida
+  cuenta como reproducido. Un registro reproducido marca el elemento como
+  visto, con un número de reproducciones de al menos uno, y solo conserva su
+  posición cuando ha pasado el primer minuto (un nuevo visionado en curso).</li>
+<li><strong>No retroceder nunca.</strong> Un registro nunca desmarca un elemento visto, nunca
+  reduce un número de reproducciones y nunca sustituye una fecha más reciente:
+  ejecutar dos veces la misma importación no cambia nada la segunda vez. Un
+  registro sin <code>last_played_at</code> nunca sustituye una fecha que Evey ya tiene.</li>
+<li><strong>Frente al estado de Evey.</strong> Por perfil y contenido, visto sigue visto si
+  cualquiera de los dos lados lo dice; la posición de reanudación es la de la
+  importación solo cuando su fecha es estrictamente más reciente que la de
+  Evey, si no se queda la de Evey; el número de reproducciones es el mayor de
+  los dos, y uno más que el de Evey cuando es la importación la que marca el
+  contenido como visto; la fecha de última reproducción es la más tardía. Un
+  contenido cuyo resultado es el estado de Evey tal cual no se escribe.</li>
+<li><strong>Opcional, por usuario.</strong> Además del historial, el administrador elige
+  por usuario de origen qué más escribe la aplicación, cada cosa desmarcada
+  por defecto: favoritos (añadidos, nunca quitados), «me gusta» (solo donde
+  el perfil no tiene opinión; otra opinión en Evey se conserva), listas de
+  reproducción (por nombre en el perfil: creada como lista manual con los
+  elementos encontrados en orden, o completada con los elementos encontrados
+  que le faltan; una lista inteligente con ese nombre se deja tal cual; el
+  límite de 500 elementos de Evey se mantiene), la foto (sustituye a la del
+  perfil), los límites parentales (la edad y las etiquetas bloqueadas del
+  origen sustituyen a las del perfil, control parental activado; el PIN y la
+  marca de perfil infantil nunca se tocan, así que en un perfil sin PIN que
+  no es infantil el límite solo surte efecto cuando se define un PIN) y el
+  acceso a las bibliotecas (del usuario de Evey, cada uno de sus perfiles:
+  restringido a las bibliotecas asociadas, o abierto a todas; no se ofrece
+  cuando dos usuarios de origen asociados a un mismo usuario de Evey no
+  coinciden).</li>
+<li><strong>Exactamente lo que se mostró.</strong> La aplicación escribe los valores de la
+  vista previa, y rechaza toda la importación (<code>FAILED_PRECONDITION</code>) cuando
+  la vista previa tiene más de una hora, cuando cambió la asociación de un
+  usuario que incluye, cuando un estado de visionado que cubre cambió en Evey
+  desde que se calculó, o cuando cambió un perfil, un usuario o una lista de
+  reproducción en los que escribe. Un favorito o un «me gusta» puesto en Evey
+  entretanto simplemente se conserva. Una categoría pedida para un usuario
+  excluido, desconocido o sin nada que hacer se rechaza (<code>INVALID_ARGUMENT</code>).</li>
+</ul>
 <h3 id="data-store">Almacén de datos<a class="headerlink" href="#data-store" title="Permanent link">¶</a></h3>
 <p>Cada plugin tiene un almacén clave/valor persistente, sin ningún permiso que
 declarar: cursores, cachés, la hora de la última sincronización, cualquier
@@ -3986,6 +4504,10 @@ se borra con el plugin.</p>
 </tr>
 </tbody>
 </table>
+<p><strong>Nunca guarde un secreto aquí.</strong> El almacén de datos se guarda en claro en
+la base de datos. Una clave de API, una contraseña o un token van en un
+campo de <code>config_schema</code> marcado como secreto (<code>type: password</code>, o
+<code>secret: true</code>): el servidor los cifra en reposo.</p>
 <p>Este almacén es global para el plugin. Los datos <strong>por usuario</strong> (una
 preferencia de la persona que mira el widget) se guardan del lado de la interfaz,
 con el permiso <code>prefs</code> que se explica más abajo.</p>
@@ -4038,7 +4560,8 @@ tamaño. Cambia el tamaño solo si tienes un motivo concreto.</p>
 <p>Las preferencias del usuario actual en el espacio de nombres propio del
 plugin, ligadas a (este plugin, este usuario) por el token que la página
 anfitriona guarda para el marco. Cada llamada devuelve una promesa; si falta
-el permiso, se rechaza.</p>
+el permiso, se rechaza. Las preferencias se guardan en claro, como el almacén
+de datos: nunca ponga un secreto en ellas.</p>
 <div class="language-js highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">await</span><span class="w"> </span><span class="nx">evey</span><span class="p">.</span><span class="nx">prefs</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="s2">"units"</span><span class="p">,</span><span class="w"> </span><span class="s2">"celsius"</span><span class="p">);</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">value</span><span class="p">,</span><span class="w"> </span><span class="nx">found</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">evey</span><span class="p">.</span><span class="nx">prefs</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="s2">"units"</span><span class="p">);</span>
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="kd">const</span><span class="w"> </span><span class="nx">all</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">evey</span><span class="p">.</span><span class="nx">prefs</span><span class="p">.</span><span class="nx">list</span><span class="p">();</span><span class="w">        </span><span class="c1">// [{ key, value }]</span>
@@ -4257,8 +4780,11 @@ runtimes: internal/adapters/driven/pluginrunner/runtime_availability.go - CheckE
 config field types: frontend/apps/web/src/features/admin/PluginCard.tsx ; examples/plugins/config-demo/plugin.yaml
 secrets masked: internal/adapters/driving/grpcapi/admin_plugin.go (SecretMask)
 env vars, Initialize call: internal/adapters/driven/pluginrunner/runner_start.go ; ipc_client.go - Initialize, Shutdown, HealthCheck, OnEvent ; runner_control.go - SendEvent (no caller)
+api version: internal/adapters/driving/pluginhost/compat/compat.go - Notification, Answer, EmitPayload, MediaItem, MediaStream ; json.go - DecodeObject, MaxBytes ; proto/plugin/v1/plugin_api.proto - EventNotification, EventResponse, MetadataResult, HistoryUsersResult, HistoryExportResult ; internal/domain/plugin/api_usage.go ; internal/adapters/driving/grpcapi/admin_plugin.go (deprecated_api) ; frontend/apps/web/src/features/admin/PluginCard.tsx (Deprecated API badge)
+import matching: internal/app/historyimport
+import extras, playlists, parental, libraries: internal/app/historyimport/extras.go - previewExtras, resolveSourceLibraries, gatherExtras, lockExtras, writeExtras, maxPlaylistItems ; ingest.go - IngestBatch, ingestPlaylists, foldRating, maxPlaylistsPerUser ; internal/adapters/driving/pluginhost/import.go - MaxPlaylistsPerCall, MaxPlaylistItems ; compat/compat.go - maxHistoryUserTags ; internal/adapters/driven/postgres/history_import_extras.go
 peer auth, rate limit: internal/adapters/driving/pluginhost/host_server.go - makePluginAuthInterceptor, pluginRPCRatePerMin ; peer_creds.go
-host RPCs and permissions: internal/adapters/driving/grpcapi/plugin_interceptor.go ; pluginhost/host_server.go - Log, GetConfig, SetConfig (maxConfigKeys, maxConfigKeyLen, maxConfigValueLen), EmitEvent (pluginEmittedEvent.EventName), GetMediaItem, ListMediaItems, mediaItemToProto, UpdateMetadata, GetUserPreferences (Unimplemented), UnimplementedHostServiceServer ; fetch.go - Fetch, maxFetchBytes, fetchTimeout
+host RPCs and permissions: internal/adapters/driving/grpcapi/plugin_interceptor.go ; fetch_lan.go - FetchLan ; import.go - ImportWatchHistory ; pluginhost/host_server.go - Log, GetConfig, SetConfig (maxConfigKeys, maxConfigKeyLen, maxConfigValueLen), EmitEvent (pluginEmittedEvent.EventName), GetMediaItem, GetMediaStreams, ListMediaItems, mediaItemToProto, UpdateMetadata (maxPluginTextField, normalizePluginLocale, library.CheckPluginTextQuota: MaxPluginTextLocalesPerItem, MaxPluginTextRows, MaxPluginTextBytes), GetUserPreferences (Unimplemented), UnimplementedHostServiceServer ; fetch.go - Fetch, maxFetchBytes, fetchTimeout
 proto: proto/plugin/v1/plugin_api.proto - PluginService, HostService, InitRequest, FetchRequest, FetchResponse, MediaItem
 frame policy: internal/adapters/driving/http/plugin_frame_handler.go - pluginFramePolicy ; frontend/packages/client/src/plugins/hostProtocol.ts - buildConnectSrc, ALLOWED_NAV_PREFIXES, SLOT_MAX_HEIGHT, clampSlotHeight, TOAST_MAX, TOAST_WINDOW_MS, TOAST_MAX_LENGTH ; frontend/packages/client/src/web/PluginIframe.tsx - MIN_SLOT_HEIGHT, suggestedSlotHeight ; frontend/packages/client/src/native/PluginWebView.tsx (surface)
 bridge: frontend/packages/client/src/plugins/bridgeScript.ts - EveyBridge ; pluginRpc.ts - pluginRequestFor

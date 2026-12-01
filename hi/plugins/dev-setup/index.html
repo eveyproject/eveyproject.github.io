@@ -2389,6 +2389,8 @@
       
         
       
+        
+      
     
     
     
@@ -2612,6 +2614,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="6. इंटरनेट तक पहुँचें">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#servers-of-the-administrators-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        एडमिन के नेटवर्क के सर्वर
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2796,11 +2815,41 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../administration/automations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Automations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
         
           
+        
+      
         
       
         
@@ -2825,7 +2874,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2847,14 +2896,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_7" id="__nav_6_7_label" tabindex="">
+              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2864,6 +2913,34 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/playback-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    प्लेबैक क्लाइंट लिखना
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
               
             
               
@@ -3343,6 +3420,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="6. इंटरनेट तक पहुँचें">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#servers-of-the-administrators-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        एडमिन के नेटवर्क के सर्वर
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3627,6 +3721,12 @@ major वर्ज़न सिर्फ़ उसी रिलीज़ के 
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">  </span><span class="nx">callback</span><span class="p">(</span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">success</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">});</span>
 </span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="p">},</span>
 </span></code></pre></div>
+<p>नया कोड किसी इवेंट का पेलोड <code>payload_json</code> से और उसकी तारीख
+<code>occurred_at</code> से पढ़ता है, और टाइप किए गए फ़ील्ड में या
+<code>result_json</code> में जवाब देता है; <code>google.protobuf.Struct</code> फ़ील्ड
+deprecated हैं, पर अब भी भरे और पढ़े जाते हैं। जो प्लगइन उनमें से
+कोई भेजता है, उसके कार्ड पर <strong>पुराना API</strong> बैज लगता है (<a href="../api-reference/#types-and-deprecated-fields">टाइप और
+deprecated फ़ील्ड</a>)।</p>
 </li>
 <li>
 <p><strong>ZIP बनाएँ।</strong> manifest आर्काइव के root में होना चाहिए, किसी सब-फ़ोल्डर में
@@ -3668,10 +3768,13 @@ major वर्ज़न सिर्फ़ उसी रिलीज़ के 
   <code>config_schema</code> में बताए गए हैं); <code>SetConfig</code> से प्लगइन वहाँ अपनी कुंजियाँ रख
   सकता है;</li>
 <li><code>GetData</code> / <code>SetData</code> / <code>DeleteData</code> / <code>ListDataKeys</code> प्लगइन का निजी
-  key/value स्टोर है, जो अनइंस्टॉल करने पर मिट जाता है।</li>
+  key/value स्टोर है, जो अनइंस्टॉल करने पर मिट जाता है। यह बिना एन्क्रिप्शन
+  के रखा जाता है: कोई क्रेडेंशियल secret चिह्नित कॉन्फ़िग फ़ील्ड में रखें
+  (<code>type: password</code> या <code>secret: true</code>), जिसे सर्वर एन्क्रिप्ट करके रखता है।</li>
 </ul>
 <p><code>GetMediaItem</code> और <code>ListMediaItems</code> को <code>api.library</code> या <code>media.read</code> चाहिए;
-<code>Fetch</code> को <code>network</code> चाहिए। पूरी तालिका, उन method के साथ जो अनुबंध में बताए गए
+<code>Fetch</code> को <code>network</code> चाहिए, <code>FetchLan</code> को <code>network.lan</code> और
+<code>ImportWatchHistory</code> को <code>history.import</code>। पूरी तालिका, उन method के साथ जो अनुबंध में बताए गए
 हैं पर अभी दिए नहीं जाते, <a href="../api-reference/#hostservice-what-the-plugin-can-call">प्लगइन API संदर्भ</a>
 में है।</p>
 <h2 id="5-add-an-interface">5. इंटरफ़ेस जोड़ें<a class="headerlink" href="#5-add-an-interface" title="Permanent link">¶</a></h2>
@@ -3712,6 +3815,37 @@ broker <code>http</code> और <code>https</code>, <code>GET</code> और <cod
 मंज़ूरी देनी होती है। सूची में सिर्फ़ वही रखें जिसकी प्लगइन को ज़रूरत है, और
 अपनी README में बताएँ कि हर होस्ट को क्या मिलता है।</p>
 </div>
+<h3 id="servers-of-the-administrators-network">एडमिन के नेटवर्क के सर्वर<a class="headerlink" href="#servers-of-the-administrators-network" title="Permanent link">¶</a></h3>
+<p><code>Fetch</code> निजी पतों को मना करता है, इसलिए जो प्लगइन एडमिन के अपने नेटवर्क के
+सर्वरों (कोई Jellyfin, कोई Plex, कोई NAS) से बात करता है, वह इसकी जगह <code>network.lan</code>
+बताता है। manifest किसी होस्ट का नाम नहीं लेता: कौन-से सर्वर, यह एडमिन का चुनाव
+है, जो इंस्टॉल के बाद प्लगइन के कार्ड पर किया जाता है। हर सर्वर एक <em>source</em> है:
+एक लेबल, एक पता, एक API कुंजी और उसे भेजने का तरीका, और वैकल्पिक रूप से उसका
+प्रकार (<code>jellyfin</code>, <code>plex</code>, या खाली, यदि प्लगइन खुद पता लगाता है)। एडमिन कई दे
+सकता है।</p>
+<div class="language-yaml highlight"><span class="filename">plugin.yaml</span><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nt">permissions</span><span class="p">:</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">network.lan</span>
+</span></code></pre></div>
+<p>फिर प्लगइन <code>FetchLan</code> को एक path के साथ कॉल करता है, कभी URL के साथ नहीं, और
+उस source के <code>source_id</code> के साथ जिसे पढ़ना है; सर्वर scheme, होस्ट, port और कुंजी
+जोड़ता है। <code>history.users</code> और <code>history.export</code> इवेंट अपने payload में <code>source_id</code>
+(और <code>server_kind</code>) देते हैं। खाली <code>source_id</code> केवल तब चलता है जब प्लगइन के पास
+ठीक एक source हो; कई होने पर कॉल <code>FAILED_PRECONDITION</code> ("several sources: say which
+one") लौटाता है:</p>
+<div class="language-js highlight"><span class="filename">main.js (excerpt)</span><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="nx">host</span><span class="p">.</span><span class="nx">FetchLan</span><span class="p">({</span><span class="w"> </span><span class="nx">source_id</span><span class="o">:</span><span class="w"> </span><span class="nx">payload</span><span class="p">.</span><span class="nx">source_id</span><span class="p">,</span><span class="w"> </span><span class="nx">path</span><span class="o">:</span><span class="w"> </span><span class="s2">"/System/Info"</span><span class="p">,</span><span class="w"> </span><span class="nx">method</span><span class="o">:</span><span class="w"> </span><span class="s2">"GET"</span><span class="p">,</span><span class="w"> </span><span class="nx">headers</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Accept</span><span class="o">:</span><span class="w"> </span><span class="s2">"application/json"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="p">(</span><span class="nx">err</span><span class="p">,</span><span class="w"> </span><span class="nx">res</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">err</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">err</span><span class="p">.</span><span class="nx">code</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="nx">grpc</span><span class="p">.</span><span class="nx">status</span><span class="p">.</span><span class="nx">FAILED_PRECONDITION</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">    </span><span class="c1">// अभी कोई सर्वर नहीं दिया गया, या उसका पता बदल गया: एडमिन को बताएँ</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="p">});</span>
+</span></code></pre></div>
+<p>प्लगइन को कभी पता नहीं चलता कि कोई सर्वर कहाँ है या उसकी कुंजी क्या है, इसलिए वह
+उन्हें कहीं और नहीं भेज सकता। अपनी README में बताएँ कि प्लगइन किस सर्वर की
+अपेक्षा करता है, उसे कौन-सी कुंजी चाहिए (API कुंजी, token) और वह हेडर में जाती
+है या क्वेरी पैरामीटर में, ताकि एडमिन फ़ॉर्म सही भरे। जब तक कोई सर्वर नहीं दिया
+जाता, हर कॉल <code>FAILED_PRECONDITION</code> लौटाता है: loop में दोबारा कोशिश करने के बजाय
+यह स्थिति दिखाएँ। किसी source को रद्द करने पर होस्ट उसका import mapping और आख़िरी
+रिपोर्ट भूल जाता है। नियम, सीमाएँ और error code
+<a href="../security-model/#lan-destination-rules">अनुमतियाँ और स्लॉट</a> में हैं।</p>
 <h2 id="7-sign-your-plugin">7. अपने प्लगइन पर सिग्नेचर करें<a class="headerlink" href="#7-sign-your-plugin" title="Permanent link">¶</a></h2>
 <div class="admonition info">
 <p class="admonition-title">सिग्नेचर क्या साबित करता है</p>
@@ -3734,27 +3868,27 @@ transparency log।</p>
 <ol>
 <li>
 <p><strong>एक बार: कुंजी का जोड़ा बनाएँ।</strong></p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1"># एक असली passphrase चुनें; cosign.key निजी रहती है, इसे कभी commit न करें</span>
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="nv">COSIGN_PASSWORD</span><span class="o">=</span><span class="s2">"your-passphrase"</span><span class="w"> </span>cosign<span class="w"> </span>generate-key-pair
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="c1"># -&gt; cosign.key (निजी) और cosign.pub (वह फ़ाइल जो आप बाँटते हैं)</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># एक असली passphrase चुनें; cosign.key निजी रहती है, इसे कभी commit न करें</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="nv">COSIGN_PASSWORD</span><span class="o">=</span><span class="s2">"your-passphrase"</span><span class="w"> </span>cosign<span class="w"> </span>generate-key-pair
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="c1"># -&gt; cosign.key (निजी) और cosign.pub (वह फ़ाइल जो आप बाँटते हैं)</span>
 </span></code></pre></div>
 </li>
 <li>
 <p><strong>हर रिलीज़ पर: अपनी public key प्लगइन की जड़ में रखें, ZIP बनाएँ, फिर
    साइन करें</strong>, ठीक उसी फ़ाइल पर जो आप बाँटेंगे।</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>cp<span class="w"> </span>cosign.pub<span class="w"> </span>hello-plugin/cosign.pub
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="nb">cd</span><span class="w"> </span>hello-plugin<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>zip<span class="w"> </span>-r<span class="w"> </span>../hello-plugin.zip<span class="w"> </span>.<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>..
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>
-</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="nv">COSIGN_PASSWORD</span><span class="o">=</span><span class="s2">"your-passphrase"</span><span class="w"> </span>cosign<span class="w"> </span>sign-blob<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="w">  </span>--key<span class="w"> </span>cosign.key<span class="w"> </span>--tlog-upload<span class="o">=</span><span class="nb">false</span><span class="w"> </span>--yes<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="w">  </span>--output-signature<span class="w"> </span>hello-plugin.zip.sig<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="w">  </span>hello-plugin.zip
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>cp<span class="w"> </span>cosign.pub<span class="w"> </span>hello-plugin/cosign.pub
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="nb">cd</span><span class="w"> </span>hello-plugin<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>zip<span class="w"> </span>-r<span class="w"> </span>../hello-plugin.zip<span class="w"> </span>.<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>..
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="nv">COSIGN_PASSWORD</span><span class="o">=</span><span class="s2">"your-passphrase"</span><span class="w"> </span>cosign<span class="w"> </span>sign-blob<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="w">  </span>--key<span class="w"> </span>cosign.key<span class="w"> </span>--tlog-upload<span class="o">=</span><span class="nb">false</span><span class="w"> </span>--yes<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="w">  </span>--output-signature<span class="w"> </span>hello-plugin.zip.sig<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="w">  </span>hello-plugin.zip
 </span></code></pre></div>
 </li>
 <li>
 <p><strong>भेजने से पहले जाँचें</strong>, उसी जाँच से जो सर्वर करता है:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>cosign<span class="w"> </span>verify-blob<span class="w"> </span>--key<span class="w"> </span>cosign.pub<span class="w"> </span>--signature<span class="w"> </span>hello-plugin.zip.sig<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">  </span>--insecure-ignore-tlog<span class="w"> </span>hello-plugin.zip<span class="w">      </span><span class="c1"># -&gt; Verified OK</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>cosign<span class="w"> </span>verify-blob<span class="w"> </span>--key<span class="w"> </span>cosign.pub<span class="w"> </span>--signature<span class="w"> </span>hello-plugin.zip.sig<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">  </span>--insecure-ignore-tlog<span class="w"> </span>hello-plugin.zip<span class="w">      </span><span class="c1"># -&gt; Verified OK</span>
 </span></code></pre></div>
 </li>
 <li>
@@ -3911,9 +4045,14 @@ transparency log।</p>
 <td>होस्ट जोड़ें, या अनुमति हटा दें।</td>
 </tr>
 <tr>
-<td><code>plugin already installed at version 1.0.0, new version must be higher</code></td>
-<td>ZIP में वही वर्ज़न है जो इंस्टॉल है।</td>
-<td><code>version</code> बढ़ाएँ, या पहले अनइंस्टॉल करें।</td>
+<td><code>FetchLan</code> <code>FAILED_PRECONDITION</code> लौटाता है</td>
+<td>प्लगइन को कोई सर्वर नहीं दिया गया, अनुमति रद्द कर दी गई (अनुमतियाँ बदलने वाला अपडेट उसे रद्द कर देता है), या सर्वर का नाम अब किसी दूसरे पते पर हल होता है।</td>
+<td>प्लगइन के कार्ड पर सर्वर दें, या उसके नए पते की पुष्टि करें।</td>
+</tr>
+<tr>
+<td>"वर्ज़न 1.0.0 पहले से इंस्टॉल है" (अपलोड <code>409</code> लौटाता है, कोड <code>plugin_version_installed</code>, या पुराने ZIP के लिए <code>plugin_version_older</code>)</td>
+<td>ZIP में वही वर्ज़न है जो इंस्टॉल है, या उससे पुराना।</td>
+<td><code>version</code> को इंस्टॉल वर्ज़न से ऊपर बढ़ाएँ, या पहले अनइंस्टॉल करें।</td>
 </tr>
 <tr>
 <td><code>signature does not match the package and its signing key</code></td>
@@ -3950,7 +4089,7 @@ example: examples/plugins/nodejs-example/main.js, plugin.yaml
 env vars: internal/adapters/driven/pluginrunner/runner_start.go (EVEY_PLUGIN_ID, EVEY_PLUGIN_SOCK, EVEY_HOST_SOCK)
 upload route, fields: internal/adapters/driving/http/plugin_asset_handler.go (plugin, sig, accept_permission_changes)
 host RPC permissions: internal/adapters/driving/grpcapi/plugin_interceptor.go ; peer auth: internal/adapters/driving/pluginhost/peer_creds.go
-host RPCs: internal/adapters/driving/pluginhost/host_server.go - Log, GetConfig, SetConfig, GetData ; fetch.go - Fetch (GET/HEAD, maxFetchBytes, fetchTimeout)
+host RPCs: internal/adapters/driving/pluginhost/host_server.go - Log, GetConfig, SetConfig, GetData ; fetch.go - Fetch (GET/HEAD, maxFetchBytes, fetchTimeout) ; fetch_lan.go - FetchLan
 frame connect-src: frontend/packages/client/src/plugins/hostProtocol.ts - buildConnectSrc ; internal/adapters/driving/http/plugin_frame_handler.go - pluginFramePolicy
 bridge: frontend/packages/client/src/plugins/bridgeScript.ts - EveyBridge
 cosign: internal/adapters/driven/pluginrunner/cosign.go - NewCosignVerifier, readPackageKey, verifyBlobSignature ; cosign 3 vs --tlog-upload=false: release run of the project's plugin repositories (cosign-installer default) ; internal/config/config.go - CosignPolicy validation

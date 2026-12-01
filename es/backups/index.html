@@ -1246,6 +1246,56 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#secrets-encrypted-at-rest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Secretos cifrados en reposo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Secretos cifrados en reposo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#moving-an-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mover una instalación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-the-key-file-is-damaged" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Si el archivo de clave está dañado
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rotating-the-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cambiar la clave
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#restore-a-backup" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2503,6 +2553,8 @@
       
         
       
+        
+      
     
     
     
@@ -2722,11 +2774,41 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../administration/automations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Automations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
         
           
+        
+      
         
       
         
@@ -2748,7 +2830,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2770,14 +2852,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_7" id="__nav_6_7_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2787,6 +2869,34 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/playback-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Escribir un cliente de reproducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
               
             
               
@@ -3208,6 +3318,56 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#secrets-encrypted-at-rest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Secretos cifrados en reposo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Secretos cifrados en reposo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#moving-an-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mover una instalación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-the-key-file-is-damaged" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Si el archivo de clave está dañado
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rotating-the-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cambiar la clave
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#restore-a-backup" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3347,6 +3507,50 @@ línea de comandos. Restaurar una copia siempre vacía esas tablas.</p>
 datos y una breve descripción con su suma de verificación (SHA256) y su
 versión de esquema.</p>
 </details>
+<h2 id="secrets-encrypted-at-rest">Secretos cifrados en reposo<a class="headerlink" href="#secrets-encrypted-at-rest" title="Permanent link">¶</a></h2>
+<p>Las credenciales que Evey tiene que volver a leer se guardan cifradas en la
+base de datos: las claves de API de metadatos y subtítulos, la contraseña SMTP,
+el secreto de cliente SSO, la clave privada de las notificaciones push (VAPID),
+los campos secretos de los ajustes de un plugin, la clave del destino de red
+local de un plugin, y el secreto de firma y los valores de cabeceras propias de
+cada webhook. Las contraseñas de las cuentas, las claves de API, las sesiones y
+los enlaces de restablecimiento no están en esta lista: la base solo guarda un
+hash de ellos.</p>
+<p>La clave maestra es el archivo <code>./evey-data/keys/secrets.key</code> (en el
+contenedor <code>/data/keys/secrets.key</code>, o la ruta de <code>EVEY_SECRETS_KEY_FILE</code>).
+Evey lo crea en el primer arranque, legible solo por el servidor. Nunca se
+escribe en la base de datos, así que nunca en una copia, y ningún entorno
+aislado de plugin puede leerlo.</p>
+<ul>
+<li><strong>Lo que protege:</strong> un volcado de la base o un archivo de copia por sí solo.
+  Copiado, filtrado o restaurado en otro sitio, no contiene ninguna credencial
+  utilizable.</li>
+<li><strong>Lo que no protege:</strong> quien tenga acceso a la máquina, o una copia completa
+  de <code>./evey-data</code> con su carpeta <code>keys</code>, tiene la clave junto a los datos.
+  Proteja esa carpeta como las contraseñas que guarda.</li>
+</ul>
+<h3 id="moving-an-installation">Mover una instalación<a class="headerlink" href="#moving-an-installation" title="Permanent link">¶</a></h3>
+<p>Copie <code>keys/secrets.key</code> junto con la copia (una copia de toda la carpeta
+<code>./evey-data</code> lo incluye). Restaurada sin su clave, la base funciona, pero cada
+secreto cifrado se lee como vacío: el panel de administración marca cada uno
+<strong>Vuelva a escribirlo</strong> y el panel principal los lista. Un valor escrito de
+nuevo se guarda con la clave presente; volver a poner el antiguo archivo de
+clave los hace legibles otra vez.</p>
+<h3 id="when-the-key-file-is-damaged">Si el archivo de clave está dañado<a class="headerlink" href="#when-the-key-file-is-damaged" title="Permanent link">¶</a></h3>
+<p>Un <code>secrets.key</code> que existe pero no se puede leer nunca se sobrescribe. El
+servidor arranca, el panel indica que la clave no se puede leer, y cada
+guardado de un secreto se rechaza hasta que se repare el archivo: un secreto
+nunca se guarda en claro. Un archivo ausente se sustituye por una clave nueva,
+y los valores cifrados con la antigua hay que volver a escribirlos.</p>
+<h3 id="rotating-the-key">Cambiar la clave<a class="headerlink" href="#rotating-the-key" title="Permanent link">¶</a></h3>
+<p>El archivo contiene una clave por línea, <code>id:clave</code> (la clave en base64); la
+primera línea es la que cifra los secretos nuevos. Para cambiarla, detenga el
+servidor, añada una nueva primera línea y conserve la antigua debajo, y
+arránquelo: en cada arranque, Evey vuelve a cifrar cada secreto con la primera
+clave. Cuando el panel ya no tenga nada que volver a escribir, la línea antigua
+puede quitarse.</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">printf</span><span class="w"> </span><span class="s1">'%s:%s\n'</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>openssl<span class="w"> </span>rand<span class="w"> </span>-hex<span class="w"> </span><span class="m">4</span><span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>openssl<span class="w"> </span>rand<span class="w"> </span>-base64<span class="w"> </span><span class="m">32</span><span class="k">)</span><span class="s2">"</span>
+</span></code></pre></div>
 <h2 id="restore-a-backup">Restaurar una copia<a class="headerlink" href="#restore-a-backup" title="Permanent link">¶</a></h2>
 <p><strong>Administración → Copia de seguridad y restauración</strong> muestra la lista de
 copias. Restaura una desde la lista, o sube un archivo con <strong>Restaurar desde
@@ -3365,8 +3569,8 @@ copias de seguridad hechas antes de una actualización
 <a href="../runbooks/recovery/">Recuperación</a>.</p>
 <h2 id="updating-evey">Actualizar Evey<a class="headerlink" href="#updating-evey" title="Permanent link">¶</a></h2>
 <p>En la carpeta que contiene tu archivo compose:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>pull<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>logs<span class="w"> </span>-f<span class="w"> </span>evey
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>pull<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>logs<span class="w"> </span>-f<span class="w"> </span>evey
 </span></code></pre></div>
 <p>Eso es toda la actualización.</p>
 <ul>

@@ -2389,6 +2389,8 @@
       
         
       
+        
+      
     
     
     
@@ -2632,6 +2634,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#lan-destination-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        局域网目标规则
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#slot-whitelist" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2735,11 +2748,41 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../administration/automations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Automations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
         
           
+        
+      
         
       
         
@@ -2764,7 +2807,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2786,14 +2829,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_7" id="__nav_6_7_label" tabindex="">
+              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2803,6 +2846,34 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/playback-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    编写播放客户端
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
               
             
               
@@ -3246,6 +3317,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#lan-destination-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        局域网目标规则
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#slot-whitelist" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3325,7 +3407,7 @@
 <p>无论清单里声明了什么：</p>
 <ul>
 <li>插件只看得到它自己的目录，看不到服务器的数据；</li>
-<li>它没有直接的网络访问：带 <code>network</code> 权限的插件，只能通过宿主的 <code>Fetch</code> 调用访问它 <code>external_fetch</code> 列表里的主机，不能访问其他任何主机；</li>
+<li>它没有直接的网络访问：带 <code>network</code> 权限的插件，只能通过宿主的 <code>Fetch</code> 调用访问它 <code>external_fetch</code> 列表里的主机，不能访问其他任何主机；有 <code>network.lan</code> 时，它还能通过 <code>FetchLan</code> 访问管理员授予它的、管理员网络中的那些服务器；</li>
 <li>没有 <code>subprocess</code> 权限时，它不能启动子进程（线程可以正常使用）；</li>
 <li>它在资源限制下运行，管理员可以调整这些限制：默认 256 MiB 内存、64 个进程和线程、它的目录 100 MiB 磁盘空间，以及较低的 CPU 优先级。</li>
 </ul>
@@ -3344,6 +3426,14 @@
 <tr>
 <td><code>network</code></td>
 <td>后端可以调用 <code>Fetch</code>。必须同时提供一个非空的 <code>external_fetch</code> 列表；没有的话安装会被拒绝。进程本身仍然没有任何套接字。</td>
+</tr>
+<tr>
+<td><code>network.lan</code></td>
+<td>后端可以调用 <code>FetchLan</code>，访问管理员在安装之后授予的、管理员网络中的那些服务器，每台都是一个有自己地址和密钥的来源。清单不指定任何主机。没有授权时，每次调用都会被拒绝。请看<a href="#lan-destination-rules">局域网目标规则</a>。</td>
+</tr>
+<tr>
+<td><code>history.import</code></td>
+<td>后端可以调用 <code>ImportWatchHistory</code>，并接收 <code>history.users</code> 和 <code>history.export</code> 事件，仅限管理员为此插件准备或运行导入时。请看<a href="../api-reference/#watch-history-import">观看历史导入</a>。</td>
 </tr>
 <tr>
 <td><code>subprocess</code></td>
@@ -3455,6 +3545,87 @@
 目标主机要和您的列表匹配（不区分大小写），目标端口要和条目匹配（未声明端口时为 80 或 443）；DNS 解析之后，私有或保留地址一律拒绝；
 响应体最大 8 MiB，一次请求最长 20 秒。重定向会再次按列表、端口规则和地址规则检查。</p>
 <p>同一份主机列表，加上 <code>https://</code> 前缀，也就是插件框架的 <code>connect-src</code>：小组件可以直接调用这些主机，但只能走 <code>https</code>。</p>
+<h2 id="lan-destination-rules">局域网目标规则<a class="headerlink" href="#lan-destination-rules" title="Permanent link">¶</a></h2>
+<p><code>network.lan</code> 让插件可以访问管理员网络中的服务器，例如 <code>192.168.1.10</code> 上的一台 Jellyfin 或 Plex。
+每台获得授权的服务器都是插件的一个<em>来源</em>，有自己的 id、标签、地址、密钥和服务器类型；一个插件最多有 16 个。
+清单不指定任何主机：管理员在安装之后于插件页面上输入每台服务器的地址，查看它解析到的地址，以及通过 HTTPS 时其证书公钥的指纹，
+然后确认这两者（<a href="../#give-a-plugin-access-to-a-server-of-your-network">让插件访问您网络中的一台服务器</a>）。
+只有这次确认才会写入授权；插件既不能读取也不能修改它。插件用 <code>source_id</code> 指明每个请求的来源，宿主在 <code>history.users</code> 和 <code>history.export</code> 事件中把它交给插件；
+空的 <code>source_id</code> 仅当插件恰好有一个来源时才被接受。</p>
+<p>插件提供什么，以及它永远看不到什么：</p>
+<ul>
+<li>插件提供一个以 <code>/</code> 开头、带查询串的<strong>路径</strong>（<code>/Items?userId=...&amp;limit=500</code>）。完整的 URL、以 <code>//</code> 开头的路径、
+  反斜杠或控制字符都会被拒绝。服务器根据授权的协议、主机和端口构建 URL：恰好是这些，没有通配符。</li>
+<li>插件永远看不到主机、地址或密钥。密钥由管理员输入，并由管理员选择服务器如何添加它：放在请求头或查询参数中，
+  使用管理员选定的名称，可以是密钥本身，也可以放在管理员围绕它写出的值中（<code>MediaBrowser Token="{key}"</code>：
+  <code>{key}</code> 恰好一次，仅限可打印字符，不含换行，最多 256 个）。插件发送的同名请求头或查询参数会先被丢弃。
+  返回给插件的错误信息不包含 URL，密钥和发送的完整值都会从响应头中删去（回显查询串的 <code>Location</code>），
+  长度为 8 个字符或以上时，也会从响应体中删去。</li>
+<li>该密钥以加密形式保存在数据库中（见<a href="../../backups/#secrets-encrypted-at-rest">机密的静态加密</a>），只在把它加入的那一次请求中解密。它与所属插件和来源绑定：被复制到另一个来源上的已封存密钥无法打开。主密钥文件位于数据文件夹的 <code>keys</code> 目录中，任何插件沙箱都无法读取。</li>
+<li><code>X-Forwarded-*</code>、<code>Forwarded</code>、<code>X-Real-IP</code>、<code>Via</code>，以及服务器用来读取客户端地址的请求头，都会从插件的请求头中丢弃，
+  <code>FetchLan</code> 和 <code>Fetch</code> 都是如此。</li>
+</ul>
+<p>服务器在每个请求上强制执行的规则：</p>
+<ul>
+<li>只允许 <code>GET</code> 和 <code>HEAD</code>；响应体最大 8 MiB（<code>truncated</code> 会注明是否被截断），请求最长 20 秒，请求头最大 8 KiB，
+  一个插件同时最多有 4 个进行中的请求，<code>Fetch</code> 和 <code>FetchLan</code> 合计。</li>
+<li>3xx 会原样返回给插件，从不跟随。</li>
+<li>服务器只连接管理员确认过的地址，不连接其他任何地址。名称在连接之前会重新解析：当它不再指向已确认的地址时，
+  请求会被拒绝，直到管理员确认新的地址。服务器自身 Docker 网络中某个容器的名称（例如 <code>jellyfin</code>）是例外：
+  Docker 在反向解析该容器的地址时会给出这个容器的名称，后面跟着网络的名称，也就是它为服务器自身地址给出的那个网络名称，因此服务器在每次请求时重新识别它，只连接这些网络内的这一个地址，端口保持固定。
+  其他任何单标签名称，无论是网络别名还是由上游解析器应答的名称，都和普通名称一样需要确认并固定。仍有一种情况未被排除：如果 Docker 上游的解析器在反向解析这些网络中某个空闲地址时，应答了所填名称加上同一个网络名称，它会被当作容器。回环地址、链路本地地址、未指定地址和多播地址，服务器自己的地址，服务器自身网络的网络地址和广播地址，以及云元数据服务（<code>100.100.100.200</code>、<code>fd00:ec2::254</code>，以及名称 <code>metadata.google.internal</code>、<code>metadata</code> 和 <code>instance-data</code>），在任何情况下都会被拒绝：在检查时、授权时以及每次连接时都是如此，之前确认过的地址也不例外。自动化拒绝的是同一份列表。</li>
+<li>通过 HTTPS 时，服务器的证书必须带有管理员确认过其 SHA-256 指纹的那把公钥。证书链和名称不做检查：
+  家庭网络中的服务器使用自签名证书，或者为另一个名称签发的证书（Plex：<code>*.plex.direct</code>），所以固定的密钥就是检查本身。
+  这项检查无法关闭。</li>
+<li>接受普通 HTTP：管理员会收到警告，密钥和数据将以未加密方式传输。</li>
+</ul>
+<p>撤销一个来源会删除它，连同它的密钥、其用户的导入对应关系和它上一次的导入报告。当更新增加或删除插件的某个权限时，该插件的每个来源都会被删除，由管理员重新授予。在演示实例上，<code>FetchLan</code> 总是被拒绝。</p>
+<table>
+<thead>
+<tr>
+<th>情况</th>
+<th>代码</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>没有授予目标、授权已被撤销，或者 <code>source_id</code> 不是插件任何一个来源</td>
+<td><code>FAILED_PRECONDITION</code></td>
+</tr>
+<tr>
+<td>插件有多个来源而 <code>source_id</code> 为空（"several sources: say which one"）</td>
+<td><code>FAILED_PRECONDITION</code></td>
+</tr>
+<tr>
+<td>名称不再解析到管理员确认过的地址</td>
+<td><code>FAILED_PRECONDITION</code></td>
+</tr>
+<tr>
+<td>服务器的证书不再带有固定的密钥</td>
+<td><code>FAILED_PRECONDITION</code></td>
+</tr>
+<tr>
+<td>插件已被禁用、实例是演示实例，或者该地址属于始终被拒绝的地址</td>
+<td><code>PERMISSION_DENIED</code></td>
+</tr>
+<tr>
+<td>不是路径的路径、<code>GET</code> 或 <code>HEAD</code> 之外的方法、超过 8 KiB 的请求头</td>
+<td><code>INVALID_ARGUMENT</code></td>
+</tr>
+<tr>
+<td>该插件已有 4 个进行中的请求</td>
+<td><code>RESOURCE_EXHAUSTED</code></td>
+</tr>
+<tr>
+<td>请求耗时超过 20 秒</td>
+<td><code>DEADLINE_EXCEEDED</code></td>
+</tr>
+<tr>
+<td>服务器无法访问</td>
+<td><code>UNAVAILABLE</code></td>
+</tr>
+</tbody>
+</table>
 <h2 id="slot-whitelist">插槽白名单<a class="headerlink" href="#slot-whitelist" title="Permanent link">¶</a></h2>
 <p>插件只能在明确允许的插槽里注入界面。关键的路径有意不在其中。</p>
 <table>
@@ -3529,6 +3700,8 @@
    权限、能力、插槽和 <code>external_fetch</code> 有哪些不同。</li>
 <li>如果有不同，管理员必须先确认，更新才会应用（<code>requires_ack = true</code>；通过上传路由时为 <code>accept_permission_changes=true</code>）。</li>
 <li>包的哈希值在预览时记下，在应用时核对：被分析的 ZIP，就是被安装的那个 ZIP。</li>
+<li>当差异增加或删除了某个权限时，插件的<a href="#lan-destination-rules">局域网目标</a>（如果有）会在应用时被撤销：
+   管理员需要重新授予它们。</li>
 <li>签名密钥要检查连续性：用与已安装版本不同的密钥签名、或不再签名的更新会被拒绝，直到管理员接受新的发布者。在 <code>EVEY_PLUGINS_COSIGN_POLICY=enforce</code> 下，即使预览通过了，只要应用这一步的签名不受信任或无效，更新就会被阻止。</li>
 </ol>
 <h2 id="automatic-updates">自动更新<a class="headerlink" href="#automatic-updates" title="Permanent link">¶</a></h2>
@@ -3567,6 +3740,7 @@ subprocess, deny-fork, deny-inet, render-dev: cmd/evey-plugin-launcher/main.go ;
 resource defaults: internal/config/config.go - Plugins
 permission per RPC: internal/adapters/driving/grpcapi/plugin_interceptor.go ; served or not: internal/adapters/driving/pluginhost/host_server.go
 broker: internal/adapters/driving/pluginhost/fetch.go - Fetch, hostAllowed, maxFetchBytes, fetchTimeout
+LAN destination: internal/adapters/driving/pluginhost/fetch_lan.go - FetchLan ; internal/pkg/ssrf/lan.go ; internal/domain/plugin/lan_destination.go ; internal/adapters/driven/postgres/migrations/000205_plugin_lan_destination_history_import.up.sql
 frame connect-src: frontend/packages/client/src/plugins/hostProtocol.ts - buildConnectSrc ; internal/adapters/driving/http/plugin_frame_handler.go - pluginFramePolicy
 slots: internal/domain/plugin/slots.go - AllowedSlots
 bridge limits: frontend/packages/client/src/plugins/hostProtocol.ts ; token: internal/app/plugin/token_service.go - PluginTokenTTL ; docs/adr/0012-plugin-token-deny-by-default.md

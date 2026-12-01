@@ -2389,6 +2389,8 @@
       
         
       
+        
+      
     
     
     
@@ -2632,6 +2634,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#lan-destination-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regeln für LAN-Ziele
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#slot-whitelist" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2735,11 +2748,41 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../administration/automations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Automations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
         
           
+        
+      
         
       
         
@@ -2764,7 +2807,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2786,14 +2829,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_7" id="__nav_6_7_label" tabindex="">
+              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2803,6 +2846,34 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/playback-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Einen Wiedergabe-Client schreiben
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
               
             
               
@@ -3246,6 +3317,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#lan-destination-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regeln für LAN-Ziele
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#slot-whitelist" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3343,7 +3425,9 @@ ein Plugin angibt, wird stillschweigend gewährt.</p>
 <li>das Plugin sieht sein eigenes Verzeichnis, nicht die Daten des Servers;</li>
 <li>es hat keinen direkten Netzzugang: Ein Plugin mit der Berechtigung
   <code>network</code> erreicht die Hosts seiner Liste <code>external_fetch</code> über den Aufruf
-  <code>Fetch</code> des Hosts, und sonst nichts;</li>
+  <code>Fetch</code> des Hosts, und sonst nichts; mit <code>network.lan</code> erreicht es
+  außerdem über <code>FetchLan</code> die Server aus dem Netzwerk des
+  Administrators, für die der Administrator ihm Zugriff erteilt hat;</li>
 <li>ohne <code>subprocess</code> kann es keine Kindprozesse starten (Threads
   funktionieren);</li>
 <li>es läuft unter Ressourcenlimits, die der Administrator anpassen kann:
@@ -3370,6 +3454,14 @@ unter <code>capabilities</code> angegeben: siehe
 <tr>
 <td><code>network</code></td>
 <td>Das Backend darf <code>Fetch</code> aufrufen. Nur zusammen mit einer nicht leeren Liste <code>external_fetch</code>; ohne sie wird die Installation abgelehnt. Der Prozess selbst hat weiterhin keinen Socket.</td>
+</tr>
+<tr>
+<td><code>network.lan</code></td>
+<td>Das Backend darf <code>FetchLan</code> aufrufen, zu den Servern aus dem Netzwerk des Administrators, die der Administrator nach der Installation freigibt, jeder eine Quelle mit eigener Adresse und eigenem Schlüssel. Das Manifest nennt keinen Host. Ohne Freigabe wird jeder Aufruf abgelehnt. Siehe <a href="#lan-destination-rules">Regeln für LAN-Ziele</a>.</td>
+</tr>
+<tr>
+<td><code>history.import</code></td>
+<td>Das Backend darf <code>ImportWatchHistory</code> aufrufen und erhält die Ereignisse <code>history.users</code> und <code>history.export</code>, nur solange der Administrator für dieses Plugin einen Import vorbereitet oder ausführt. Siehe <a href="../api-reference/#watch-history-import">Import des Wiedergabeverlaufs</a>.</td>
 </tr>
 <tr>
 <td><code>subprocess</code></td>
@@ -3493,6 +3585,137 @@ Adressregel geprüft.</p>
 <p>Dieselbe Hostliste ist das <code>connect-src</code> des Frames des Plugins, jeweils mit
 <code>https://</code> davor: Ein Widget darf diese Hosts direkt aufrufen, nur über
 <code>https</code>.</p>
+<h2 id="lan-destination-rules">Regeln für LAN-Ziele<a class="headerlink" href="#lan-destination-rules" title="Permanent link">¶</a></h2>
+<p><code>network.lan</code> lässt ein Plugin Server aus dem Netzwerk des Administrators
+erreichen, etwa ein Jellyfin oder ein Plex auf <code>192.168.1.10</code>. Jeder
+freigegebene Server ist eine <em>Quelle</em> des Plugins, mit eigener ID,
+Bezeichnung, Adresse, eigenem Schlüssel und Servertyp; ein Plugin hat höchstens
+16. Das Manifest nennt keinen Host: Der Administrator gibt die Adresse jedes
+Servers nach der Installation auf der Seite des Plugins ein,
+sieht, wohin sie aufgelöst wird, und bei HTTPS den Fingerabdruck des
+öffentlichen Schlüssels seines Zertifikats, und bestätigt beides
+(<a href="../#give-a-plugin-access-to-a-server-of-your-network">Einem Plugin Zugriff auf einen Server Ihres Netzwerks geben</a>).
+Nur diese Bestätigung schreibt die Freigabe; das Plugin kann sie weder lesen
+noch ändern. Das Plugin benennt die Quelle jeder Anfrage mit ihrer
+<code>source_id</code>, die der Host ihm in den Ereignissen <code>history.users</code> und
+<code>history.export</code> gibt; eine leere wird nur akzeptiert, wenn das Plugin genau
+eine Quelle hat.</p>
+<p>Was das Plugin angibt und was es nie sieht:</p>
+<ul>
+<li>Das Plugin gibt einen <strong>Pfad</strong> an, der mit <code>/</code> beginnt, mit seiner Query
+  (<code>/Items?userId=...&amp;limit=500</code>). Eine vollständige URL, ein Pfad, der mit
+  <code>//</code> beginnt, ein Backslash oder ein Steuerzeichen wird abgelehnt. Der
+  Server baut die URL aus dem freigegebenen Schema, Host und Port: genau
+  diesen, ohne Platzhalter.</li>
+<li>Das Plugin sieht nie den Host, die Adresse oder den Schlüssel. Der
+  Administrator gibt den Schlüssel ein und wählt, wie der Server ihn
+  hinzufügt: als Header oder als URL-Parameter, unter dem Namen, den er
+  gewählt hat, als bloßer Schlüssel oder in einem Wert, den er darum schreibt
+  (<code>MediaBrowser Token="{key}"</code>: <code>{key}</code> genau einmal, nur druckbare Zeichen,
+  kein Zeilenumbruch, höchstens 256). Ein Header oder URL-Parameter
+  desselben Namens, den das Plugin sendet, wird vorher entfernt.
+  Fehlermeldungen an das Plugin enthalten keine URL, und der Schlüssel wie
+  der ganze gesendete Wert werden aus den Antwort-Headern herausgeschnitten
+  (ein <code>Location</code>, das die Query wiederholt) und, wenn sie 8 Zeichen oder
+  länger sind, aus dem Inhalt.</li>
+<li>Der Schlüssel wird verschlüsselt in der Datenbank gespeichert (siehe
+  <a href="../../backups/#secrets-encrypted-at-rest">Geheimnisse verschlüsselt gespeichert</a>)
+  und nur für die Anfrage entschlüsselt, der er hinzugefügt wird. Er ist an sein Plugin und seine Quelle gebunden: Ein versiegelter Schlüssel, der auf eine andere Quelle kopiert wird, lässt sich nicht öffnen. Die Datei des
+  Hauptschlüssels liegt im Ordner <code>keys</code> des Datenordners, den keine
+  Plugin-Sandbox lesen kann.</li>
+<li><code>X-Forwarded-*</code>, <code>Forwarded</code>, <code>X-Real-IP</code>, <code>Via</code> und der Header, aus dem
+  der Server die Adresse des Clients liest, werden aus den Headern des Plugins
+  entfernt, bei <code>FetchLan</code> wie bei <code>Fetch</code>.</li>
+</ul>
+<p>Was der Server bei jeder Anfrage durchsetzt:</p>
+<ul>
+<li>Nur <code>GET</code> und <code>HEAD</code>; der Inhalt ist auf 8 MiB begrenzt (<code>truncated</code> zeigt
+  es an), die Anfrage auf 20 Sekunden, die Header auf 8 KiB, und ein Plugin
+  hat höchstens 4 Anfragen gleichzeitig offen, <code>Fetch</code> und <code>FetchLan</code>
+  zusammen.</li>
+<li>Ein 3xx wird dem Plugin unverändert zurückgegeben und nie verfolgt.</li>
+<li>Der Server verbindet sich mit der Adresse, die der Administrator bestätigt
+  hat, und mit nichts anderem. Ein Name wird vor dem Verbinden erneut
+  aufgelöst: Zeigt er nicht mehr auf die bestätigte Adresse, wird die Anfrage
+  abgelehnt, bis der Administrator die neue bestätigt. Der Name eines Containers aus
+  den eigenen Docker-Netzwerken des Servers (etwa <code>jellyfin</code>) ist die
+  Ausnahme: Docker beantwortet die Rückwärtsauflösung der Adresse dieses
+  Containers mit seinem Namen, gefolgt vom Namen des Netzwerks, demselben, den
+  es auch für die eigene Adresse des Servers nennt, daher erkennt der Server ihn bei jeder Anfrage erneut und verbindet
+  sich nur mit dieser Adresse innerhalb dieser Netzwerke, der Port bleibt
+  fest. Jeder andere einteilige Name, ein Netzwerk-Alias oder ein Name, den
+  der vorgelagerte Resolver beantwortet, wird wie jeder Name bestätigt und
+  festgelegt. Ein Fall bleibt offen: Ein Docker vorgelagerter Resolver, der
+  die Rückwärtsauflösung einer freien Adresse dieser Netzwerke mit dem
+  eingegebenen Namen und demselben Netzwerknamen beantwortet, wird für einen
+  Container gehalten. Loopback-, Link-Local-, unspezifizierte und
+  Multicast-Adressen, die eigenen Adressen des Servers, die Netzwerk- und
+  Broadcast-Adressen der eigenen Netzwerke des Servers sowie die
+  Metadatendienste der Clouds (<code>100.100.100.200</code>, <code>fd00:ec2::254</code>, die Namen
+  <code>metadata.google.internal</code>, <code>metadata</code> und <code>instance-data</code>) werden in jedem
+  Fall abgelehnt: bei der Prüfung, bei der Freigabe und bei jeder Verbindung,
+  auch für eine früher bestätigte Adresse. Automatisierungen lehnen dieselbe
+  Liste ab.</li>
+<li>Bei HTTPS muss das Zertifikat des Servers den öffentlichen Schlüssel
+  tragen, dessen SHA-256-Fingerabdruck der Administrator bestätigt hat.
+  Seine Kette und sein Name werden nicht geprüft: Ein Server in einem
+  Heimnetz hat ein selbstsigniertes Zertifikat oder eines für einen anderen
+  Namen (Plex: <code>*.plex.direct</code>), also ist der festgelegte Schlüssel die
+  Prüfung. Sie lässt sich nicht abschalten.</li>
+<li>Einfaches HTTP wird angenommen: Der Administrator wird gewarnt, dass
+  Schlüssel und Daten unverschlüsselt übertragen werden.</li>
+</ul>
+<p>Das Widerrufen einer Quelle löscht sie mit ihrem Schlüssel, der Zuordnung
+ihrer Benutzer für den Import und ihrem letzten Importbericht. Alle Quellen
+des Plugins werden gelöscht, wenn ein Update eine Berechtigung des Plugins
+hinzufügt oder entfernt, und der Administrator erteilt sie erneut. Auf einer
+Demo-Instanz wird <code>FetchLan</code> immer abgelehnt.</p>
+<table>
+<thead>
+<tr>
+<th>Fall</th>
+<th>Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kein Ziel freigegeben, die Freigabe wurde widerrufen, oder <code>source_id</code> benennt keine der Quellen des Plugins</td>
+<td><code>FAILED_PRECONDITION</code></td>
+</tr>
+<tr>
+<td><code>source_id</code> leer, obwohl das Plugin mehrere Quellen hat („several sources: say which one“)</td>
+<td><code>FAILED_PRECONDITION</code></td>
+</tr>
+<tr>
+<td>Der Name wird nicht mehr zu der Adresse aufgelöst, die der Administrator bestätigt hat</td>
+<td><code>FAILED_PRECONDITION</code></td>
+</tr>
+<tr>
+<td>Das Zertifikat des Servers trägt den festgelegten Schlüssel nicht mehr</td>
+<td><code>FAILED_PRECONDITION</code></td>
+</tr>
+<tr>
+<td>Das Plugin ist deaktiviert, die Instanz ist eine Demo, oder die Adresse gehört zu denen, die immer abgelehnt werden</td>
+<td><code>PERMISSION_DENIED</code></td>
+</tr>
+<tr>
+<td>Ein Pfad, der kein Pfad ist, eine andere Methode als <code>GET</code> oder <code>HEAD</code>, Header über 8 KiB</td>
+<td><code>INVALID_ARGUMENT</code></td>
+</tr>
+<tr>
+<td>Bereits 4 Anfragen des Plugins offen</td>
+<td><code>RESOURCE_EXHAUSTED</code></td>
+</tr>
+<tr>
+<td>Die Anfrage dauerte länger als 20 Sekunden</td>
+<td><code>DEADLINE_EXCEEDED</code></td>
+</tr>
+<tr>
+<td>Der Server ist nicht erreichbar</td>
+<td><code>UNAVAILABLE</code></td>
+</tr>
+</tbody>
+</table>
 <h2 id="slot-whitelist">Liste der erlaubten Slots<a class="headerlink" href="#slot-whitelist" title="Permanent link">¶</a></h2>
 <p>Plugins dürfen Oberfläche nur in ausdrücklich erlaubte Slots einfügen.
 Kritische Bereiche fehlen absichtlich.</p>
@@ -3584,6 +3807,9 @@ lehnt standardmäßig jede Methode ab, die dieser Token nicht nennt.</p>
    Upload-Route <code>accept_permission_changes=true</code>).</li>
 <li>Der Hash des Pakets wird bei der Vorschau festgehalten und beim Anwenden
    geprüft: Das analysierte ZIP ist genau das ZIP, das installiert wird.</li>
+<li>Fügt der Unterschied eine Berechtigung hinzu oder entfernt er eine, wird
+   die <a href="#lan-destination-rules">LAN-Ziele</a> des Plugins, falls vorhanden, beim
+   Anwenden widerrufen: Der Administrator erteilt sie erneut.</li>
 <li>Der Signaturschlüssel wird auf Kontinuität geprüft: Ein Update, das mit
    einem anderen Schlüssel als die installierte Version signiert oder nicht
    mehr signiert ist, wird abgelehnt, bis der Administrator den neuen
@@ -3640,6 +3866,7 @@ subprocess, deny-fork, deny-inet, render-dev: cmd/evey-plugin-launcher/main.go ;
 resource defaults: internal/config/config.go - Plugins
 permission per RPC: internal/adapters/driving/grpcapi/plugin_interceptor.go ; served or not: internal/adapters/driving/pluginhost/host_server.go
 broker: internal/adapters/driving/pluginhost/fetch.go - Fetch, hostAllowed, maxFetchBytes, fetchTimeout
+LAN destination: internal/adapters/driving/pluginhost/fetch_lan.go - FetchLan ; internal/pkg/ssrf/lan.go ; internal/domain/plugin/lan_destination.go ; internal/adapters/driven/postgres/migrations/000205_plugin_lan_destination_history_import.up.sql
 frame connect-src: frontend/packages/client/src/plugins/hostProtocol.ts - buildConnectSrc ; internal/adapters/driving/http/plugin_frame_handler.go - pluginFramePolicy
 slots: internal/domain/plugin/slots.go - AllowedSlots
 bridge limits: frontend/packages/client/src/plugins/hostProtocol.ts ; token: internal/app/plugin/token_service.go - PluginTokenTTL ; docs/adr/0012-plugin-token-deny-by-default.md

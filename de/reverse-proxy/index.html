@@ -2727,6 +2727,8 @@
       
         
       
+        
+      
     
     
     
@@ -2946,11 +2948,41 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../administration/automations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Automations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
         
           
+        
+      
         
       
         
@@ -2972,7 +3004,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2994,14 +3026,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_7" id="__nav_6_7_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3011,6 +3043,34 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/playback-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Einen Wiedergabe-Client schreiben
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
               
             
               
@@ -3972,9 +4032,19 @@ sonst fallen Funktionen ohne Fehlermeldung aus:</p>
 <td>Das Google-Cast-Sender-SDK lädt nie, also bekommt niemand eine Cast-Schaltfläche. Nur so kann ein Browser Chromecasts im eigenen LAN des Nutzers finden.</td>
 </tr>
 <tr>
+<td><code>https://www.youtube.com</code> <code>https://player.vimeo.com</code></td>
+<td><code>frame-src</code></td>
+<td>Trailer auf der Seite eines Titels öffnen sich in einem leeren Rahmen (YouTube- oder Vimeo-Einbettung).</td>
+</tr>
+<tr>
 <td><code>blob:</code></td>
 <td><code>media-src</code></td>
 <td>MSE-Wiedergabe (hls.js hängt den Stream über eine Blob-URL an).</td>
+</tr>
+<tr>
+<td><code>https:</code></td>
+<td><code>media-src</code></td>
+<td>Ein Trailer, den die Metadatenquelle selbst hostet (direkter Videolink), spielt nicht ab.</td>
 </tr>
 <tr>
 <td><code>blob:</code></td>
@@ -3986,11 +4056,11 @@ sonst fallen Funktionen ohne Fehlermeldung aus:</p>
 <p>Eine bewährte Richtlinie für einen Proxy, der seine eigene setzt, nämlich die,
 die das mitgelieferte Caddy sendet:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>default-src 'self'; base-uri 'self'; object-src 'none';
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>img-src 'self' https: data: blob:; media-src 'self' blob:;
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>img-src 'self' https: data: blob:; media-src 'self' blob: https:;
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>style-src 'self' 'unsafe-inline';
 </span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>script-src 'self' 'wasm-unsafe-eval' https://www.gstatic.com;
 </span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>connect-src 'self' https: wss:; worker-src 'self' blob:; font-src 'self' data:;
-</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>frame-src 'self' https://www.gstatic.com
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>frame-src 'self' https://www.gstatic.com https://www.youtube.com https://player.vimeo.com
 </span></code></pre></div>
 <p><code>base-uri</code> und <code>object-src</code> fallen nicht auf <code>default-src</code> zurück. Eine
 Richtlinie ohne sie lässt also das Einschleusen von <code>&lt;base href&gt;</code> und das

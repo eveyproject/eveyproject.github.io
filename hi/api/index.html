@@ -10,10 +10,10 @@
         <link rel="canonical" href="https://eveyproject.org/hi/api/">
       
       
-        <link rel="prev" href="../webhooks-api-keys/">
+        <link rel="prev" href="../administration/automations/">
       
       
-        <link rel="next" href="public/">
+        <link rel="next" href="playback-client/">
       
       
         
@@ -2389,6 +2389,8 @@
       
         
       
+        
+      
     
     
     
@@ -2609,6 +2611,34 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../administration/automations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Automations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -2618,6 +2648,8 @@
       
         
           
+        
+      
         
       
         
@@ -2642,7 +2674,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7" checked="">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8" checked="">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2664,14 +2696,14 @@
             </a>
             
               
-              <label class="md-nav__link md-nav__link--active" for="__nav_6_7" id="__nav_6_7_label" tabindex="">
+              <label class="md-nav__link md-nav__link--active" for="__nav_6_8" id="__nav_6_8_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_6_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2681,6 +2713,34 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="playback-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    प्लेबैक क्लाइंट लिखना
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
               
             
               
@@ -3137,6 +3197,10 @@
 </thead>
 <tbody>
 <tr>
+<td><a href="playback-client/">प्लेबैक क्लाइंट लिखना</a></td>
+<td>एक प्लेबैक के कॉल, क्रम से, उस ऐप के लिए जो सर्वर से मीडिया चलाता है।</td>
+</tr>
+<tr>
 <td><a href="public/">सार्वजनिक API</a></td>
 <td>साइन-इन किया हुआ उपयोगकर्ता क्या कर सकता है: ब्राउज़ करना, चलाना, सहेजना, अनुरोध करना।</td>
 </tr>
@@ -3152,9 +3216,13 @@
 </table>
 <p>हर <code>.swagger.json</code> फ़ाइल किसी भी OpenAPI टूल (Swagger UI, Postman, Insomnia) में
 import हो जाती है। HTTP route <code>proto/evey/v1/</code> की gRPC परिभाषाओं से बनाए जाते हैं,
-इसलिए फ़ाइल में किसी method का नाम उसके पीछे वाला gRPC method है।</p>
+इसलिए फ़ाइल में किसी method का नाम उसके पीछे वाला gRPC method है। एक फ़ाइल अपवाद है:
+<code>public/streaming.swagger.json</code> उन route को बताती है जिन्हें player सीधे लोड करता है
+(फ़ाइल, HLS और DASH, सबटाइटल, चित्र), जो gRPC method नहीं हैं। यह हाथ से लिखी गई है,
+और जैसे ही यह कोड के route और parameter से मेल नहीं खाती, एक test फ़ेल हो जाता है
+(<a href="https://github.com/eveyproject/evey/blob/master/docs/adr/0032-streaming-routes-are-public-api.md">ADR-0032</a>)।</p>
 <h2 id="authentication">पहचान<a class="headerlink" href="#authentication" title="Permanent link">¶</a></h2>
-<p>API तक तीन तरह की पहचान पहुँचती है, सब <code>Authorization</code> header में:</p>
+<p>API तक चार तरह की पहचान पहुँचती है, सब <code>Authorization</code> header में स्वीकार होती हैं:</p>
 <table>
 <thead>
 <tr>
@@ -3175,6 +3243,11 @@ import हो जाती है। HTTP route <code>proto/evey/v1/</code> क�
 <td><code>Bearer evey_...</code> (<code>Bearer</code> लगाना वैकल्पिक है)। दायरे वाली, रद्द की जा सकने वाली: <a href="../webhooks-api-keys/">वेबहुक और API कुंजियाँ</a>।</td>
 </tr>
 <tr>
+<td>स्ट्रीम token</td>
+<td>एक player, एक ही मीडिया के लिए</td>
+<td><code>POST /api/v1/media/{id}/stream-token</code> से बनता है, और सिर्फ़ उसी मीडिया के प्लेबैक route इसे स्वीकार करते हैं। जो player header नहीं भेज सकता वह इसे URL में रखता है (<code>?token=</code>); प्लेबैक URL में सेशन token मना किया जाता है।</td>
+</tr>
+<tr>
 <td>प्लगइन token</td>
 <td>प्लगइन का इंटरफ़ेस, होस्ट पेज के ज़रिए</td>
 <td>एक प्लगइन और एक उपयोगकर्ता के लिए पाँच मिनट को बनाया जाता है; इसमें प्लगइन को मिले दूसरे दायरे भी हो सकते हैं, पर इसे सिर्फ़ <code>public</code> और <code>prefs</code> से जुड़े method स्वीकार करते हैं; हर दूसरा method इसे मना करता है। फ़्रेम के पास यह कभी नहीं होता: होस्ट पेज कॉल आगे भेजता है।</td>
@@ -3185,14 +3258,17 @@ import हो जाती है। HTTP route <code>proto/evey/v1/</code> क�
 (<a href="https://github.com/eveyproject/evey/blob/master/docs/adr/0003-plugin-scoped-tokens.md">ADR-0003</a>,
 <a href="https://github.com/eveyproject/evey/blob/master/docs/adr/0012-plugin-token-deny-by-default.md">ADR-0012</a>)।</p>
 <h2 id="regeneration">फ़ाइलें फिर से बनाना<a class="headerlink" href="#regeneration" title="Permanent link">¶</a></h2>
-<p>योगदान करने वालों के लिए: फ़ाइलें protobuf परिभाषाओं से फिर से बनाई जाती हैं।</p>
+<p>योगदान करने वालों के लिए: बनाई गई फ़ाइलें protobuf परिभाषाओं से फिर से बनाई जाती हैं।
+<code>sync.py</code> <code>public/streaming.swagger.json</code> को नहीं छूता; उसे हाथ से, उन route के साथ
+बदला जाता है जिन्हें वह बताती है।</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>buf<span class="w"> </span>generate<span class="w"> </span>--template<span class="w"> </span>buf.gen.local.yaml
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>python3<span class="w"> </span>docs/api/sync.py
 </span></code></pre></div>
 <!-- sources
 session token, api key, plugin token: internal/adapters/driving/grpcapi/interceptors/auth.go - authenticate, authenticateAPIKey, authorizePluginToken
 plugin token: internal/app/plugin/token_service.go - PluginTokenTTL ; internal/pkg/auth/plugin_jwt.go - AllowedPluginScopes ; docs/adr/0003-plugin-scoped-tokens.md ; docs/adr/0012-plugin-token-deny-by-default.md
-generation: docs/api/sync.py ; buf.gen.local.yaml
+stream token: internal/adapters/driving/http/stream_token_handler.go ; internal/adapters/driving/http/helpers.go - tokenRedactMiddlewareFn, jwtQueryAllowed
+generation: docs/api/sync.py ; buf.gen.local.yaml ; streaming spec: internal/contractguard/streaming_spec_test.go
 -->
 
 
@@ -3234,7 +3310,7 @@ generation: docs/api/sync.py ; buf.gen.local.yaml
       <nav class="md-footer__inner md-grid" aria-label="फुटर">
         
           
-          <a href="../webhooks-api-keys/" class="md-footer__link md-footer__link--prev" aria-label="पिछला: वेबहुक और API keys">
+          <a href="../administration/automations/" class="md-footer__link md-footer__link--prev" aria-label="पिछला: Automations">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
@@ -3244,20 +3320,20 @@ generation: docs/api/sync.py ; buf.gen.local.yaml
                 पिछला
               </span>
               <div class="md-ellipsis">
-                वेबहुक और API keys
+                Automations
               </div>
             </div>
           </a>
         
         
           
-          <a href="public/" class="md-footer__link md-footer__link--next" aria-label="आगामी: पब्लिक API">
+          <a href="playback-client/" class="md-footer__link md-footer__link--next" aria-label="आगामी: प्लेबैक क्लाइंट लिखना">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 आगामी
               </span>
               <div class="md-ellipsis">
-                पब्लिक API
+                प्लेबैक क्लाइंट लिखना
               </div>
             </div>
             <div class="md-footer__button md-icon">

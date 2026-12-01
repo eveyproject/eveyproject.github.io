@@ -2389,6 +2389,8 @@
       
         
       
+        
+      
     
     
     
@@ -2569,6 +2571,28 @@
     <span class="md-ellipsis">
       
         Plugins de metadatos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#give-a-plugin-access-to-a-server-of-your-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dar a un plugin acceso a un servidor de tu red
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#import-watch-history-from-jellyfin-or-plex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Importar el historial de visionado desde Jellyfin o Plex
       
     </span>
   </a>
@@ -2763,11 +2787,41 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../administration/automations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Automations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
         
           
+        
+      
         
       
         
@@ -2792,7 +2846,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2814,14 +2868,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_7" id="__nav_6_7_label" tabindex="">
+              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2831,6 +2885,34 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/playback-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Escribir un cliente de reproducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
               
             
               
@@ -3302,6 +3384,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#give-a-plugin-access-to-a-server-of-your-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dar a un plugin acceso a un servidor de tu red
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#import-watch-history-from-jellyfin-or-plex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Importar el historial de visionado desde Jellyfin o Plex
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-a-plugin-can-do-on-your-host" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3414,6 +3518,12 @@ principio.</p>
 <td>Plugin</td>
 <td>Lista los duplicados probables y las películas que faltan en una saga numerada. Lee la biblioteca y nunca toca un archivo.</td>
 <td><a href="https://github.com/eveyproject/evey-plugin-librarian">evey-plugin-librarian</a></td>
+</tr>
+<tr>
+<td>Switcher</td>
+<td>Plugin</td>
+<td>Trae lo que han visto los usuarios de un servidor Jellyfin o Plex, y el resto que elijas, desde un servidor o desde varios (<a href="#import-watch-history-from-jellyfin-or-plex">más abajo</a>).</td>
+<td><a href="https://github.com/eveyproject/evey-plugin-switcher">evey-plugin-switcher</a></td>
 </tr>
 <tr>
 <td>CShell</td>
@@ -3539,7 +3649,7 @@ seguido y por hora; cuando se agota la cuota, la comprobación se detiene
 hasta su siguiente ejecución.</p>
 <h2 id="manage-the-installed-plugins">Gestionar los plugins instalados<a class="headerlink" href="#manage-the-installed-plugins" title="Permanent link">¶</a></h2>
 <p>Cada tarjeta muestra el estado del plugin (<strong>Activado</strong> o <strong>Desactivado</strong>) y
-ofrece:</p>
+ofrece las acciones siguientes. Una insignia <strong>API obsoleta</strong> aparece cuando el plugin en ejecución ha enviado un campo obsoleto de la API de plugins desde su inicio: funciona como antes, y su descripción emergente nombra el campo y su sustituto. Actualiza el plugin, o pide a su autor que use los campos actuales.</p>
 <table>
 <thead>
 <tr>
@@ -3648,13 +3758,251 @@ actualización del título desde TMDB nunca sobrescribe el texto del plugin;
 desactivar el plugin oculta ese texto, desinstalarlo lo borra.</p>
 <p>Las temporadas y los episodios conservan el texto de TMDB, y la búsqueda sigue
 encontrando los títulos de TMDB.</p>
+<h2 id="give-a-plugin-access-to-a-server-of-your-network">Dar a un plugin acceso a un servidor de tu red<a class="headerlink" href="#give-a-plugin-access-to-a-server-of-your-network" title="Permanent link">¶</a></h2>
+<p>Un plugin con el permiso <code>network.lan</code> puede hablar con los servidores de tu
+propia red a los que le des acceso: un Jellyfin, un Plex, un NAS, uno o
+varios. Su manifiesto no nombra ningún servidor: eres tú quien añade cada uno
+en <strong>Servidor de tu red</strong>, en la página del plugin, después de la
+instalación, y mientras no lo hagas, el plugin no llega a nada. El plugin
+nunca conoce la dirección de un servidor ni su clave; pide al servidor de Evey
+una ruta en uno de sus servidores, y Evey añade el resto.</p>
+<p>Cada servidor es una tarjeta propia, con su nombre, su tipo y su dirección:
+<strong>Añadir un servidor</strong> abre el formulario de abajo, con dos campos más.
+<strong>Etiqueta</strong> es tu nombre para él («Jellyfin del salón»), obligatoria y única
+para el plugin. <strong>Tipo de servidor</strong> (<em>Detectar automáticamente</em>, <em>Jellyfin</em>,
+<em>Plex</em>) indica al plugin con qué habla; elegir un tipo también preselecciona
+la forma de enviar su clave. Si lo dejas en <em>Detectar automáticamente</em>, el
+plugin lo averigua por sí mismo.</p>
+<ol>
+<li><strong>Escribe la dirección del servidor</strong> en <strong>Dirección del servidor</strong>:
+   esquema, host y puerto, sin ruta: <code>http://192.168.1.10:8096</code>,
+   <code>https://192.168.1.10:8920</code>, o el nombre de un contenedor de la misma red
+   Docker, <code>http://jellyfin:8096</code>. <strong>Comprobar</strong> se conecta a él y muestra lo
+   que Evey encontró.</li>
+<li><strong>Confirma la dirección</strong> (<strong>Esta dirección es mi servidor</strong>). La
+   comprobación muestra la dirección IP a la que se resuelve el nombre. Evey
+   se conecta a esa dirección y a ninguna otra: si el nombre apunta más tarde
+   a otro sitio (una nueva concesión DHCP, una entrada DNS cambiada), las
+   peticiones del plugin se rechazan y la tarjeta indica que la dirección ha
+   cambiado, hasta que confirmes la nueva. El nombre de un contenedor de una
+   red Docker en la que está Evey (el nombre propio del contenedor, no un
+   alias de red) es la excepción: la dirección del contenedor cambia en cada
+   reinicio, así que Evey reconoce de nuevo ese contenedor en cada petición y
+   se conecta solo a él; no hay dirección que confirmar. Cualquier otro nombre
+   sin punto se confirma como los demás.</li>
+<li><strong>En HTTPS, confirma el certificado.</strong> La comprobación muestra la huella
+   SHA-256 de la clave pública del certificado, con su titular y su fecha de
+   caducidad. Compárala con el certificado de tu servidor. Una vez que la
+   confirmas, Evey acepta esa clave y ninguna otra. Esto es lo que hace
+   funcionar un certificado autofirmado, o el certificado de Plex para
+   <code>*.plex.direct</code>: ninguno de los dos puede verificarse como el certificado
+   de un sitio público, así que la clave que confirmaste es la comprobación.
+   Un servidor que recibe una clave nueva (una reinstalación, un certificado
+   renovado con una clave nueva) se rechaza hasta que confirmes la nueva
+   huella. HTTP sin cifrar está permitido, con una advertencia: la clave y los
+   datos cruzan entonces tu red sin cifrar.</li>
+<li>
+<p><strong>Da la clave e indica cómo se envía.</strong> En <strong>Tipo de servidor</strong>, elige tu
+   servidor, pega la clave en <strong>Clave</strong> y después <strong>Conceder acceso</strong>. Para
+   otro servidor, elige <strong>Personalizado</strong>: toma <strong>En una cabecera</strong> o <strong>En un
+   parámetro de URL</strong> en <strong>Cómo se envía la clave</strong>, escribe su nombre en
+   <strong>Nombre de la cabecera o del parámetro</strong> y, cuando el servidor espera algo
+   más que la clave sola, escribe el valor completo en <strong>Valor enviado</strong>, con
+   <code>{key}</code> una vez donde va la clave. El README del plugin indica lo que
+   necesita; para los dos servidores más habituales:</p>
+<table>
+<thead>
+<tr>
+<th>Tipo de servidor</th>
+<th>Se envía como</th>
+<th>Clave</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jellyfin (cabecera Authorization)</td>
+<td>la cabecera <code>Authorization: MediaBrowser Token="&lt;clave&gt;"</code></td>
+<td>Una clave de API de <strong>Dashboard &gt; API Keys</strong> de Jellyfin.</td>
+</tr>
+<tr>
+<td>Jellyfin (parámetro ApiKey en la consulta, alternativa)</td>
+<td>el parámetro de URL <code>ApiKey</code></td>
+<td>La misma clave de API de Jellyfin. Solo cuando la cabecera no llega a Jellyfin (más abajo).</td>
+</tr>
+<tr>
+<td>Plex (X-Plex-Token)</td>
+<td>el parámetro de URL <code>X-Plex-Token</code></td>
+<td>El token del propietario del servidor.</td>
+</tr>
+</tbody>
+</table>
+<p>La clave se guarda en el servidor de Evey, no se vuelve a mostrar nunca y
+solo se envía a ese servidor: la clave de un servidor nunca abre otro.
+<strong>Cambiar</strong> modifica el acceso concedido; cambiar la dirección borra la
+clave: vuelve a escribirla.</p>
+</li>
+</ol>
+<p>Lo que recibe el plugin es lo que responde ese servidor, y el plugin puede
+mostrarlo, en sus widgets, a personas que no son administradores. Da acceso a
+un servidor solo a un plugin al que confiarías lo que esa clave puede leer.</p>
+<p><strong>Revocar</strong> elimina ese servidor a la vez, con su clave guardada, la
+asociación de sus usuarios y el informe de su última importación; los demás
+servidores del plugin se quedan como están. Una actualización del plugin que
+añade o quita un permiso elimina todos sus servidores, y vuelves a
+concederlos después de leer los nuevos permisos. Cada concesión,
+cambio y revocación se anota en el registro de auditoría, sin la clave.</p>
+<h2 id="import-watch-history-from-jellyfin-or-plex">Importar el historial de visionado desde Jellyfin o Plex<a class="headerlink" href="#import-watch-history-from-jellyfin-or-plex" title="Permanent link">¶</a></h2>
+<p>El plugin Switcher lee lo que ha visto cada usuario de un servidor Jellyfin o
+Plex, y Evey marca las mismas películas y episodios en los perfiles que
+elijas: visto o no, dónde se detuvo la reproducción, cuántas veces y cuándo.
+Puede tener varios servidores a la vez, un Jellyfin y un Plex por ejemplo:
+cada uno tiene su propia asociación, su propia simulación y su propio informe,
+en su tarjeta de la página del plugin.</p>
+<p><strong>Lo que copia la importación.</strong> El historial de visionado, siempre. Y, solo
+cuando los marcas para un usuario: los idiomas de audio y de subtítulos, los
+favoritos, los «me gusta» y «no me gusta», las listas de reproducción, la
+foto, los límites parentales y el acceso a las bibliotecas.</p>
+<p><strong>Lo que nunca toca.</strong> Los títulos de Evey y su identificación, todo lo que
+ya está visto (una importación nunca desmarca nada), las contraseñas y el
+servidor de origen, que solo se lee.</p>
+<ol>
+<li><strong>Instala Switcher</strong> desde
+   <a href="#official-plugins">Plugins oficiales</a>. Pide <code>network.lan</code> e
+   <code>history.import</code>.</li>
+<li><strong>Dale acceso a tus servidores</strong>, como se explica
+   <a href="#give-a-plugin-access-to-a-server-of-your-network">más arriba</a>, una
+   tarjeta por servidor.</li>
+<li><strong>Asocia los usuarios.</strong> Abre la página del plugin en la administración,
+   desde el enlace de su tarjeta, y la tarjeta del servidor desde el que
+   importar. <strong>Cargar usuarios</strong> lista los usuarios de ese servidor. Elige, para cada uno, el <strong>Usuario de Evey</strong> y el <strong>Perfil</strong> al
+   que va su historial, y guarda la asociación. Un usuario de origen que se
+   deja en <strong>No importar</strong> se omite: no se escribe nada suyo.
+   La lista muestra también la foto y los ajustes de idioma de cada uno cuando el origen los tiene. Cuando un usuario de origen tiene el nombre de un único usuario de Evey, se sugiere ese usuario, con su perfil del mismo nombre, si no su perfil predeterminado: no se guarda nada hasta que guardas.</li>
+<li><strong>Simula.</strong> El plugin lee el historial de cada usuario asociado, en segundo
+   plano, uno tras otro, y Evey calcula lo que cambiaría la importación, sin
+   escribir nada todavía. Solo se ejecuta una simulación a la vez por plugin:
+   la del servidor siguiente espera a que termine. Las vistas previas de dos
+   servidores pueden entonces esperar lado a lado, cada una aplicada por
+   separado.</li>
+<li><strong>Revisa la vista previa.</strong> Por usuario: los contenidos marcados como vistos
+   por primera vez, las posiciones de reanudación añadidas, las posiciones de
+   Evey que la importación reemplazaría (mostradas aparte: una posición más
+   reciente del origen gana a una más antigua en Evey), las posiciones de Evey
+   conservadas por ser más recientes, los números de reproducciones
+   aumentados en títulos que Evey ya tenía como vistos, las fechas de última
+   reproducción actualizadas y los contenidos no encontrados. Excluye a un
+   usuario para dejarlo fuera de esta importación. Debajo vienen las
+   categorías que puedes añadir, cada una con una casilla desmarcada, que
+   solo se muestra cuando hay algo que hacer:</li>
+<li><strong>Idiomas</strong>, cuando el idioma de audio o de subtítulos del origen
+     difiere del del perfil.</li>
+<li><strong>Favoritos</strong>: los nuevos; un favorito nunca se quita.</li>
+<li><strong>«Me gusta»</strong>: solo se ponen donde el perfil no tiene opinión; otra
+     opinión en Evey se conserva.</li>
+<li><strong>Listas de reproducción</strong>, por nombre en el perfil: se crea una nueva
+     con los contenidos encontrados, en el orden del origen; una que existe
+     se completa con los contenidos que le faltan. Una lista inteligente con
+     ese nombre se deja tal cual.</li>
+<li><strong>Foto</strong>: la del origen sustituye a la del perfil.</li>
+<li><strong>Límites parentales</strong>: el límite de edad y las etiquetas bloqueadas del
+     origen sustituyen a los del perfil, con el control parental activado. El
+     PIN y la marca de perfil infantil nunca se cambian: en un perfil que no
+     es infantil, el límite solo surte efecto cuando tiene un PIN.</li>
+<li><strong>Acceso a las bibliotecas</strong>: para el usuario de Evey, es decir, para
+     cada uno de sus perfiles. Las bibliotecas del origen se asocian a las
+     tuyas por nombre, si no por el nombre de su carpeta; una sin equivalente
+     se indica. Cuando dos usuarios de origen asociados al mismo usuario de
+     Evey ven bibliotecas distintas, no se ofrece.</li>
+<li><strong>Aplica.</strong> Evey escribe exactamente lo que mostró la vista previa, para los
+   usuarios no excluidos, y las categorías que marcaste: los idiomas en los
+   ajustes del perfil y en lo que Evey usa para elegir las pistas de audio y
+   de subtítulos, el resto como se describe arriba. Una vista previa se puede
+   aplicar durante una hora. Se rechaza cuando un perfil ha reproducido uno
+   de sus contenidos desde la simulación, cuando ha cambiado un perfil, un
+   usuario o una lista de reproducción en los que escribe la aplicación, o
+   cuando ha cambiado la asociación de un usuario incluido: vuelve a simular,
+   la nueva vista previa parte del estado actual. Un favorito o un «me gusta»
+   que pusiste entretanto simplemente se conserva. <strong>Descartar</strong> elimina una
+   vista previa sin escribir nada.</li>
+<li><strong>Lee el informe</strong> de la importación aplicada: cuándo y quién la aplicó,
+   luego una frase por usuario incluido que dice lo que recibió (títulos que
+   pasaron a vistos, puntos de reanudación añadidos o reemplazados,
+   contadores de reproducción aumentados, y las categorías opcionales
+   escritas, como los favoritos añadidos o las listas creadas), el
+   recordatorio de que no se desmarcó nada, y los registros recibidos
+   repartidos entre escritos, ya al día y no encontrados en Evey. Debajo se
+   listan los contenidos no encontrados (los primeros, con su título y su
+   año), los usuarios no asociados y los errores que encontró un usuario de
+   origen.</li>
+</ol>
+<p>Volver a ejecutarla no tiene riesgo: una importación nunca desmarca un
+elemento visto, nunca reduce un número de reproducciones y nunca sustituye una
+fecha más reciente, así que una segunda ejecución no cambia nada de lo que ya
+hizo la primera, y añade lo que se ha visto desde entonces.</p>
+<p><strong>Cómo se encuentran los contenidos.</strong> Primero por su archivo: la ruta del
+archivo dentro de su biblioteca, y después su nombre y su tamaño. Un archivo
+encontrado así decide, aunque los identificadores del origen apunten a otro
+título, y la identificación del título en Evey nunca cambia. Sin archivo, por
+sus identificadores (TMDB, IMDb, TVDB), tal como los conoce el servidor de
+origen, y después por título y año (una película cuyo año no conoce el origen
+solo se encuentra por sus identificadores). Un episodio se encuentra por su
+archivo, si no a través de su serie, y después por su temporada y su número. Un contenido que está en dos de tus bibliotecas se
+marca en ambas. Un contenido que Evey no encuentra aparece en el informe y no
+se escribe nada para él: comprueba su identificación en Evey y vuelve a lanzar
+la importación.</p>
+<p><strong>Lo que puede dar cada origen.</strong> Ninguno de los dos servidores da una dirección de correo, así que la sugerencia se hace solo por el nombre. Los idiomas llegan con el código de dos letras que guarda Evey; un idioma que el origen deja sin definir, o que Evey no conoce, no se muestra.</p>
+<ul>
+<li><strong>Plex.</strong> El plugin habla solo con tu servidor, nunca con plex.tv, con el
+  token del propietario. Para el propietario del servidor, lee el estado
+  completo: vistos, posiciones de reanudación, número de reproducciones y
+  fechas. Para las demás cuentas (usuarios gestionados, amigos que han
+  reproducido en el servidor), Plex solo guarda en su historial las
+  reproducciones que llegaron al final: llegan como vistas, con su número y su
+  fecha, pero sin posición de reanudación, y un elemento marcado como visto a
+  mano sin haberlo reproducido se pierde. Si <strong>Secure connections</strong> de Plex
+  está en <strong>Required</strong>, usa la dirección <code>https</code>: <code>http</code> sin cifrar se
+  rechaza.
+  Indica el token incluso en un servidor no vinculado a ninguna cuenta de
+  Plex: un servidor así solo responde sin token a las redes que considera
+  locales, y en Docker es únicamente la subred de su primera red, de modo que
+  una petición desde otra red de Docker recibe un <em>401</em>.
+  Una foto guardada en plex.tv, el caso habitual de una cuenta vinculada a Plex, no se muestra: el plugin no accede a internet.
+  Un servidor no guarda favoritos propios, así que no llega ninguno; las
+  listas de reproducción son las del propietario, una valoración de 8 o más
+  es un «me gusta» y una de hasta 2 un «no me gusta»; los límites parentales
+  y el acceso a las bibliotecas de una cuenta están en plex.tv, así que no se
+  ofrece nada de eso.</li>
+<li><strong>Jellyfin.</strong> El estado completo de cada usuario, con su foto, sus ajustes
+  de idioma, sus favoritos, sus «me gusta» (una puntuación sin «me gusta» ni
+  «no me gusta» no cuenta como tal), sus listas de reproducción, sus límites
+  parentales y su acceso a las bibliotecas. Usa el tipo de servidor
+  <strong>Jellyfin (cabecera Authorization)</strong>. <code>X-Emby-Token</code> y <code>api_key</code> se
+  rechazan por defecto a partir de Jellyfin 12. El tipo de servidor
+  <strong>Jellyfin (parámetro ApiKey en la consulta, alternativa)</strong> también
+  funciona, pero pone la clave en la URL, donde los registros de un proxy
+  pueden guardarla: elígelo solo cuando la cabecera no llega a Jellyfin,
+  detrás de un proxy inverso que quita o reemplaza <code>Authorization</code>. Evey nunca
+  cambia a él por su cuenta: un <em>401</em> sigue siendo un <em>401</em> hasta que cambies
+  el tipo de servidor.</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Jellyfin responde con un 503 vacío</p>
+<p>Cuando <strong>LAN networks</strong> de Jellyfin está rellenado y las conexiones
+remotas están desactivadas, Jellyfin rechaza a cualquier cliente fuera de
+esas redes con un <code>503</code> vacío, y Evey, en su red Docker, está fuera de
+ellas. Añade la subred Docker de Evey a <strong>LAN networks</strong>, o permite las
+conexiones remotas, en <strong>Dashboard &gt; Networking</strong> de Jellyfin. La subred
+la muestra
+<code>docker network inspect &lt;network&gt; --format '{{(index .IPAM.Config 0).Subnet}}'</code>.</p>
+</div>
 <h2 id="what-a-plugin-can-do-on-your-host">Lo que un plugin puede hacer en tu equipo<a class="headerlink" href="#what-a-plugin-can-do-on-your-host" title="Permanent link">¶</a></h2>
 <p>Diga lo que diga su manifiesto, un plugin:</p>
 <ul>
 <li>ve su propia carpeta, no los datos del servidor ni los archivos de medios;</li>
 <li>no tiene acceso directo a la red: un plugin con el permiso <code>network</code> solo
   llega a los servidores que declaró, a través del servidor de Evey, con <code>GET</code>
-  y <code>HEAD</code>;</li>
+  y <code>HEAD</code>; un plugin con <code>network.lan</code> llega a los servidores de tu red a
+  los que le diste acceso, y a nada más;</li>
 <li>no puede lanzar procesos hijos salvo que declare <code>subprocess</code>;</li>
 <li>funciona con los límites de recursos de arriba y, si el equipo lo permite,
   con un usuario aparte.</li>
@@ -3728,7 +4076,8 @@ critical findings refuse, warnings: internal/app/plugin/install.go - validateSta
 runtimes: internal/adapters/driven/pluginrunner/runtime_availability.go - runtimeBinaries ; i18n admin.plugins.availableRuntimes
 cosign policy: internal/config/config.go - CosignPolicy, CosignPublicKey ; internal/adapters/driven/pluginrunner/cosign.go
 update, version higher, escalation, hash re-checked: internal/app/plugin/install.go - resolveExistingPlugin ; internal/app/plugin/update.go - ApplyUpdate ; internal/app/plugin/permissions.go - DiffPermissions ; i18n admin.plugin.update, admin.plugins.permissionEscalation.*
-card actions: i18n admin.plugin.enabled, disabled, config, logs, uninstall ; secrets masked: internal/domain/plugin/model.go - IsSecretConfigField ; internal/adapters/driving/grpcapi/admin_plugin.go
+card actions: i18n admin.plugin.enabled, disabled, config, logs, uninstall ;
+deprecated API badge: frontend/apps/web/src/features/admin/PluginCard.tsx ; i18n admin.plugin.deprecatedApi, deprecatedApiHint ; internal/domain/plugin/api_usage.go ; secrets masked: internal/domain/plugin/model.go - IsSecretConfigField ; internal/adapters/driving/grpcapi/admin_plugin.go
 resource limits defaults and env: internal/config/config.go - Plugins (MemoryMB, PIDsMax, DiskMaxMB, CPUNice, SandboxMode) ; i18n admin.plugins.resourceLimits.*
 security dashboard, host sandbox: i18n admin.plugins.security.* ; internal/app/plugin/security_dashboard_service.go
 plugins enabled flag: internal/config/config.go - PluginsEnabled
@@ -3737,6 +4086,8 @@ subprocess: docs/plugins/security-model.md (Permissions catalog)
 slots: internal/domain/plugin/slots.go - AllowedSlots
 scoped token, public/prefs: docs/adr/0012-plugin-token-deny-by-default.md ; internal/pkg/auth/plugin_jwt.go - AllowedPluginScopes
 theme selection: frontend/apps/web/src/features/user/ThemeSettings.tsx ; i18n common.appearance, common.theme
+LAN destination: proto/evey/v1/admin_plugin.proto - ListPluginLanDestinations, GetPluginLanDestination, ProbePluginLanDestination, SetPluginLanDestination ; internal/app/plugin/lan_destination.go - MaxLanSources, checkLabelAndKind, pickSource ; internal/domain/plugin/lan_destination.go - NormalizeLanLabel, NormalizeLanServerKind ; migration 000205 ; internal/adapters/driving/pluginhost/fetch_lan.go - FetchLan ; internal/pkg/ssrf/lan.go ; frontend/apps/web/src/features/admin/PluginLanDestination.tsx ; i18n admin.plugin.lan.*
+history import: internal/app/historyimport/ (resolve.go - Resolve, tally, preview.go - ApplyChoices, sourceinfo.go - AvatarDataURL, NormalizeLanguage, EffectiveLanguages, extras.go - previewExtras, resolveSourceLibraries, gatherExtras, writeExtras, libraryConflicts) ; internal/adapters/driven/postgres/history_import_extras.go ; internal/pkg/avatarfile ; proto/evey/v1/admin_plugin.proto - StartHistoryImportPreview, GetHistoryImportPreview, ApplyHistoryImport, DiscardHistoryImportPreview, GetHistoryImportStatus ; frontend/apps/web/src/features/admin/PluginHistoryImport.tsx ; i18n admin.plugin.historyImport.*
 automatic updates: internal/app/plugin/auto_update.go - AutoUpdater, updateFromRelease ; install_source.go - resolveInstallSource, followRepository, settleUpdateState ; internal/adapters/driven/pluginrelease/github.go ; frontend/apps/web/src/features/admin/PluginAutoUpdate.tsx ; i18n admin.plugin.autoUpdate.*, common.notifications.pluginUpdateHeld, pluginUpdateRefused
 -->
 

@@ -10,10 +10,10 @@
         <link rel="canonical" href="https://eveyproject.org/de/api/">
       
       
-        <link rel="prev" href="../webhooks-api-keys/">
+        <link rel="prev" href="../administration/automations/">
       
       
-        <link rel="next" href="public/">
+        <link rel="next" href="playback-client/">
       
       
         
@@ -2389,6 +2389,8 @@
       
         
       
+        
+      
     
     
     
@@ -2609,6 +2611,34 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../administration/automations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Automations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -2618,6 +2648,8 @@
       
         
           
+        
+      
         
       
         
@@ -2642,7 +2674,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7" checked="">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8" checked="">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2664,14 +2696,14 @@
             </a>
             
               
-              <label class="md-nav__link md-nav__link--active" for="__nav_6_7" id="__nav_6_7_label" tabindex="">
+              <label class="md-nav__link md-nav__link--active" for="__nav_6_8" id="__nav_6_8_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_6_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2681,6 +2713,34 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="playback-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Einen Wiedergabe-Client schreiben
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
               
             
               
@@ -3137,6 +3197,10 @@ ein Aufruf sich ausweist. Die Dateien selbst sind die Referenz.</p>
 </thead>
 <tbody>
 <tr>
+<td><a href="playback-client/">Einen Wiedergabe-Client schreiben</a></td>
+<td>Die Aufrufe einer Wiedergabe der Reihe nach, für eine App, die Medien vom Server abspielt.</td>
+</tr>
+<tr>
 <td><a href="public/">Öffentliche API</a></td>
 <td>Was ein angemeldeter Benutzer tun kann: stöbern, abspielen, sammeln, anfragen.</td>
 </tr>
@@ -3153,10 +3217,15 @@ ein Aufruf sich ausweist. Die Dateien selbst sind die Referenz.</p>
 <p>Jede <code>.swagger.json</code>-Datei lässt sich in jedes OpenAPI-Werkzeug importieren
 (Swagger UI, Postman, Insomnia). Die HTTP-Routen werden aus den
 gRPC-Definitionen in <code>proto/evey/v1/</code> erzeugt. Ein Methodenname in einer
-Datei ist also die gRPC-Methode dahinter.</p>
+Datei ist also die gRPC-Methode dahinter. Eine Datei ist die Ausnahme:
+<code>public/streaming.swagger.json</code> beschreibt die Routen, die ein Player direkt
+lädt (die Datei, HLS und DASH, Untertitel, Bilder) und die keine
+gRPC-Methoden sind. Sie ist von Hand geschrieben, und ein Test schlägt fehl,
+sobald sie nicht mehr zu den Routen und Parametern des Codes passt
+(<a href="https://github.com/eveyproject/evey/blob/master/docs/adr/0032-streaming-routes-are-public-api.md">ADR-0032</a>).</p>
 <h2 id="authentication">Authentifizierung<a class="headerlink" href="#authentication" title="Permanent link">¶</a></h2>
-<p>Drei Arten von Zugangsdaten erreichen die API, alle im Header
-<code>Authorization</code>:</p>
+<p>Vier Arten von Zugangsdaten erreichen die API, alle im Header
+<code>Authorization</code> angenommen:</p>
 <table>
 <thead>
 <tr>
@@ -3177,6 +3246,11 @@ Datei ist also die gRPC-Methode dahinter.</p>
 <td><code>Bearer evey_...</code> (das Präfix <code>Bearer</code> ist optional). Mit Bereichen, widerrufbar: <a href="../webhooks-api-keys/">Webhooks und API-Schlüssel</a>.</td>
 </tr>
 <tr>
+<td>Stream-Token</td>
+<td>Ein Player, für ein einzelnes Medium</td>
+<td>Ausgestellt mit <code>POST /api/v1/media/{id}/stream-token</code>, nur von den Wiedergaberouten dieses Mediums angenommen. Ein Player, der keinen Header senden kann, setzt es in die URL (<code>?token=</code>); ein Sitzungstoken in einer Wiedergabe-URL wird abgelehnt.</td>
+</tr>
+<tr>
 <td>Plugin-Token</td>
 <td>Die Oberfläche eines Plugins, über die Hostseite</td>
 <td>Für fünf Minuten ausgestellt, für ein Plugin und einen Benutzer. Er kann weitere Bereiche tragen, die dem Plugin gewährt wurden, aber nur die Methoden, die <code>public</code> und <code>prefs</code> zugeordnet sind, nehmen ihn an; jede andere Methode lehnt ihn ab. Der Frame erhält ihn nie: Die Hostseite leitet die Aufrufe weiter.</td>
@@ -3187,14 +3261,17 @@ Datei ist also die gRPC-Methode dahinter.</p>
 hat (<a href="https://github.com/eveyproject/evey/blob/master/docs/adr/0003-plugin-scoped-tokens.md">ADR-0003</a>,
 <a href="https://github.com/eveyproject/evey/blob/master/docs/adr/0012-plugin-token-deny-by-default.md">ADR-0012</a>).</p>
 <h2 id="regeneration">Neu erzeugen<a class="headerlink" href="#regeneration" title="Permanent link">¶</a></h2>
-<p>Für Mitwirkende: Die Dateien werden aus den Protobuf-Definitionen neu erzeugt.</p>
+<p>Für Mitwirkende: Die erzeugten Dateien werden aus den Protobuf-Definitionen
+neu erzeugt. <code>sync.py</code> lässt <code>public/streaming.swagger.json</code> unverändert; sie
+wird von Hand zusammen mit den Routen geändert, die sie beschreibt.</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>buf<span class="w"> </span>generate<span class="w"> </span>--template<span class="w"> </span>buf.gen.local.yaml
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>python3<span class="w"> </span>docs/api/sync.py
 </span></code></pre></div>
 <!-- sources
 session token, api key, plugin token: internal/adapters/driving/grpcapi/interceptors/auth.go - authenticate, authenticateAPIKey, authorizePluginToken
 plugin token: internal/app/plugin/token_service.go - PluginTokenTTL ; internal/pkg/auth/plugin_jwt.go - AllowedPluginScopes ; docs/adr/0003-plugin-scoped-tokens.md ; docs/adr/0012-plugin-token-deny-by-default.md
-generation: docs/api/sync.py ; buf.gen.local.yaml
+stream token: internal/adapters/driving/http/stream_token_handler.go ; internal/adapters/driving/http/helpers.go - tokenRedactMiddlewareFn, jwtQueryAllowed
+generation: docs/api/sync.py ; buf.gen.local.yaml ; streaming spec: internal/contractguard/streaming_spec_test.go
 -->
 
 
@@ -3236,7 +3313,7 @@ generation: docs/api/sync.py ; buf.gen.local.yaml
       <nav class="md-footer__inner md-grid" aria-label="Fußzeile">
         
           
-          <a href="../webhooks-api-keys/" class="md-footer__link md-footer__link--prev" aria-label="Zurück: Webhooks und API-Schlüssel">
+          <a href="../administration/automations/" class="md-footer__link md-footer__link--prev" aria-label="Zurück: Automations">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
@@ -3246,20 +3323,20 @@ generation: docs/api/sync.py ; buf.gen.local.yaml
                 Zurück
               </span>
               <div class="md-ellipsis">
-                Webhooks und API-Schlüssel
+                Automations
               </div>
             </div>
           </a>
         
         
           
-          <a href="public/" class="md-footer__link md-footer__link--next" aria-label="Weiter: Öffentliche API">
+          <a href="playback-client/" class="md-footer__link md-footer__link--next" aria-label="Weiter: Einen Wiedergabe-Client schreiben">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Weiter
               </span>
               <div class="md-ellipsis">
-                Öffentliche API
+                Einen Wiedergabe-Client schreiben
               </div>
             </div>
             <div class="md-footer__button md-icon">

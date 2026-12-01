@@ -2389,6 +2389,8 @@
       
         
       
+        
+      
     
     
     
@@ -2612,6 +2614,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="6. 与外界通信">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#servers-of-the-administrators-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        管理员网络中的服务器
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2796,11 +2815,41 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../administration/automations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Automations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
         
           
+        
+      
         
       
         
@@ -2825,7 +2874,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2847,14 +2896,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_7" id="__nav_6_7_label" tabindex="">
+              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2864,6 +2913,34 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/playback-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    编写播放客户端
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
               
             
               
@@ -3343,6 +3420,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="6. 与外界通信">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#servers-of-the-administrators-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        管理员网络中的服务器
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3609,6 +3703,7 @@
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">  </span><span class="nx">callback</span><span class="p">(</span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">success</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">});</span>
 </span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="p">},</span>
 </span></code></pre></div>
+<p>新代码从 <code>payload_json</code> 读取事件的内容，从 <code>occurred_at</code> 读取其日期，并在带类型的字段或 <code>result_json</code> 中作答；<code>google.protobuf.Struct</code> 字段已弃用，但仍会被填充和读取。发送其中任何一个的插件，其卡片上会显示 <strong>已弃用的 API</strong> 徽章（<a href="../api-reference/#types-and-deprecated-fields">类型与已弃用字段</a>）。</p>
 </li>
 <li>
 <p><strong>打包成 ZIP。</strong> 清单必须位于压缩包的根目录，不能放在子目录里：</p>
@@ -3639,9 +3734,11 @@
 <ul>
 <li><code>Log</code> 写入插件的日志，显示在插件卡片上；</li>
 <li><code>GetConfig</code> 读取管理员在<strong>配置</strong>里设置的值（在 <code>config_schema</code> 里声明），<code>SetConfig</code> 让插件在那里保存自己的键；</li>
-<li><code>GetData</code> / <code>SetData</code> / <code>DeleteData</code> / <code>ListDataKeys</code> 是插件私有的键值存储，卸载时清空。</li>
+<li><code>GetData</code> / <code>SetData</code> / <code>DeleteData</code> / <code>ListDataKeys</code> 是插件私有的键值存储，卸载时清空。
+  它以明文保存：凭据应放进标记为机密的配置字段（<code>type: password</code> 或 <code>secret: true</code>），服务器会加密存储。</li>
 </ul>
-<p><code>GetMediaItem</code> 和 <code>ListMediaItems</code> 需要 <code>api.library</code> 或 <code>media.read</code>；<code>Fetch</code> 需要 <code>network</code>。
+<p><code>GetMediaItem</code> 和 <code>ListMediaItems</code> 需要 <code>api.library</code> 或 <code>media.read</code>；<code>Fetch</code> 需要 <code>network</code>，<code>FetchLan</code> 需要 <code>network.lan</code>，
+<code>ImportWatchHistory</code> 需要 <code>history.import</code>。
 完整的表格，包括约定里已经声明但还没有提供的方法，见
 <a href="../api-reference/#hostservice-what-the-plugin-can-call">插件 API 参考</a>。</p>
 <h2 id="5-add-an-interface">5. 添加界面<a class="headerlink" href="#5-add-an-interface" title="Permanent link">¶</a></h2>
@@ -3672,6 +3769,28 @@
 <p>管理员在更新时和<strong>安全仪表板</strong>里会看到主机列表，更新时新增的任何主机都必须经过批准。只写插件真正需要的主机，
 并在 README 里说明每个主机会收到什么。</p>
 </div>
+<h3 id="servers-of-the-administrators-network">管理员网络中的服务器<a class="headerlink" href="#servers-of-the-administrators-network" title="Permanent link">¶</a></h3>
+<p><code>Fetch</code> 会拒绝私有地址，所以要与管理员自己网络中的服务器（Jellyfin、Plex、NAS）通信的插件，
+要改为声明 <code>network.lan</code>。清单不指定任何主机：选哪些服务器由管理员决定，在安装之后于插件卡片上选择。
+每台服务器是一个<em>来源</em>（source）：一个标签、一个地址、一个 API 密钥及其发送方式，还可以有服务器类型
+（<code>jellyfin</code>、<code>plex</code>，或留空由插件自行判断）。管理员可以授予多个。</p>
+<div class="language-yaml highlight"><span class="filename">plugin.yaml</span><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nt">permissions</span><span class="p">:</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">network.lan</span>
+</span></code></pre></div>
+<p>之后，插件用一个路径和要读取的来源的 <code>source_id</code> 调用 <code>FetchLan</code>，绝不用 URL；协议、主机、端口和密钥由服务器补上。
+<code>history.users</code> 和 <code>history.export</code> 事件在负载中给出 <code>source_id</code>（以及 <code>server_kind</code>）。
+空的 <code>source_id</code> 只在插件恰好有一个来源时有效；有多个时，调用返回 <code>FAILED_PRECONDITION</code>
+（"several sources: say which one"）：</p>
+<div class="language-js highlight"><span class="filename">main.js（节选）</span><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="nx">host</span><span class="p">.</span><span class="nx">FetchLan</span><span class="p">({</span><span class="w"> </span><span class="nx">source_id</span><span class="o">:</span><span class="w"> </span><span class="nx">payload</span><span class="p">.</span><span class="nx">source_id</span><span class="p">,</span><span class="w"> </span><span class="nx">path</span><span class="o">:</span><span class="w"> </span><span class="s2">"/System/Info"</span><span class="p">,</span><span class="w"> </span><span class="nx">method</span><span class="o">:</span><span class="w"> </span><span class="s2">"GET"</span><span class="p">,</span><span class="w"> </span><span class="nx">headers</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Accept</span><span class="o">:</span><span class="w"> </span><span class="s2">"application/json"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="p">(</span><span class="nx">err</span><span class="p">,</span><span class="w"> </span><span class="nx">res</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">err</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">err</span><span class="p">.</span><span class="nx">code</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="nx">grpc</span><span class="p">.</span><span class="nx">status</span><span class="p">.</span><span class="nx">FAILED_PRECONDITION</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">    </span><span class="c1">// 还没有授予任何服务器，或者它的地址变了：告诉管理员</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="p">});</span>
+</span></code></pre></div>
+<p>插件永远不会知道服务器在哪里，也不知道它的密钥是什么，所以无法把它们发到别处。请在 README 里说明插件需要哪种服务器、
+需要哪种密钥（API 密钥、令牌），以及它放在请求头还是查询参数里，好让管理员正确填写表单。在授予服务器之前，
+每次调用都返回 <code>FAILED_PRECONDITION</code>：请显示这个状态，而不要循环重试。撤销一个来源后，主机会忘记它的导入映射和最近一次报告。规则、限制和错误码见
+<a href="../security-model/#lan-destination-rules">权限与插槽</a>。</p>
 <h2 id="7-sign-your-plugin">7. 给插件签名<a class="headerlink" href="#7-sign-your-plugin" title="Permanent link">¶</a></h2>
 <div class="admonition info">
 <p class="admonition-title">签名能证明什么</p>
@@ -3686,26 +3805,26 @@
 <ol>
 <li>
 <p><strong>只需一次：生成一对密钥。</strong></p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1"># 请设置一个真正的口令；cosign.key 必须保密，绝不要提交到仓库</span>
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="nv">COSIGN_PASSWORD</span><span class="o">=</span><span class="s2">"your-passphrase"</span><span class="w"> </span>cosign<span class="w"> </span>generate-key-pair
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="c1"># -&gt; cosign.key（私钥）和 cosign.pub（您分发出去的文件）</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># 请设置一个真正的口令；cosign.key 必须保密，绝不要提交到仓库</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="nv">COSIGN_PASSWORD</span><span class="o">=</span><span class="s2">"your-passphrase"</span><span class="w"> </span>cosign<span class="w"> </span>generate-key-pair
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="c1"># -&gt; cosign.key（私钥）和 cosign.pub（您分发出去的文件）</span>
 </span></code></pre></div>
 </li>
 <li>
 <p><strong>每次发布：把您的公钥放在插件根目录，再打包，再签名</strong>，签的必须是您要分发的那个文件。</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>cp<span class="w"> </span>cosign.pub<span class="w"> </span>hello-plugin/cosign.pub
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="nb">cd</span><span class="w"> </span>hello-plugin<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>zip<span class="w"> </span>-r<span class="w"> </span>../hello-plugin.zip<span class="w"> </span>.<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>..
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>
-</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="nv">COSIGN_PASSWORD</span><span class="o">=</span><span class="s2">"your-passphrase"</span><span class="w"> </span>cosign<span class="w"> </span>sign-blob<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="w">  </span>--key<span class="w"> </span>cosign.key<span class="w"> </span>--tlog-upload<span class="o">=</span><span class="nb">false</span><span class="w"> </span>--yes<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="w">  </span>--output-signature<span class="w"> </span>hello-plugin.zip.sig<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="w">  </span>hello-plugin.zip
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>cp<span class="w"> </span>cosign.pub<span class="w"> </span>hello-plugin/cosign.pub
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="nb">cd</span><span class="w"> </span>hello-plugin<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>zip<span class="w"> </span>-r<span class="w"> </span>../hello-plugin.zip<span class="w"> </span>.<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>..
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="nv">COSIGN_PASSWORD</span><span class="o">=</span><span class="s2">"your-passphrase"</span><span class="w"> </span>cosign<span class="w"> </span>sign-blob<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="w">  </span>--key<span class="w"> </span>cosign.key<span class="w"> </span>--tlog-upload<span class="o">=</span><span class="nb">false</span><span class="w"> </span>--yes<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="w">  </span>--output-signature<span class="w"> </span>hello-plugin.zip.sig<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="w">  </span>hello-plugin.zip
 </span></code></pre></div>
 </li>
 <li>
 <p><strong>发出之前先检查</strong>，用和服务器相同的验证方式：</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>cosign<span class="w"> </span>verify-blob<span class="w"> </span>--key<span class="w"> </span>cosign.pub<span class="w"> </span>--signature<span class="w"> </span>hello-plugin.zip.sig<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">  </span>--insecure-ignore-tlog<span class="w"> </span>hello-plugin.zip<span class="w">      </span><span class="c1"># -&gt; Verified OK</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>cosign<span class="w"> </span>verify-blob<span class="w"> </span>--key<span class="w"> </span>cosign.pub<span class="w"> </span>--signature<span class="w"> </span>hello-plugin.zip.sig<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">  </span>--insecure-ignore-tlog<span class="w"> </span>hello-plugin.zip<span class="w">      </span><span class="c1"># -&gt; Verified OK</span>
 </span></code></pre></div>
 </li>
 <li>
@@ -3810,9 +3929,14 @@
 <td>加上主机，或者去掉这个权限。</td>
 </tr>
 <tr>
-<td><code>plugin already installed at version 1.0.0, new version must be higher</code></td>
-<td>ZIP 包的版本和已安装的相同。</td>
-<td>调高 <code>version</code>，或者先卸载。</td>
+<td><code>FetchLan</code> 返回 <code>FAILED_PRECONDITION</code></td>
+<td>没有服务器授予此插件，授权已被撤销（更改了权限的更新会撤销它），或者服务器的名称现在解析到了另一个地址。</td>
+<td>在插件卡片上授予服务器，或者确认它的新地址。</td>
+</tr>
+<tr>
+<td>“版本 1.0.0 已安装”（上传返回 <code>409</code>，代码 <code>plugin_version_installed</code>，较旧的 ZIP 则为 <code>plugin_version_older</code>）</td>
+<td>ZIP 包的版本和已安装的相同，或者更旧。</td>
+<td>把 <code>version</code> 调高到已安装版本之上，或者先卸载。</td>
 </tr>
 <tr>
 <td><code>signature does not match the package and its signing key</code></td>
@@ -3849,7 +3973,7 @@ example: examples/plugins/nodejs-example/main.js, plugin.yaml
 env vars: internal/adapters/driven/pluginrunner/runner_start.go (EVEY_PLUGIN_ID, EVEY_PLUGIN_SOCK, EVEY_HOST_SOCK)
 upload route, fields: internal/adapters/driving/http/plugin_asset_handler.go (plugin, sig, accept_permission_changes)
 host RPC permissions: internal/adapters/driving/grpcapi/plugin_interceptor.go ; peer auth: internal/adapters/driving/pluginhost/peer_creds.go
-host RPCs: internal/adapters/driving/pluginhost/host_server.go - Log, GetConfig, SetConfig, GetData ; fetch.go - Fetch (GET/HEAD, maxFetchBytes, fetchTimeout)
+host RPCs: internal/adapters/driving/pluginhost/host_server.go - Log, GetConfig, SetConfig, GetData ; fetch.go - Fetch (GET/HEAD, maxFetchBytes, fetchTimeout) ; fetch_lan.go - FetchLan
 frame connect-src: frontend/packages/client/src/plugins/hostProtocol.ts - buildConnectSrc ; internal/adapters/driving/http/plugin_frame_handler.go - pluginFramePolicy
 bridge: frontend/packages/client/src/plugins/bridgeScript.ts - EveyBridge
 cosign: internal/adapters/driven/pluginrunner/cosign.go - NewCosignVerifier, readPackageKey, verifyBlobSignature ; cosign 3 vs --tlog-upload=false: release run of the project's plugin repositories (cosign-installer default) ; internal/config/config.go - CosignPolicy validation

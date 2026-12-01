@@ -1719,6 +1719,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Comment les lectures se sont vraiment passées">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#one-playback-at-a-time-from-another-tool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Une lecture à la fois, depuis un autre outil
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2511,6 +2528,8 @@
       
         
       
+        
+      
     
     
     
@@ -2730,11 +2749,41 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../administration/automations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Automations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
         
           
+        
+      
         
       
         
@@ -2756,7 +2805,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2778,14 +2827,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_7" id="__nav_6_7_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2795,6 +2844,34 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/playback-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Écrire un client de lecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
               
             
               
@@ -3224,6 +3301,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Comment les lectures se sont vraiment passées">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#one-playback-at-a-time-from-another-tool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Une lecture à la fois, depuis un autre outil
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3345,6 +3439,65 @@ attendre les spectateurs, il abaisse pour un temps la qualité maximale de cette
 catégorie, en plus du plafond mesuré, puis lève la limite de lui-même. Les
 limites en cours figurent sous <strong>Limites de qualité automatiques</strong>, avec leur
 raison et leur échéance ; <strong>Réinitialiser</strong> en supprime une immédiatement.</p>
+<h3 id="one-playback-at-a-time-from-another-tool">Une lecture à la fois, depuis un autre outil<a class="headerlink" href="#one-playback-at-a-time-from-another-tool" title="Permanent link">¶</a></h3>
+<p>Pour répondre à « pourquoi cette lecture a-t-elle mis en mémoire tampon ? »
+depuis votre propre tableau de bord, le serveur liste ses sessions de lecture
+récentes avec leur qualité, et donne le détail de chacune, à un administrateur
+ou à une clé d'API qui a la permission <code>qoe:read</code> :</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer evey_..."</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="s2">"https://media.example.com/api/v1/admin/qoe/sessions?limit=20"</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer evey_..."</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span><span class="s2">"https://media.example.com/api/v1/admin/qoe/sessions/&lt;session id&gt;"</span>
+</span></code></pre></div>
+<p>Chaque session indique qui a lu (compte et profil), sur quel appareil, quel
+titre, ce que le serveur a décidé (copie ou transcodage pour chaque piste, avec
+les codes de raison) et servi, la limite de qualité temporaire appliquée s'il y
+en a une, et comment la lecture s'est passée : le temps jusqu'à la première
+image, le nombre et la durée des blocages, la mémoire tampon indiquée par le
+lecteur, les paliers entre lesquels il a changé et le débit de ce qu'il a
+téléchargé, et si le lecteur a abandonné. Le détail ajoute la chronologie :
+chaque blocage avec sa position, l'échec avec sa position et son code d'erreur,
+chaque changement de palier, et les relevés du lecteur requête par requête.</p>
+<p>D'où viennent les chiffres :</p>
+<table>
+<thead>
+<tr>
+<th>Chiffre</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mémoire tampon, débit, bande passante, changements de palier</td>
+<td>Les clés CMCD que chaque lecteur web et chaque application native joint à ses requêtes (<code>bl</code>, <code>br</code>, <code>mtp</code>, <code>tb</code>, <code>bs</code>), rangées sous la session de lecture (<code>sid</code>).</td>
+</tr>
+<tr>
+<td>Remarque sur la mémoire tampon</td>
+<td>Un lecteur envoie <code>bl</code> quand il demande le segment suivant, juste après avoir ajouté le précédent : le minimum n'est jamais une mémoire tampon vide. Ce sont les blocages qui disent quand elle s'est vidée.</td>
+</tr>
+<tr>
+<td>Temps jusqu'à la première image, blocages</td>
+<td>Le relevé du lecteur lui-même, le même sur le web, le téléphone et les applications TV : du moment où il commence à charger le flux jusqu'à la première image, et chaque attente de données après le début de la lecture, hors saut et pause, de 100 ms ou plus. Le lecteur des applications n'a pas d'événement de saut : une attente pendant laquelle la position de lecture a sauté est comptée comme un saut.</td>
+</tr>
+<tr>
+<td>Échec</td>
+<td>Le relevé du lecteur lui-même quand il abandonne (l'écran d'erreur) : la position, un code d'erreur court (<code>hls:fragLoadError</code>, <code>hls:http_404</code>, <code>ERROR_CODE_...</code>, jamais un message) et depuis combien de temps il attendait des données. Un blocage en cours à ce moment est clos avec lui. La liste les compte par session (<code>fatals</code>, avec le dernier <code>fatalCode</code>) : un compte différent de zéro est une lecture échouée.</td>
+</tr>
+<tr>
+<td>Décision, raisons, limite de qualité</td>
+<td>Enregistrées par le serveur quand il sert la playlist principale. Une lecture directe n'en a pas (pas de playlist principale).</td>
+</tr>
+</tbody>
+</table>
+<p>La route donne le nom du compte et le nom d'appareil choisi par le lecteur,
+jamais une adresse IP ni un user agent. Une clé <code>qoe:read</code> donne donc
+l'historique de visionnage nominatif : qui a regardé quoi, quand et sur quel
+appareil, aussi longtemps que les sessions de lecture sont conservées ; ne la
+donnez qu'à un outil de confiance. Rien n'est envoyé nulle part : un outil doit
+interroger le serveur. Les relevés CMCD sont conservés pendant la durée de
+conservation de la QoE (<code>EVEY_QOE_RETENTION_DAYS</code>, 30 jours par défaut), les
+marques de démarrage, de blocage et d'échec aussi longtemps que leur session de
+lecture (500 marques par session au plus).</p>
 <h2 id="history-and-statistics">Historique et statistiques<a class="headerlink" href="#history-and-statistics" title="Permanent link">¶</a></h2>
 <ul>
 <li><strong>Administration → Analytique</strong> : lectures du jour et de la semaine, utilisateurs

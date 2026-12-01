@@ -1719,6 +1719,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Cómo ha ido de verdad la reproducción">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#one-playback-at-a-time-from-another-tool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Una reproducción cada vez, desde otra herramienta
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2511,6 +2528,8 @@
       
         
       
+        
+      
     
     
     
@@ -2730,11 +2749,41 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../administration/automations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Automations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
         
           
+        
+      
         
       
         
@@ -2756,7 +2805,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2778,14 +2827,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_7" id="__nav_6_7_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2795,6 +2844,34 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/playback-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Escribir un cliente de reproducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
               
             
               
@@ -3224,6 +3301,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Cómo ha ido de verdad la reproducción">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#one-playback-at-a-time-from-another-tool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Una reproducción cada vez, desde otra herramienta
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3350,6 +3444,65 @@ calidad máxima para ese tipo de fuente, además del techo calibrado, y
 después quita el límite por sí solo. Los límites activos aparecen en
 <strong>Límites de calidad automáticos</strong>, con el motivo y la fecha de caducidad;
 <strong>Restablecer</strong> quita uno en el momento.</p>
+<h3 id="one-playback-at-a-time-from-another-tool">Una reproducción cada vez, desde otra herramienta<a class="headerlink" href="#one-playback-at-a-time-from-another-tool" title="Permanent link">¶</a></h3>
+<p>Para responder a "¿por qué se ha quedado cargando esta reproducción?" desde tu
+propio panel, el servidor lista sus sesiones de reproducción recientes con su
+calidad, y da el detalle de cada una, a un administrador o a una clave de API
+con el alcance <code>qoe:read</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer evey_..."</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="s2">"https://media.example.com/api/v1/admin/qoe/sessions?limit=20"</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer evey_..."</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span><span class="s2">"https://media.example.com/api/v1/admin/qoe/sessions/&lt;session id&gt;"</span>
+</span></code></pre></div>
+<p>Cada sesión dice quién reprodujo (cuenta y perfil), en qué dispositivo, qué
+título, qué decidió el servidor (copia o transcodificación para cada pista,
+con los códigos de motivo) y qué sirvió, el límite de calidad temporal que
+aplicó si lo hubo, y cómo fue: el tiempo hasta la primera imagen, el número y
+la duración de las paradas, el búfer que informó el reproductor, los
+escalones entre los que se movió y el bitrate de lo que descargó, y si el
+reproductor se rindió. El detalle añade la cronología: cada parada con su
+posición, el fallo con su posición y su código de error, cada cambio de
+escalón y los registros del reproductor petición por petición.</p>
+<p>De dónde salen las cifras:</p>
+<table>
+<thead>
+<tr>
+<th>Cifra</th>
+<th>Origen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Búfer, bitrate, velocidad, cambios de escalón</td>
+<td>Las claves CMCD que cada reproductor web y cada aplicación nativa añade a sus peticiones (<code>bl</code>, <code>br</code>, <code>mtp</code>, <code>tb</code>, <code>bs</code>), guardadas bajo la sesión de reproducción (<code>sid</code>).</td>
+</tr>
+<tr>
+<td>Nota sobre el búfer</td>
+<td>Un reproductor informa <code>bl</code> cuando pide el siguiente segmento, justo después de añadir el anterior: el mínimo nunca es un búfer vacío. Las paradas dicen cuándo se quedó sin datos.</td>
+</tr>
+<tr>
+<td>Tiempo hasta la primera imagen, paradas</td>
+<td>El propio informe del reproductor, igual en la web, el móvil y las aplicaciones de televisión: desde que empieza a cargar el flujo hasta la primera imagen, y cada espera de datos después de empezar la reproducción, fuera de un salto y de una pausa, de 100 ms o más. El reproductor de las aplicaciones no tiene evento de salto: una espera en la que la posición de reproducción ha saltado se toma por un salto.</td>
+</tr>
+<tr>
+<td>Fallo</td>
+<td>El propio informe del reproductor cuando se rinde (la pantalla de error): la posición, un código de error corto (<code>hls:fragLoadError</code>, <code>hls:http_404</code>, <code>ERROR_CODE_...</code>, nunca un mensaje) y cuánto tiempo llevaba esperando datos. Una parada abierta en ese momento se cierra con él. La lista los cuenta por sesión (<code>fatals</code>, con el último <code>fatalCode</code>): un recuento distinto de cero es una reproducción fallida.</td>
+</tr>
+<tr>
+<td>Decisión, motivos, límite de calidad</td>
+<td>Los registra el servidor cuando sirve la playlist maestra. Una reproducción directa no los tiene (no hay playlist maestra).</td>
+</tr>
+</tbody>
+</table>
+<p>La ruta da el nombre de la cuenta y el nombre de dispositivo que eligió el
+reproductor, nunca una dirección IP ni un user agent. Por eso una clave
+<code>qoe:read</code> da el historial de visionado con nombres: quién vio qué, cuándo y
+en qué dispositivo, durante todo el tiempo que se conservan las sesiones de
+reproducción; dásela solo a una herramienta de confianza. No se envía nada a
+ningún sitio: una herramienta tiene que preguntar al servidor. Los registros
+CMCD se conservan durante la retención de QoE (<code>EVEY_QOE_RETENTION_DAYS</code>, 30
+días por defecto), y las marcas de arranque, parada y fallo tanto como su
+sesión de reproducción (500 marcas por sesión como máximo).</p>
 <h2 id="history-and-statistics">Historial y estadísticas<a class="headerlink" href="#history-and-statistics" title="Permanent link">¶</a></h2>
 <ul>
 <li><strong>Administración → Analítica</strong>: reproducciones de hoy y de esta semana,
@@ -3417,6 +3570,7 @@ who's online: frontend/apps/web/src/features/admin/DashboardOnline.tsx (presence
 logs: internal/pkg/logger/logger.go - New (file only outside DevMode), rotatingWriter ; config EVEY_LOG_RETENTION_DAYS ; docker-compose.yml ./evey-data:/data
 labels: i18n admin.sessions.*, admin.systemHealth.*, admin.logs.where.*, admin.logs.live, admin.qoe.*, admin.analytics.*, admin.activity.*, admin.serverSettings.*RetentionDays, retentionSweepHint
 automatic limits: i18n admin.qoe.overrides.*
+per-session quality: proto/evey/v1/qoe_session.proto ; internal/adapters/driven/postgres/play_session_qoe_repo.go ; internal/adapters/driving/http/transcode_vod_qoe_decision.go ; frontend/packages/client/src/lib/qoeMarks.ts (MIN_STALL_MS, shared tracker) ; frontend/packages/client/src/native/useQoEMarks.ts (apps) ; scope internal/pkg/auth/rbac.go ScopeQoERead
 metrics: internal/pkg/metrics/metrics.go (names), HLSFirstSegmentSeconds fed by internal/adapters/driving/http/transcode_first_segment.go ; internal/adapters/driving/http/auth_middleware.go - httpScrapeOrAdminMiddleware (Bearer scrape token or admin JWT) ; docs/adr/0018-cmcd-qoe-pipeline.md
 -->
 

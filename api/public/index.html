@@ -10,7 +10,7 @@
         <link rel="canonical" href="https://eveyproject.org/api/public/">
       
       
-        <link rel="prev" href="../">
+        <link rel="prev" href="../playback-client/">
       
       
         <link rel="next" href="../admin/">
@@ -2389,6 +2389,8 @@
       
         
       
+        
+      
     
     
     
@@ -2609,6 +2611,34 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/automations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Automations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -2618,6 +2648,8 @@
       
         
           
+        
+      
         
       
         
@@ -2642,7 +2674,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7" checked="">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8" checked="">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2664,14 +2696,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_7" id="__nav_6_7_label" tabindex="">
+              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_6_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2681,6 +2713,34 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../playback-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing a playback client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
               
             
               
@@ -3243,17 +3303,23 @@ One file per service.</p>
 <td><a href="media_request.swagger.json">media_request.swagger.json</a></td>
 <td>Media requests: search, submit, policy; the administrator's answers and request access</td>
 </tr>
+<tr>
+<td><a href="streaming.swagger.json">streaming.swagger.json</a></td>
+<td>The routes a player loads directly: playback decision, stream token, file, HLS and DASH, subtitles, trickplay, artwork, intro segments, kids profile checks. Written by hand; walkthrough in <a href="../playback-client/">Writing a playback client</a></td>
+</tr>
 </tbody>
 </table>
 <h2 id="authentication">Authentication<a class="headerlink" href="#authentication" title="Permanent link">¶</a></h2>
 <p>Endpoints take <code>Authorization: Bearer &lt;token&gt;</code>: a session token from signing
 in, or an API key within its scopes (<a href="../#authentication">Server API</a>).
+The streaming routes also take a stream token, in the header or as <code>?token=</code>.
 Open without one: signing in and renewing a session, signing up with an
 invitation, Quick Connect, password reset, the setup wizard and its status,
 and public download links.</p>
 <!-- sources
 auth: internal/adapters/driving/grpcapi/interceptors/auth.go ; public methods: internal/adapters/driving/grpcapi/interceptors/rbac.go - PublicMethods
 public projection: proto/evey/v1/library.proto - GetPublicMediaItem, ListPublicMediaItems
+streaming: internal/contractguard/streaming_spec_test.go ; internal/adapters/driving/http/server.go - RegisterRoutes
 -->
 
 
@@ -3295,7 +3361,7 @@ public projection: proto/evey/v1/library.proto - GetPublicMediaItem, ListPublicM
       <nav class="md-footer__inner md-grid" aria-label="Footer">
         
           
-          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Server API">
+          <a href="../playback-client/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Writing a playback client">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
@@ -3305,7 +3371,7 @@ public projection: proto/evey/v1/library.proto - GetPublicMediaItem, ListPublicM
                 Previous
               </span>
               <div class="md-ellipsis">
-                Server API
+                Writing a playback client
               </div>
             </div>
           </a>

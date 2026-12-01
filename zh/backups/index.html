@@ -1246,6 +1246,56 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#secrets-encrypted-at-rest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        机密的静态加密
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="机密的静态加密">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#moving-an-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        迁移安装
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-the-key-file-is-damaged" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        密钥文件损坏时
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rotating-the-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        更换密钥
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#restore-a-backup" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2503,6 +2553,8 @@
       
         
       
+        
+      
     
     
     
@@ -2722,11 +2774,41 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../administration/automations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Automations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
         
           
+        
+      
         
       
         
@@ -2748,7 +2830,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2770,14 +2852,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_7" id="__nav_6_7_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2787,6 +2869,34 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/playback-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    编写播放客户端
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
               
             
               
@@ -3208,6 +3318,56 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#secrets-encrypted-at-rest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        机密的静态加密
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="机密的静态加密">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#moving-an-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        迁移安装
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-the-key-file-is-damaged" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        密钥文件损坏时
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rotating-the-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        更换密钥
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#restore-a-backup" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3315,6 +3475,36 @@
 <p>播放和服务器的测量数据（质量图表和负载图表背后的数据）默认不包含在备份里：它们增长最快，而且与您的片库无关。<strong>在备份中包含遥测数据</strong>（<strong>管理 → 服务器配置</strong>）会把它们包含在备份中，适用于手动、定时和命令行备份。恢复备份时，这些表总是会被清空。</p>
 <p>备份是一个 <code>.tar.gz</code> 文件，里面有数据库转储，以及一份简短说明，记录校验和（SHA256）和数据库结构版本。</p>
 </details>
+<h2 id="secrets-encrypted-at-rest">机密的静态加密<a class="headerlink" href="#secrets-encrypted-at-rest" title="Permanent link">¶</a></h2>
+<p>Evey 需要读回的凭据以加密形式保存在数据库中：元数据和字幕的 API 密钥、SMTP
+密码、SSO 客户端密钥、推送通知（VAPID）私钥、插件设置中的机密字段、插件局域网
+目标的密钥，以及每个 webhook 的签名密钥和自定义请求头的值。账户密码、API 密钥、
+会话和重置链接不在此列：数据库只保存它们的哈希。</p>
+<p>主密钥是文件 <code>./evey-data/keys/secrets.key</code>（容器内为 <code>/data/keys/secrets.key</code>，
+或 <code>EVEY_SECRETS_KEY_FILE</code> 指定的路径）。Evey 在首次启动时创建它，只有服务器可以
+读取。它从不写入数据库，因此也从不进入备份，任何插件沙箱都无法读取它。</p>
+<ul>
+<li><strong>它能防护的：</strong> 单独的数据库转储或备份文件。即使被复制、泄露或在别处恢复，
+  其中也没有可用的凭据。</li>
+<li><strong>它不能防护的：</strong> 能访问这台机器的人，或拥有 <code>./evey-data</code> 完整副本（包括其
+  <code>keys</code> 文件夹）的人，同时拥有数据和密钥。请像保护其中的密码一样保护该文件夹。</li>
+</ul>
+<h3 id="moving-an-installation">迁移安装<a class="headerlink" href="#moving-an-installation" title="Permanent link">¶</a></h3>
+<p>把 <code>keys/secrets.key</code> 与备份一起复制（复制整个 <code>./evey-data</code> 文件夹即可包含它）。
+没有密钥的情况下恢复，数据库可以工作，但每个加密的机密都被视为未设置：管理面板
+在每一项上标记 <strong>需重新输入</strong>，仪表盘会列出它们。重新输入的值会用当前的密钥保存；
+放回旧的密钥文件则会让它们全部重新可读。</p>
+<h3 id="when-the-key-file-is-damaged">密钥文件损坏时<a class="headerlink" href="#when-the-key-file-is-damaged" title="Permanent link">¶</a></h3>
+<p>存在但无法读取的 <code>secrets.key</code> 永远不会被覆盖。服务器照常启动，仪表盘提示密钥
+无法读取，在修复该文件之前，每次保存机密都会被拒绝：机密从不以明文保存。文件
+缺失时会创建新的密钥，用旧密钥加密的值需要重新输入。</p>
+<h3 id="rotating-the-key">更换密钥<a class="headerlink" href="#rotating-the-key" title="Permanent link">¶</a></h3>
+<p>该文件每行一个密钥，格式为 <code>id:密钥</code>（密钥为 base64），第一行用于加密新的机密。
+更换时，先停止服务器，添加新的第一行并把旧的一行保留在下面，然后启动：每次启动
+时，Evey 都会用第一个密钥重新加密每个机密。当仪表盘不再有需要重新输入的项时，
+即可删除旧的一行。</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">printf</span><span class="w"> </span><span class="s1">'%s:%s\n'</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>openssl<span class="w"> </span>rand<span class="w"> </span>-hex<span class="w"> </span><span class="m">4</span><span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>openssl<span class="w"> </span>rand<span class="w"> </span>-base64<span class="w"> </span><span class="m">32</span><span class="k">)</span><span class="s2">"</span>
+</span></code></pre></div>
 <h2 id="restore-a-backup">恢复备份<a class="headerlink" href="#restore-a-backup" title="Permanent link">¶</a></h2>
 <p><strong>管理 → 数据库备份</strong>列出所有备份。可以从列表里选一个恢复，也可以用<strong>从文件恢复</strong>上传一个文件。恢复会替换当前的数据库：那次备份之后的所有内容都会丢失。</p>
 <div class="admonition warning">
@@ -3324,8 +3514,8 @@
 <p>如果服务器已经无法启动，命令行可以恢复更新前保存的安全副本（<code>pre-migration-*.sql.gz</code>），但不能恢复这个面板做的 <code>.tar.gz</code> 备份：见<a href="../runbooks/recovery/">恢复</a>。</p>
 <h2 id="updating-evey">更新 Evey<a class="headerlink" href="#updating-evey" title="Permanent link">¶</a></h2>
 <p>在存放 compose 文件的文件夹里运行：</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>pull<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>logs<span class="w"> </span>-f<span class="w"> </span>evey
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>pull<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>logs<span class="w"> </span>-f<span class="w"> </span>evey
 </span></code></pre></div>
 <p>以上就是全部更新步骤。</p>
 <ul>

@@ -2727,6 +2727,8 @@
       
         
       
+        
+      
     
     
     
@@ -2946,11 +2948,41 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../administration/automations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Automations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
         
           
+        
+      
         
       
         
@@ -2972,7 +3004,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2994,14 +3026,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_7" id="__nav_6_7_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3011,6 +3043,34 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/playback-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    编写播放客户端
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
               
             
               
@@ -3873,9 +3933,19 @@
 <td>Google Cast 发送端 SDK 无法加载，所以所有人都看不到投屏按钮。这是浏览器发现用户自己局域网里 Chromecast 的唯一途径。</td>
 </tr>
 <tr>
+<td><code>https://www.youtube.com</code> <code>https://player.vimeo.com</code></td>
+<td><code>frame-src</code></td>
+<td>作品详情页的预告片打开后是空白框架（YouTube 或 Vimeo 嵌入）。</td>
+</tr>
+<tr>
 <td><code>blob:</code></td>
 <td><code>media-src</code></td>
 <td>MSE 播放（hls.js 通过 blob URL 挂载视频流）。</td>
+</tr>
+<tr>
+<td><code>https:</code></td>
+<td><code>media-src</code></td>
+<td>元数据来源自行托管的预告片（直接视频链接）无法播放。</td>
 </tr>
 <tr>
 <td><code>blob:</code></td>
@@ -3886,11 +3956,11 @@
 </table>
 <p>对于自行编写策略的代理，这是一份确认可用的策略，也就是自带的 Caddy 发送的那一份：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>default-src 'self'; base-uri 'self'; object-src 'none';
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>img-src 'self' https: data: blob:; media-src 'self' blob:;
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>img-src 'self' https: data: blob:; media-src 'self' blob: https:;
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>style-src 'self' 'unsafe-inline';
 </span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>script-src 'self' 'wasm-unsafe-eval' https://www.gstatic.com;
 </span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>connect-src 'self' https: wss:; worker-src 'self' blob:; font-src 'self' data:;
-</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>frame-src 'self' https://www.gstatic.com
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>frame-src 'self' https://www.gstatic.com https://www.youtube.com https://player.vimeo.com
 </span></code></pre></div>
 <p><code>base-uri</code> 和 <code>object-src</code> 不会退回到 <code>default-src</code>，所以省略它们的策略对 <code>&lt;base href&gt;</code> 注入和 <code>&lt;object&gt;</code>/<code>&lt;embed&gt;</code> 嵌入毫无限制。如果您自行编写策略，请保留它们。<code>script-src</code> 里没有 <code>'unsafe-inline'</code>：注入到页面里的脚本不会运行。请不要把它加回去，应用里没有任何地方需要它。</p>
 <p>有两个页面带有自己的策略，由应用发送；请在这两个路径上保留应用的头：</p>

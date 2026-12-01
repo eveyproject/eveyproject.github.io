@@ -13,7 +13,7 @@
         <link rel="prev" href="../themes/">
       
       
-        <link rel="next" href="../api/">
+        <link rel="next" href="../administration/automations/">
       
       
         
@@ -2389,6 +2389,8 @@
       
         
       
+        
+      
     
     
     
@@ -2680,11 +2682,41 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../administration/automations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Automations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
         
           
+        
+      
         
       
         
@@ -2709,7 +2741,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2731,14 +2763,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_7" id="__nav_6_7_label" tabindex="">
+              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2748,6 +2780,34 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/playback-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing a playback client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
               
             
               
@@ -3327,8 +3387,13 @@ to that administrator.</p>
 <td><code>admin:write</code></td>
 <td>Modifying administration settings</td>
 </tr>
+<tr>
+<td><code>qoe:read</code></td>
+<td>Reading playback quality session by session (<code>/api/v1/admin/qoe/sessions</code>), for a monitoring tool; nothing else of the administration</td>
+</tr>
 </tbody>
 </table>
+<p>A <code>qoe:read</code> key gives the named viewing history: who watched what, when and on which device, for as long as play sessions are kept. The screen that creates the key says so when the scope is ticked; give it only to a tool you trust.</p>
 <p>A key created without any scope (<strong>All (legacy)</strong>) has full access on the
 non-administrative methods, like its owner, but administration methods always
 require their scope: a legacy key cannot reach them. Select the scopes a
@@ -3403,13 +3468,13 @@ api keys: internal/adapters/driving/grpcapi/interceptors/auth.go - authenticateA
         
         
           
-          <a href="../api/" class="md-footer__link md-footer__link--next" aria-label="Next: Server API">
+          <a href="../administration/automations/" class="md-footer__link md-footer__link--next" aria-label="Next: Automations">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Server API
+                Automations
               </div>
             </div>
             <div class="md-footer__button md-icon">
