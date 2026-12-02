@@ -2746,6 +2746,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#requests-made-from-a-plugin-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        किसी प्लगइन के पेज से किए गए अनुरोध
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#examples" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3379,6 +3390,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#requests-made-from-a-plugin-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        किसी प्लगइन के पेज से किए गए अनुरोध
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#examples" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3630,6 +3652,17 @@
 दिखाता है कि वह किस ऑटोमेशन को गया और स्टेटस कोड क्या था। हर स्कैन पर, जिस
 खुले अनुरोध की TMDB id लाइब्रेरी की किसी नई फ़िल्म या सीरीज़ से मेल खाती है,
 वह <strong>उपलब्ध</strong> हो जाता है (इवेंट <code>media.request.available</code>)।</p>
+<h2 id="requests-made-from-a-plugin-page">किसी प्लगइन के पेज से किए गए अनुरोध<a class="headerlink" href="#requests-made-from-a-plugin-page" title="Permanent link">¶</a></h2>
+<p>जिस प्लगइन को <code>media.request</code> की अनुमति मिली है, वह अपने एडमिन पेज पर आपकी
+सीरीज़ की उन फ़िल्मों का अनुरोध करने का विकल्प दे सकता है जो आपके पास नहीं हैं।
+Evey आपको अपनी पुष्टि दिखाता है, और हाँ कहने पर आपके नाम से अनुरोध बनाता है,
+<strong>पहले से स्वीकृत</strong>: वे <strong>एडमिन → मीडिया अनुरोध</strong> में इंतज़ार नहीं करते, उनके
+लिए कोई सूचना नहीं भेजी जाती, और फ़िल्में स्वीकार करने वाला हर चालू
+<code>media.request.approved</code> ऑटोमेशन उन्हें तुरंत पाता है, ठीक वैसे ही जैसे आपने उन्हें
+हाथ से स्वीकृत किया हो। उनके लिए सिर्फ़ <code>media.request.answered</code> प्रकाशित होता है,
+<code>media.request.created</code> नहीं। जब ऐसा कोई ऑटोमेशन नहीं होता, तो पुष्टि यह बताती है:
+अनुरोध स्वीकृत हो जाते हैं, पर जब तक आप एक ऑटोमेशन नहीं बनाते, उन्हें कोई आगे
+नहीं भेजता।</p>
 <h2 id="examples">उदाहरण<a class="headerlink" href="#examples" title="Permanent link">¶</a></h2>
 <p>नीचे की बॉडी टूल्स के मौजूदा API (v3) से जाँची गई हैं। क्वालिटी प्रोफ़ाइल और
 रूट फ़ोल्डर को अपने से बदलें (<code>GET /api/v3/qualityprofile</code>,

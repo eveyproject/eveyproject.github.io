@@ -2746,6 +2746,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#requests-made-from-a-plugin-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Anfragen von der Seite eines Plugins
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#examples" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3379,6 +3390,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#requests-made-from-a-plugin-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Anfragen von der Seite eines Plugins
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#examples" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3645,6 +3667,17 @@ die Seite der Anfrage, an welche Automatisierung sie ging, und den Statuscode.
 Bei jedem Scan wird eine offene Anfrage, deren TMDB-ID zu einem neuen Film oder
 einer neuen Serie der Bibliothek passt, <strong>Verfügbar</strong> (Ereignis
 <code>media.request.available</code>).</p>
+<h2 id="requests-made-from-a-plugin-page">Anfragen von der Seite eines Plugins<a class="headerlink" href="#requests-made-from-a-plugin-page" title="Permanent link">¶</a></h2>
+<p>Ein Plugin mit der Berechtigung <code>media.request</code> kann auf seiner Verwaltungsseite
+anbieten, die Filme anzufragen, die Ihren Filmreihen fehlen. Evey zeigt Ihnen
+seine eigene Bestätigung und legt bei Zustimmung die Anfragen in Ihrem Namen an,
+<strong>bereits genehmigt</strong>: Sie warten nicht unter <strong>Verwaltung → Medienanfragen</strong>,
+für sie wird keine Benachrichtigung gesendet, und jede aktive
+<code>media.request.approved</code>-Automatisierung, die Filme annimmt, erhält sie sofort,
+genau so, als hätten Sie sie von Hand genehmigt. Für sie wird nur
+<code>media.request.answered</code> veröffentlicht, nicht <code>media.request.created</code>. Gibt es
+keine solche Automatisierung, sagt die Bestätigung das: Die Anfragen sind
+genehmigt, aber nichts leitet sie weiter, bis Sie eine anlegen.</p>
 <h2 id="examples">Beispiele<a class="headerlink" href="#examples" title="Permanent link">¶</a></h2>
 <p>Die folgenden Bodys wurden gegen die aktuelle API der Tools (v3) geprüft.
 Ersetzen Sie Qualitätsprofil und Stammordner durch Ihre eigenen

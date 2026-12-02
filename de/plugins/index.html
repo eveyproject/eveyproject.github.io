@@ -2589,6 +2589,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#hand-approved-requests-to-a-plugin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Genehmigte Anfragen an ein Plugin übergeben
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#import-watch-history-from-jellyfin-or-plex" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3395,6 +3406,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#hand-approved-requests-to-a-plugin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Genehmigte Anfragen an ein Plugin übergeben
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#import-watch-history-from-jellyfin-or-plex" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3784,11 +3806,20 @@ Pflicht und für das Plugin eindeutig. <strong>Servertyp</strong> (<em>Automatis
 wählt auch gleich die Art vor, wie sein Schlüssel gesendet wird. Bleibt er
 auf <em>Automatisch erkennen</em>, findet das Plugin es selbst heraus.</p>
 <ol>
-<li><strong>Geben Sie die Adresse des Servers</strong> unter <strong>Serveradresse</strong> ein, mit
-   Schema, Host und Port, ohne Pfad: <code>http://192.168.1.10:8096</code>,
-   <code>https://192.168.1.10:8920</code> oder der Name eines Containers im selben
-   Docker-Netzwerk, <code>http://jellyfin:8096</code>. <strong>Prüfen</strong> verbindet sich mit ihm
-   und zeigt, was Evey gefunden hat.</li>
+<li><strong>Geben Sie die Adresse des Servers ein</strong>, in <strong>Serveradresse</strong>: Schema,
+   Host und Port: <code>http://192.168.1.10:8096</code>, <code>https://192.168.1.10:8920</code>
+   oder der Name eines Containers im selben Docker-Netzwerk,
+   <code>http://jellyfin:8096</code>. Antwortet das Tool unter einem Pfad seines Hosts
+   statt an dessen Wurzel (ein Radarr mit der <strong>URL Base</strong> <code>/radarr</code>, ein
+   Radarr hinter einem Reverse Proxy auf <code>/radarr</code>, ein Host, der mehrere
+   Tools unter <code>/radarr</code> und <code>/sonarr</code> bereitstellt), hängen Sie diesen Pfad
+   nach dem Port an: <code>http://192.168.1.20:8264/radarr</code>. Evey setzt ihn vor
+   jeden Pfad, den das Plugin anfragt, und das Plugin sieht ihn nie: Ein
+   Plugin, das <code>/api/v3/movie</code> aufruft, erreicht <code>/radarr/api/v3/movie</code>. Der
+   Pfad wird abgelehnt, wenn ein Server ihn als einen anderen lesen könnte
+   (<code>..</code>, <code>..;</code>, <code>/</code>, <code>\</code> oder <code>.</code> in <code>%</code> geschrieben, <code>%c0</code>, <code>%c1</code>), ebenso
+   eine Query, ein Fragment sowie Name und Passwort in der Adresse.
+   <strong>Prüfen</strong> verbindet sich damit und zeigt, was Evey gefunden hat.</li>
 <li><strong>Bestätigen Sie die Adresse</strong> (<strong>Diese Adresse ist mein Server</strong>). Die
    Prüfung zeigt die IP-Adresse, zu der der Name aufgelöst wird. Evey
    verbindet sich mit dieser Adresse und keiner anderen: Zeigt der Name später
@@ -3854,6 +3885,13 @@ einen anderen. <strong>Ändern</strong> bearbeitet den Zugriff; eine Änderung d
 Adresse verwirft den Schlüssel: Geben Sie ihn erneut ein.</p>
 </li>
 </ol>
+<p><strong>Was das Plugin aufrufen darf</strong> listet über dem Formular jeden Aufruf auf,
+den sein Manifest für diesen Server deklariert, eine Methode und einen Pfad
+(<code>POST /api/v3/movie</code>, <code>GET /api/v3/rootfolder</code>). Der Schlüssel öffnet meist
+den ganzen Server, Löschen inklusive; Evey lehnt jeden Aufruf, der nicht in
+dieser Liste steht, ab, bevor er hinausgeht. Ein Plugin, das nur liest,
+listet nur <code>GET</code>-Aufrufe. Ein Update, das einen Aufruf hinzufügt, wartet auf
+Sie, wie eine neue Berechtigung.</p>
 <p>Was das Plugin erhält, ist das, was dieser Server antwortet, und das Plugin
 kann es in seinen Widgets Personen zeigen, die keine Administratoren sind.
 Geben Sie einen Server nur einem Plugin frei, dem Sie anvertrauen, was dieser
@@ -3865,6 +3903,29 @@ Plugins, das eine Berechtigung hinzufügt oder entfernt, entfernt alle seine
 Server, und Sie erteilen sie erneut, nachdem Sie die neuen Berechtigungen
 gelesen haben. Jedes Erteilen, Ändern und Widerrufen wird ins Audit-Protokoll
 geschrieben, ohne den Schlüssel.</p>
+<h2 id="hand-approved-requests-to-a-plugin">Genehmigte Anfragen an ein Plugin übergeben<a class="headerlink" href="#hand-approved-requests-to-a-plugin" title="Permanent link">¶</a></h2>
+<p>Ein Plugin mit der Capability <code>request.fulfiller</code> kann die Medienanfragen,
+die Sie genehmigen, übernehmen und an ein Tool in Ihrem Netzwerk
+weiterreichen, etwa Radarr für Filme oder Sonarr für Serien. Sie wählen es
+aus und verfolgen jede Anfrage, die es übernimmt, unter <strong>Verwaltung →
+Medienanfragen</strong> (<a href="../administration/users/#requests">Anfragen</a>). Es
+übernimmt immer nur ein Plugin.</p>
+<p>Das Plugin erhält jede Film- oder Serienanfrage, die Sie genehmigen, und nur
+diese: Eine ausstehende, abgelehnte oder verschobene Anfrage erreicht es
+nie, und ein installiertes, aber nicht gewähltes Plugin erhält nichts. Es
+erhält Titel, Jahr, Typ, IDs (TMDB, TVDB, IMDb) und Staffeln der Anfrage und
+eine opake Referenz auf den Anfragenden, gleich für alle Anfragen
+einer Person an dieses Plugin und anders für jedes andere Plugin; nicht den
+Namen und sonst nichts über Ihre Benutzer, ihre
+anderen Anfragen oder Ihre Notizen. Es erreicht das Tool über den Server,
+den Sie ihm unter <strong>Server in deinem Netzwerk</strong> freigeben
+(<a href="#give-a-plugin-access-to-a-server-of-your-network">oben</a>), nur mit den
+Aufrufen, die sein Manifest auflistet, und meldet nur zu den Anfragen, die
+ihm übergeben wurden, bis jede abgeschlossen ist. Eine Meldung zu einer
+anderen Anfrage, oder nachdem Sie ein anderes Plugin gewählt haben, wird
+abgelehnt und im Audit-Log festgehalten.</p>
+<p>Automatisierungen bleiben der andere Weg: ein Webhook auf <strong>Anfrage:
+genehmigt</strong>, ohne Plugin (<a href="../administration/automations/">Automatisierungen</a>).</p>
 <h2 id="import-watch-history-from-jellyfin-or-plex">Den Wiedergabeverlauf aus Jellyfin oder Plex importieren<a class="headerlink" href="#import-watch-history-from-jellyfin-or-plex" title="Permanent link">¶</a></h2>
 <p>Das Plugin Switcher liest, was jeder Benutzer eines Jellyfin- oder
 Plex-Servers gesehen hat, und Evey markiert dieselben Filme und Episoden in
@@ -4093,13 +4154,16 @@ unter <a href="../themes/">Themes</a>.</p>
 </tbody>
 </table>
 <!-- sources
+official plugins, install by repository link whatever the kind, project key trusted: github.com/eveyproject (evey-plugin-weather, evey-plugin-marquee, evey-plugin-librarian, evey-theme-cshell, evey-theme-dark-blue, evey-plugin-template - plugin.yaml) ; internal/app/plugin/install_source.go - resolveInstallSource, followRepository ; migration 000196
 install dialog, from URL with #sha256: i18n admin.plugins.installPlugin, pluginFileZip, sigFileOptional, fromUrl, installFromUrlHint, previewInstall, staticAnalysis ; internal/app/plugin/install.go - downloadIfURL, CheckRequestedSource ; internal/adapters/driving/grpcapi/admin_plugin.go - InstallPlugin, PreviewPluginUpdate, ApplyPluginUpdate ; i18n admin.plugin.updateSourceLabel
 critical findings refuse, warnings: internal/app/plugin/install.go - validateStagedPlugin, checkEscalatedWarnings ; i18n admin.plugins.blockedByAnalysis, installAnyway
 runtimes: internal/adapters/driven/pluginrunner/runtime_availability.go - runtimeBinaries ; i18n admin.plugins.availableRuntimes
 cosign policy: internal/config/config.go - CosignPolicy, CosignPublicKey ; internal/adapters/driven/pluginrunner/cosign.go
 update, version higher, escalation, hash re-checked: internal/app/plugin/install.go - resolveExistingPlugin ; internal/app/plugin/update.go - ApplyUpdate ; internal/app/plugin/permissions.go - DiffPermissions ; i18n admin.plugin.update, admin.plugins.permissionEscalation.*
-card actions: i18n admin.plugin.enabled, disabled, config, logs, uninstall ;
-deprecated API badge: frontend/apps/web/src/features/admin/PluginCard.tsx ; i18n admin.plugin.deprecatedApi, deprecatedApiHint ; internal/domain/plugin/api_usage.go ; secrets masked: internal/domain/plugin/model.go - IsSecretConfigField ; internal/adapters/driving/grpcapi/admin_plugin.go
+card actions: i18n admin.plugin.enabled, disabled, config, logs, uninstall, metadata.title ;
+deprecated API badge: frontend/apps/web/src/features/admin/PluginCard.tsx ; i18n admin.plugin.deprecatedApi, deprecatedApiHint ; internal/domain/plugin/api_usage.go
+metadata plugins: internal/app/metadata/enricher.go - enrichPluginTexts, takesPluginTexts ; internal/app/library/query_service.go - GetMediaItemTranslations, pluginTextsFor ; internal/domain/library/plugin_text.go - OverlayPluginTexts ; internal/adapters/driving/grpcapi/media_item_overlay.go - overlayItems (admin edits after) ; internal/domain/plugin/metadata_fields.go - DefaultMetadataFields ; internal/adapters/driven/postgres/plugin_text_repo.go - DisplayedForLocale (enabled plugins only) ; migration 000182 (ON DELETE CASCADE) ; internal/app/metadata/plugin_text_refresh.go ; i18n admin.plugin.metadata.* ; search: internal/app/library/search_reindex.go (TMDB translations only)
+ secrets masked: internal/domain/plugin/model.go - IsSecretConfigField ; internal/adapters/driving/grpcapi/admin_plugin.go
 resource limits defaults and env: internal/config/config.go - Plugins (MemoryMB, PIDsMax, DiskMaxMB, CPUNice, SandboxMode) ; i18n admin.plugins.resourceLimits.*
 security dashboard, host sandbox: i18n admin.plugins.security.* ; internal/app/plugin/security_dashboard_service.go
 plugins enabled flag: internal/config/config.go - PluginsEnabled

@@ -3454,7 +3454,7 @@ metadatos (<code>metadata.provider</code>) son capacidades, que se declaran en
 </tr>
 <tr>
 <td><code>network.lan</code></td>
-<td>El backend puede llamar a <code>FetchLan</code>, hacia los servidores de la red del administrador a los que el administrador da acceso después de la instalación, cada uno una fuente con su propia dirección y su propia clave. El manifiesto no nombra ningún host. Sin acceso concedido, se rechaza cada llamada. Ver <a href="#lan-destination-rules">Reglas de destino LAN</a>.</td>
+<td>El backend puede llamar a <code>FetchLan</code>, hacia los servidores de la red del administrador a los que el administrador da acceso después de la instalación, cada uno una fuente con su propia dirección y su propia clave. El manifiesto no nombra ningún host. Sin acceso concedido, se rechaza cada llamada. Ver <a href="#lan-destination-rules">Reglas de destino LAN</a>. El manifiesto debe listar en <code>lan_routes</code> las llamadas que el plugin hace allí.</td>
 </tr>
 <tr>
 <td><code>history.import</code></td>
@@ -3506,11 +3506,19 @@ metadatos (<code>metadata.provider</code>) son capacidades, que se declaran en
 </tr>
 <tr>
 <td><code>media.gaps</code></td>
-<td>La interfaz puede leer lo que les falta a las bibliotecas (episodios emitidos de series presentes, películas estrenadas de sagas empezadas), calculado por Evey a partir de lo que guardó de TMDB. Nunca una llamada a TMDB por parte del plugin. El token solo lo lleva si quien mira es administrador.</td>
+<td>La interfaz puede leer lo que les falta a las bibliotecas (episodios emitidos de series presentes, películas estrenadas de sagas empezadas), calculado por Evey a partir de lo que guardó de TMDB. Nunca una llamada a TMDB por parte del plugin. El token solo lo lleva si quien mira es administrador. En su página <code>admin.nav</code>, la interfaz también puede pedir a la página anfitriona el póster de una película que falta: consulta la nota sobre los pósteres más abajo.</td>
 </tr>
 <tr>
 <td><code>media.trash</code></td>
-<td>En su página <code>admin.nav</code>, la interfaz puede pedir a Evey que mueva archivos a la papelera de la biblioteca. Nunca un alcance de token: la página anfitriona muestra la confirmación propia de Evey, con los registros de Evey, y solo el sí del administrador llama al endpoint de admin, con su sesión. Los archivos se mueven a <code>.evey-trash</code>, nunca se borran.</td>
+<td>En su página <code>admin.nav</code>, la interfaz puede pedir a Evey que mueva archivos a la papelera de la biblioteca. Nunca un alcance de token: la página anfitriona muestra la confirmación propia de Evey, con los registros de Evey, y solo el sí del administrador llama al endpoint de admin, con su sesión. Los archivos se mueven a <code>.evey-trash</code>, y una llamada pide 200 como máximo. En la misma página puede listar lo que contienen las carpetas papelera (rutas, tamaños, nombres de las bibliotecas: solo en la sesión de un administrador), devolver archivos a su sitio y pedir a Evey que borre definitivamente del disco archivos de la papelera. Borrar es otra vez solo una petición: Evey lee la papelera él mismo, muestra su propia confirmación a partir de esa lista (número de archivos, espacio liberado, los archivos, los 500 primeros cuando hay más, con un recuento que siempre los cubre todos, y que no se puede deshacer) y borra solo lo que el administrador confirmó allí, y solo dentro de una papelera de biblioteca. El plugin nunca borra un archivo, nunca elige lo que dice la confirmación y no puede responderla.</td>
+</tr>
+<tr>
+<td><code>media.request</code></td>
+<td>En su página <code>admin.nav</code>, la interfaz puede pedir a Evey que solicite películas que faltan en las bibliotecas. Solo pide, y solo ahí: nunca un alcance de token, y rechazado en cualquier otro slot. El plugin nombra las películas por su id de TMDB y nada más; la página anfitriona muestra la confirmación propia de Evey, construida a partir de la resolución de cada id por Evey (título, año, póster, las películas que dejará fuera y por qué), y solo el sí del administrador ahí crea las solicitudes, en la sesión del administrador, ya aprobadas en su nombre. Las automatizaciones de solicitudes aprobadas las envían después a las herramientas del administrador: el plugin nunca llega a esas herramientas, nunca elige lo que dice la confirmación y no puede responderla. Solo películas, 50 por llamada. Consulta <a href="../api-reference/#eveymediarequestitems-permission-mediarequest-slot-adminnav-only"><code>evey.media.request</code></a>.</td>
+</tr>
+<tr>
+<td><code>media.merge</code></td>
+<td>En su página <code>admin.nav</code>, la interfaz puede pedir a Evey que fusione dos entradas de una misma serie: los archivos de episodios de una se mueven a la carpeta de la otra, y la entrada vaciada sale de la biblioteca. Solo pide, y solo ahí: nunca un alcance de token, y rechazado en cualquier otro slot. El plugin nombra las dos entradas por su id y nada más; la página anfitriona muestra la confirmación propia de Evey, construida a partir de la vista previa calculada por Evey (las dos entradas con su título, su año y su carpeta, cada archivo que se moverá y adónde, los episodios que se quedan y por qué), y solo el sí del administrador ahí mueve los archivos, en la sesión del administrador. Los archivos se mueven dentro de una sola biblioteca y no se elimina ninguno. El plugin nunca mueve un archivo, nunca elige lo que dice la confirmación y no puede responderla. Consulta <a href="../api-reference/#eveymediamergeseriespair-permission-mediamerge-slot-adminnav-only"><code>evey.media.mergeSeries</code></a>.</td>
 </tr>
 <tr>
 <td><code>prefs</code></td>
@@ -3522,6 +3530,35 @@ metadatos (<code>metadata.provider</code>) son capacidades, que se declaran en
 </tr>
 </tbody>
 </table>
+<p><strong>Las confirmaciones que pide un plugin.</strong> <code>media.trash</code>, <code>media.request</code> y
+<code>media.merge</code> terminan en un diálogo que Evey dibuja por sí mismo. El diálogo nombra al
+plugin que pide, con el nombre con el que Evey lo lista, nunca con una cadena
+enviada por el plugin, y solo hay uno abierto a la vez. Dos protecciones
+impiden que un plugin dirija la respuesta. El botón de confirmación permanece
+desactivado cerca de un segundo tras abrirse el diálogo, para que un clic que
+el plugin preparó para otra cosa no pueda caer sobre él. Tras un no, el
+mismo plugin no puede abrir otra confirmación durante dos segundos (la
+llamada se rechaza): no puede pedir una y otra vez hasta que el administrador
+ceda. Salir de la página, o pasarla a otro plugin, cierra un diálogo
+pendiente como un no; una acción ya confirmada llega hasta el final y el
+plugin recibe su resultado real.</p>
+<p><strong>Los pósteres que la página anfitriona descarga para un plugin.</strong> Un marco no puede
+cargar una imagen de otro host; por eso dos llamadas del puente hacen que la
+página anfitriona la descargue y la entregue como URL <code>data:</code>.
+<code>evey.media.trashedPoster</code> (permiso <code>media.trash</code>) lee el póster que Evey
+conservó de un archivo de la papelera, desde el propio servidor de Evey, en
+la sesión del administrador. <code>evey.media.catalogPoster</code> (permiso
+<code>media.gaps</code>) es la única llamada que hace que el navegador del administrador
+contacte con otro host; por eso acepta una sola forma de URL y nada más:
+<code>https://image.tmdb.org/t/p/&lt;size&gt;/&lt;file&gt;</code>, un único nombre de archivo con
+extensión de imagen. Evey nunca descarga la cadena que envió el plugin:
+reconstruye la URL a partir del nombre de archivo, al tamaño que él elige, no
+envía cookie ni referente, no sigue ninguna redirección y solo acepta una
+imagen de tamaño acotado. El nombre de archivo es todo lo que elige un
+plugin. Puede hacer que la página anfitriona descargue un archivo de póster de ese
+único host de imágenes; no puede hacerle llamar a la API de Evey en la sesión
+del administrador, contactar con una máquina de la red local ni con ningún
+otro sitio. Lo que recibe a cambio es la imagen, o que no hay ninguna.</p>
 <h2 id="external-fetch-rules">Reglas de las peticiones externas<a class="headerlink" href="#external-fetch-rules" title="Permanent link">¶</a></h2>
 <p>Se declaran en <code>external_fetch: [...]</code> y se comprueban al instalar
 (<code>validateExternalFetch</code>). Es todo o nada: una sola entrada no válida hace
@@ -3596,13 +3633,52 @@ leerlo ni cambiarlo. El plugin nombra la fuente de cada petición con su
 <code>source_id</code>, que el servidor le da en los eventos <code>history.users</code> y
 <code>history.export</code>; uno vacío solo se acepta cuando el plugin tiene exactamente
 una fuente.</p>
+<p>Lo que el plugin puede llamar allí lo fija su manifiesto. La clave que añade
+el servidor suele abrir toda la herramienta (en Radarr también borra una
+película con sus archivos): por eso el manifiesto lista en <code>lan_routes</code> cada
+llamada que hace el plugin, un método (<code>GET</code>, <code>HEAD</code> o <code>POST</code>) y un prefijo
+de ruta: <code>POST /api/v3/movie</code>, <code>GET /api/v3/rootfolder</code>. El administrador
+lee la lista en la página del plugin al conceder una fuente, y una
+actualización que añade una ruta espera a un administrador. El servidor
+rechaza cualquier otra llamada antes de que salga, también para un plugin
+que solo lee (una importación desde Jellyfin o Plex):</p>
+<ul>
+<li>el método debe ser el de una ruta (una ruta <code>GET</code> cubre también <code>HEAD</code>), y
+  el camino debe ser el prefijo de la ruta o quedar por debajo, segmento a
+  segmento: <code>POST /api/v3/movie</code> cubre <code>/api/v3/movie/import</code>, nunca
+  <code>/api/v3/movies</code>;</li>
+<li>un camino con un segmento <code>.</code> o <code>..</code> (también seguido de un parámetro <code>;</code>:
+  <code>..;</code>, que los servidores Java leen como <code>..</code>), un segmento vacío, un <code>/</code>,
+  <code>\</code> o <code>.</code> codificado en porcentaje, o los bytes UTF-8 sobrelargos <code>%c0</code> y
+  <code>%c1</code>, se rechaza sean cuales sean las rutas: un servidor podría leerlo
+  como otro camino;</li>
+<li>se quitan las cabeceras de cambio de método (<code>X-HTTP-Method-Override</code>,
+  <code>X-HTTP-Method</code>, <code>X-Method-Override</code>) y se rechaza un parámetro <code>_method</code>
+  en la query: un <code>POST</code> declarado no puede convertirse en un <code>DELETE</code> en un
+  servidor que las respete.</li>
+</ul>
 <p>Lo que da el plugin, y lo que nunca ve:</p>
 <ul>
 <li>El plugin da una <strong>ruta</strong>, que empieza por <code>/</code>, con su consulta
   (<code>/Items?userId=...&amp;limit=500</code>). Se rechaza una URL completa, una ruta que
   empieza por <code>//</code>, una barra invertida o un carácter de control. El servidor
-  construye la URL a partir del esquema, el host y el puerto concedidos:
-  exactamente esos, sin comodín.</li>
+  construye la URL a partir del esquema, el host, el puerto y el camino base
+  concedidos: exactamente esos, sin comodín.</li>
+<li>El <strong>camino base</strong> es el camino bajo el que responde la herramienta en su
+  host, escrito por el administrador después del puerto
+  (<code>http://192.168.1.20:8264/radarr</code>) y comprobado al guardar la fuente, con
+  los mismos rechazos que el camino de un plugin (segmentos <code>.</code> y <code>..</code>,
+  <code>..;</code>, un segmento vacío, <code>/</code>, <code>\</code> y <code>.</code> codificados en <code>%</code>, <code>%c0</code>, <code>%c1</code>),
+  sin query, fragmento, credenciales ni <code>@</code>. El servidor lo pone delante del
+  camino del plugin y compara <code>lan_routes</code> solo con el camino del plugin,
+  como si las rutas empezaran después: con el camino base <code>/radarr</code>,
+  <code>POST /api/v3/movie</code> llega a <code>/radarr/api/v3/movie</code> y nunca
+  cubre <code>/radarr/api/v3/moviefile</code>. El plugin nunca lo lee: ninguna API se lo
+  da, una redirección bajo él le llega sin él (<code>/radarr/login</code> se lee
+  <code>/login</code>), y un camino que saldría de él (<code>/..</code>, <code>/%2e%2e</code>) se rechaza.
+  Lo que la herramienta escribe en el cuerpo de sus propias respuestas se
+  devuelve tal cual. Cambiar el camino base, como la dirección, vuelve a pedir
+  la clave.</li>
 <li>El plugin nunca ve el host, la dirección ni la clave. El administrador
   escribe la clave y elige cómo la añade el servidor: una cabecera o un
   parámetro de URL, con el nombre que haya elegido, con la clave sola o
@@ -3625,7 +3701,7 @@ una fuente.</p>
 </ul>
 <p>Lo que el servidor impone en cada petición:</p>
 <ul>
-<li>Solo <code>GET</code> y <code>HEAD</code>; el cuerpo se limita a 8 MiB (<code>truncated</code> lo indica),
+<li>Solo <code>GET</code>, <code>HEAD</code> y <code>POST</code>, y solo en una ruta declarada; el cuerpo de un <code>POST</code> se limita a 1 MiB y el de la respuesta a 8 MiB (<code>truncated</code> lo indica),
   la petición a 20 segundos, las cabeceras a 8 KiB, y un plugin tiene como
   máximo 4 peticiones en curso, <code>Fetch</code> y <code>FetchLan</code> juntas.</li>
 <li>Un 3xx se devuelve al plugin tal cual, nunca se sigue.</li>
@@ -3690,11 +3766,11 @@ administrador vuelve a concederlas. En una instancia de demostración,
 <td><code>FAILED_PRECONDITION</code></td>
 </tr>
 <tr>
-<td>El plugin está desactivado, la instancia es de demostración, o la dirección es de las que siempre se rechazan</td>
+<td>El plugin está desactivado, la instancia es de demostración, la dirección es de las que siempre se rechazan, o ninguna ruta de <code>lan_routes</code> cubre la llamada</td>
 <td><code>PERMISSION_DENIED</code></td>
 </tr>
 <tr>
-<td>Una ruta que no es una ruta, un método distinto de <code>GET</code> o <code>HEAD</code>, cabeceras de más de 8 KiB</td>
+<td>Una ruta que no es una ruta, un método distinto de <code>GET</code>, <code>HEAD</code> o <code>POST</code>, un cuerpo en un <code>GET</code> o un <code>HEAD</code>, un cuerpo de más de 1 MiB, cabeceras de más de 8 KiB</td>
 <td><code>INVALID_ARGUMENT</code></td>
 </tr>
 <tr>
@@ -3796,7 +3872,7 @@ método que ese token no nombre.</p>
 <ol>
 <li>El administrador sube un ZIP nuevo. <code>PreviewPluginUpdate</code> ejecuta el
    análisis estático y la comprobación de la firma, y devuelve la diferencia
-   de permisos, capacidades, slots y <code>external_fetch</code> con la versión
+   de permisos, capacidades, slots, <code>external_fetch</code> y <code>lan_routes</code> con la versión
    instalada.</li>
 <li>Si la diferencia no está vacía, el administrador tiene que aceptarla antes
    de que se aplique la actualización (<code>requires_ack = true</code>; por la ruta de
@@ -3859,7 +3935,9 @@ subprocess, deny-fork, deny-inet, render-dev: cmd/evey-plugin-launcher/main.go ;
 resource defaults: internal/config/config.go - Plugins
 permission per RPC: internal/adapters/driving/grpcapi/plugin_interceptor.go ; served or not: internal/adapters/driving/pluginhost/host_server.go
 broker: internal/adapters/driving/pluginhost/fetch.go - Fetch, hostAllowed, maxFetchBytes, fetchTimeout
-LAN destination: internal/adapters/driving/pluginhost/fetch_lan.go - FetchLan ; internal/pkg/ssrf/lan.go ; internal/domain/plugin/lan_destination.go ; internal/adapters/driven/postgres/migrations/000205_plugin_lan_destination_history_import.up.sql
+LAN routes: internal/domain/plugin/lan_routes.go - ParseLanRoute, LanRouteAllowed, checkLanRoutePath ; lan_routes_test.go ; pluginhost/fetch_lan_test.go - TestFetchLan_UndeclaredRoutesRefused ; fetch_lan.go - methodOverrideHeaders, maxLanBodyBytes ; internal/app/plugin/update.go - checkPermissionEscalation (lan_route:)
+min_evey_version first: internal/domain/plugin/min_version.go - CheckMinEveyVersion ; pluginrunner/manifest.go - checkVersionFirst ; internal/app/plugin/min_version_chain_test.go
+LAN destination: internal/adapters/driving/pluginhost/fetch_lan.go - FetchLan ; key sealed at rest: internal/app/plugin/lan_destination.go - Set, ResolveForFetch ; internal/pkg/ssrf/lan.go ; internal/domain/plugin/lan_destination.go ; internal/adapters/driven/postgres/migrations/000205_plugin_lan_destination_history_import.up.sql
 frame connect-src: frontend/packages/client/src/plugins/hostProtocol.ts - buildConnectSrc ; internal/adapters/driving/http/plugin_frame_handler.go - pluginFramePolicy
 slots: internal/domain/plugin/slots.go - AllowedSlots
 bridge limits: frontend/packages/client/src/plugins/hostProtocol.ts ; token: internal/app/plugin/token_service.go - PluginTokenTTL ; docs/adr/0012-plugin-token-deny-by-default.md

@@ -2746,6 +2746,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#requests-made-from-a-plugin-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solicitudes hechas desde la página de un plugin
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#examples" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3379,6 +3390,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#requests-made-from-a-plugin-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solicitudes hechas desde la página de un plugin
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#examples" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3641,6 +3663,17 @@ página de la solicitud muestra a qué automatización fue y el código de estad
 En cada análisis, una solicitud abierta cuyo id de TMDB coincide con una
 película o serie nueva de la biblioteca pasa a <strong>Disponible</strong> (evento
 <code>media.request.available</code>).</p>
+<h2 id="requests-made-from-a-plugin-page">Solicitudes hechas desde la página de un plugin<a class="headerlink" href="#requests-made-from-a-plugin-page" title="Permanent link">¶</a></h2>
+<p>Un plugin con el permiso <code>media.request</code> puede ofrecer, en su página de
+administración, solicitar las películas que les faltan a tus sagas. Evey te
+muestra su propia confirmación y, si aceptas, crea las solicitudes en tu nombre,
+<strong>ya aprobadas</strong>: no esperan en <strong>Administración → Solicitudes de contenido</strong>,
+no se envía ninguna notificación por ellas, y cada automatización
+<code>media.request.approved</code> activa que acepta películas las recibe al momento,
+exactamente como si las hubieras aprobado a mano. Para ellas solo se publica
+<code>media.request.answered</code>, no <code>media.request.created</code>. Cuando no existe ninguna
+automatización de ese tipo, la confirmación lo dice: las solicitudes quedan
+aprobadas, pero nada las transmite hasta que crees una.</p>
 <h2 id="examples">Ejemplos<a class="headerlink" href="#examples" title="Permanent link">¶</a></h2>
 <p>Los cuerpos siguientes se comprobaron con la API actual de las herramientas
 (v3). Sustituye el perfil de calidad y la carpeta raíz por los tuyos

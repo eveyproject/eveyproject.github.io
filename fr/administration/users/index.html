@@ -3607,6 +3607,34 @@ réponse.</p>
 <p>Pour choisir qui peut demander, ouvrez l'onglet <strong>Accès</strong> : <strong>Autoriser les
 demandes par défaut pour tous les utilisateurs</strong>, puis <strong>Dérogations par
 utilisateur</strong> pour les exceptions.</p>
+<p><strong>Confier les demandes validées à un outil.</strong> L'onglet <strong>Plugin</strong> nomme le
+plugin qui prend les demandes validées, dans <strong>Plugin qui traite les
+demandes validées</strong> (<strong>Aucun</strong> par défaut). Il ne liste que les plugins
+installés qui le peuvent, ceux dotés de la capacité <code>request.fulfiller</code>,
+comme un plugin pour Radarr ou Sonarr
+(<a href="../../plugins/#hand-approved-requests-to-a-plugin">ce que le plugin reçoit et peut appeler</a>).
+Dès lors, chaque demande de film ou de série que vous validez lui est
+confiée ; une demande en attente, refusée ou reportée ne l'est jamais. Une
+demande validée avant votre choix n'est pas envoyée d'elle-même : <strong>Envoyer
+au plugin</strong>, sur cette demande, la lui confie.</p>
+<p>Chaque demande confiée montre, dans la file, la réponse du plugin (<strong>Prise
+en charge</strong> avec sa référence dans l'outil, ou <strong>Refusée</strong> avec sa raison)
+et ce qu'il signale depuis. Quand le plugin n'a pas répondu, ou que le
+serveur s'est arrêté pendant l'attente, la demande affiche <strong>Incertaine</strong> :
+elle est peut-être arrivée dans l'outil, et Evey ne la renvoie pas de
+lui-même, ce qui pourrait ajouter le titre deux fois. Vous décidez :
+<strong>Renvoyer</strong>, ou <strong>Marquer comme reçue</strong> quand vous voyez le titre dans
+l'outil. <strong>Refusée</strong>, <strong>Non envoyée</strong>, et une demande que le plugin signale en
+<strong>Échec</strong> dans son outil proposent aussi <strong>Renvoyer</strong> : le plugin la reçoit
+comme une demande confiée à nouveau, et ce qu'il signale encore sur la
+précédente est refusé.</p>
+<p>La personne qui a demandé voit l'avancement sur sa propre demande : <strong>En
+file d'attente</strong>, <strong>Recherche en cours</strong>, <strong>Téléchargement</strong> avec un
+pourcentage, <strong>Importé, disponible au prochain scan</strong> ou <strong>Échec</strong>, avec le
+message du plugin, affiché en texte brut. La demande ne devient
+<strong>Disponible</strong> que lorsqu'un scan de la bibliothèque trouve le titre, quoi
+qu'ait signalé le plugin. Sur l'instance de démonstration, l'onglet
+<strong>Plugin</strong> est verrouillé.</p>
 <h2 id="the-home-page">La page d'accueil<a class="headerlink" href="#the-home-page" title="Permanent link">¶</a></h2>
 <p>La page d'accueil est une suite de rangées. Une rangée qui n'a rien à montrer
 est cachée.</p>

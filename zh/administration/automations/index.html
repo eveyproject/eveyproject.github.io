@@ -2746,6 +2746,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#requests-made-from-a-plugin-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        从插件页面发起的请求
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#examples" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3379,6 +3390,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#requests-made-from-a-plugin-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        从插件页面发起的请求
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#examples" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3552,6 +3574,8 @@
 <p>正常停止时，最多等待 15 秒让进行中的发送完成。队列最多容纳 10,000 个发送；超出的事件会被丢弃，丢弃情况会写入历史记录。事件发生一天后仍在等待的发送（服务器处于关闭状态）也会以同样方式被丢弃。</p>
 <h2 id="follow-up-of-a-media-request">媒体请求的后续跟踪<a class="headerlink" href="#follow-up-of-a-media-request" title="Permanent link">¶</a></h2>
 <p>当 <code>media.request.approved</code> 自动化发送请求时，请求页面会显示它发往了哪个自动化以及状态码。每次扫描时，TMDB id 与媒体库中新电影或新剧集相匹配的未完成请求会变为 <strong>已可用</strong>（事件 <code>media.request.available</code>）。</p>
+<h2 id="requests-made-from-a-plugin-page">从插件页面发起的请求<a class="headerlink" href="#requests-made-from-a-plugin-page" title="Permanent link">¶</a></h2>
+<p>获得 <code>media.request</code> 权限的插件可以在其管理页面上提供为您的系列补齐缺失电影的请求。Evey 会显示自己的确认窗口，您同意后，它会以您的名义创建这些请求，并且<strong>已直接批准</strong>：它们不会在 <strong>管理 → 媒体请求</strong> 中等待，也不会为它们发送任何通知，每个已启用且接受电影的 <code>media.request.approved</code> 自动化会立即收到它们，与您手动批准完全相同。对这些请求只发布 <code>media.request.answered</code>，不发布 <code>media.request.created</code>。如果没有这样的自动化，确认窗口会说明：请求已获批准，但在您创建一个自动化之前，没有任何东西会转发它们。</p>
 <h2 id="examples">示例<a class="headerlink" href="#examples" title="Permanent link">¶</a></h2>
 <p>以下请求体已对照这些工具当前的 API（v3）进行检查。请将质量配置和根文件夹替换为您自己的（<code>GET /api/v3/qualityprofile</code>、<code>GET /api/v3/rootfolder</code>）。</p>
 <h3 id="radarr-approved-movie-requests">Radarr：已批准的电影请求<a class="headerlink" href="#radarr-approved-movie-requests" title="Permanent link">¶</a></h3>

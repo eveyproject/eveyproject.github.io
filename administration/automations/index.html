@@ -2746,6 +2746,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#requests-made-from-a-plugin-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requests made from a plugin page
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#examples" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3379,6 +3390,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#requests-made-from-a-plugin-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requests made from a plugin page
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#examples" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3626,6 +3648,16 @@ server was off) is dropped the same way.</p>
 shows which automation it went to and the status code. At each scan, an open
 request whose TMDB id matches a new movie or series of the library becomes
 <strong>Available</strong> (event <code>media.request.available</code>).</p>
+<h2 id="requests-made-from-a-plugin-page">Requests made from a plugin page<a class="headerlink" href="#requests-made-from-a-plugin-page" title="Permanent link">¶</a></h2>
+<p>A plugin granted <code>media.request</code> may offer, on its admin page, to request
+films your sagas miss. Evey shows you its own confirmation, and on yes
+creates the requests in your name, <strong>already approved</strong>: they do not wait in
+<strong>Admin → Media Requests</strong>, no notification is sent for them, and every
+enabled <code>media.request.approved</code> automation that matches movies receives them
+at once, exactly as if you had approved them by hand. Only
+<code>media.request.answered</code> is published for them, not <code>media.request.created</code>.
+When no such automation exists, the confirmation says so: the requests are
+approved but nothing forwards them until you create one.</p>
 <h2 id="examples">Examples<a class="headerlink" href="#examples" title="Permanent link">¶</a></h2>
 <p>The bodies below were checked against the tools' current API (v3). Replace the
 quality profile and root folder by yours (<code>GET /api/v3/qualityprofile</code>,

@@ -2589,6 +2589,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#hand-approved-requests-to-a-plugin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hand approved requests to a plugin
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#import-watch-history-from-jellyfin-or-plex" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3395,6 +3406,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#hand-approved-requests-to-a-plugin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hand approved requests to a plugin
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#import-watch-history-from-jellyfin-or-plex" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3756,7 +3778,7 @@ hides that text, uninstalling it deletes it.</p>
 <h2 id="give-a-plugin-access-to-a-server-of-your-network">Give a plugin access to a server of your network<a class="headerlink" href="#give-a-plugin-access-to-a-server-of-your-network" title="Permanent link">¶</a></h2>
 <p>A plugin with the <code>network.lan</code> permission may talk to the servers of your
 own network you grant it: a Jellyfin, a Plex, a NAS, one or several. Its
-manifest names no server: you add each one in <strong>Server on your network</strong>, on
+manifest names no server: you add each one in <strong>Servers on your network</strong>, on
 the plugin's page, after the install, and until you do,
 the plugin reaches nothing. The plugin never learns a server's address nor
 its key; it asks the Evey server for a path on one of its servers, and Evey
@@ -3769,9 +3791,18 @@ the plugin what it talks to; choosing a type also preselects the way its key
 is sent. Left on <em>Detect automatically</em>, the plugin finds out by itself.</p>
 <ol>
 <li><strong>Type the server's address</strong> in <strong>Server address</strong>, scheme, host and
-   port, without a path: <code>http://192.168.1.10:8096</code>,
-   <code>https://192.168.1.10:8920</code>, or the name of a container of the same Docker
-   network, <code>http://jellyfin:8096</code>. <strong>Check</strong> connects to it and shows what
+   port: <code>http://192.168.1.10:8096</code>, <code>https://192.168.1.10:8920</code>, or the name
+   of a container of the same Docker network, <code>http://jellyfin:8096</code>. When
+   the tool answers under a path of its host rather than at its root (a
+   Radarr with a <strong>URL Base</strong> of <code>/radarr</code>, a Radarr behind a reverse proxy
+   on <code>/radarr</code>, one host serving several tools under <code>/radarr</code> and
+   <code>/sonarr</code>), add that path after the port:
+   <code>http://192.168.1.20:8264/radarr</code>. Evey puts it before every path the
+   plugin asks for, and the plugin never sees it: a plugin that calls
+   <code>/api/v3/movie</code> reaches <code>/radarr/api/v3/movie</code>. The path is refused
+   when a server could read it as another one (<code>..</code>, <code>..;</code>, <code>/</code>, <code>\</code> or <code>.</code>
+   written in <code>%</code>, <code>%c0</code>, <code>%c1</code>), and so are a query, a fragment and a name
+   and password in the address. <strong>Check</strong> connects to it and shows what
    Evey found.</li>
 <li><strong>Confirm the address</strong> (<strong>This address is my server</strong>). The check shows
    the IP address the name resolves to. Evey connects to that address and to no other: if the name later points
@@ -3831,6 +3862,12 @@ that server: the key of one server never opens for another. <strong>Change</stro
 edits the grant; changing the address drops the key: type it again.</p>
 </li>
 </ol>
+<p><strong>What the plugin may call</strong> lists, above the form, each call its manifest
+declares on that server, a method and a path (<code>POST /api/v3/movie</code>,
+<code>GET /api/v3/rootfolder</code>). The key usually opens the whole server, deleting
+included; Evey refuses every call that is not in this list, before it
+leaves. A plugin that only reads lists only <code>GET</code> calls. An update that adds
+a call waits for you, like a new permission.</p>
 <p>What the plugin receives is what that server answers, and the plugin may show
 it to people who are not administrators, in its widgets. Grant a server only to
 a plugin you trust with what that key can read.</p>
@@ -3840,6 +3877,27 @@ left as they are. An update of the plugin that
 adds or removes a permission removes every one of its servers, and you grant
 them again after reading the new permissions. Every grant, change and revocation is written to
 the audit log, without the key.</p>
+<h2 id="hand-approved-requests-to-a-plugin">Hand approved requests to a plugin<a class="headerlink" href="#hand-approved-requests-to-a-plugin" title="Permanent link">¶</a></h2>
+<p>A plugin with the <code>request.fulfiller</code> capability can take the media requests
+you approve and pass them on to a tool of your network, such as Radarr for
+movies or Sonarr for series. You choose it, and follow each request it
+takes, in <strong>Admin → Media Requests</strong>
+(<a href="../administration/users/#requests">Requests</a>). Only one plugin takes them
+at a time.</p>
+<p>The plugin is handed each movie or series request you approve, and only
+those: a request still pending, rejected or postponed never reaches it, and
+a plugin installed but not chosen receives nothing. It receives the
+request's title, year, type, ids (TMDB, TVDB, IMDb) and seasons, and an
+opaque reference to the requester, the same for all of one person's
+requests to this plugin and different for any other plugin; not their name,
+nothing else of your users, of their other requests or of your notes. It reaches the tool through the server you grant it in
+<strong>Servers on your network</strong>
+(<a href="#give-a-plugin-access-to-a-server-of-your-network">above</a>), only with the
+calls its manifest lists, and reports on the requests it was handed alone,
+until each one is over. A report on any other request, or after you chose
+another plugin, is refused and written to the audit log.</p>
+<p>Automations stay the other way: a webhook on <strong>Request: approved</strong>, without a
+plugin (<a href="../administration/automations/">Automations</a>).</p>
 <h2 id="import-watch-history-from-jellyfin-or-plex">Import watch history from Jellyfin or Plex<a class="headerlink" href="#import-watch-history-from-jellyfin-or-plex" title="Permanent link">¶</a></h2>
 <p>The Switcher plugin reads what each user of a Jellyfin or a Plex server
 watched, and Evey marks the same movies and episodes in the profiles you

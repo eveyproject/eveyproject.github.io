@@ -3449,7 +3449,7 @@ install. Receiving webhooks (<code>webhook.receiver</code>) and providing metada
 </tr>
 <tr>
 <td><code>network.lan</code></td>
-<td>The backend may call <code>FetchLan</code>, toward the servers of the administrator's network that the administrator grants after the install, each one a source with its own address and key. The manifest names no host. Without a grant every call is refused. See <a href="#lan-destination-rules">LAN destination rules</a>.</td>
+<td>The backend may call <code>FetchLan</code>, toward the servers of the administrator's network that the administrator grants after the install, each one a source with its own address and key. The manifest names no host, and must list the calls the plugin makes there in <code>lan_routes</code>. Without a grant every call is refused. See <a href="#lan-destination-rules">LAN destination rules</a>.</td>
 </tr>
 <tr>
 <td><code>history.import</code></td>
@@ -3501,11 +3501,19 @@ install. Receiving webhooks (<code>webhook.receiver</code>) and providing metada
 </tr>
 <tr>
 <td><code>media.gaps</code></td>
-<td>The interface may read what the libraries miss (aired episodes of held series, released films of started sagas), worked out by Evey from what it stored of TMDB. Never a call to TMDB by the plugin. The token carries it only when the viewer is an administrator.</td>
+<td>The interface may read what the libraries miss (aired episodes of held series, released films of started sagas), worked out by Evey from what it stored of TMDB. Never a call to TMDB by the plugin. The token carries it only when the viewer is an administrator. On its <code>admin.nav</code> page the interface may also ask the host page for the poster of a missing film: see the note on posters below.</td>
 </tr>
 <tr>
 <td><code>media.trash</code></td>
-<td>On its <code>admin.nav</code> page, the interface may ask Evey to move media files to the library trash. Never a token scope: the host page shows Evey's own confirmation, from Evey's records, and only the administrator's yes there calls the admin endpoint, on the administrator's session. Files are moved to <code>.evey-trash</code>, never deleted.</td>
+<td>On its <code>admin.nav</code> page, the interface may ask Evey to move media files to the library trash. Never a token scope: the host page shows Evey's own confirmation, from Evey's records, and only the administrator's yes there calls the admin endpoint, on the administrator's session. Files are moved to <code>.evey-trash</code>, and one call asks for 200 at most. On the same page it may list what the trash folders hold (paths, sizes, library names: an administrator's session only), put files back, and ask Evey to delete trashed files from the disk for good. Deleting is again only a request: Evey reads the trash itself, shows its own confirmation from that list (number of files, space freed, the files, the first 500 when there are more, with a count that always covers all of them, and that it cannot be undone) and deletes only what the administrator confirmed there, and only inside a library trash. The plugin never deletes a file, never chooses what the confirmation says, and cannot answer it.</td>
+</tr>
+<tr>
+<td><code>media.request</code></td>
+<td>On its <code>admin.nav</code> page, the interface may ask Evey to request films the libraries miss. It only asks, and only there: never a token scope, and refused in every other slot. The plugin names films by their TMDB id and nothing else; the host page shows Evey's own confirmation, built from Evey's resolution of each id (title, year, poster, the films it will leave out and why), and only the administrator's yes there creates the requests, on the administrator's session, already approved in the administrator's name. The automations on approved requests then send them to the administrator's tools: the plugin never reaches those tools, never chooses what the confirmation says, and cannot answer it. Films only, 50 a call. See <a href="../api-reference/#eveymediarequestitems-permission-mediarequest-slot-adminnav-only"><code>evey.media.request</code></a>.</td>
+</tr>
+<tr>
+<td><code>media.merge</code></td>
+<td>On its <code>admin.nav</code> page, the interface may ask Evey to merge two entries of one series: the episode files of one move into the folder of the other, and the emptied entry leaves the library. It only asks, and only there: never a token scope, and refused in every other slot. The plugin names the two entries by their id and nothing else; the host page shows Evey's own confirmation, built from Evey's own preview (both entries with their title, year and folder, every file that will move and where, the episodes that stay and why), and only the administrator's yes there moves the files, on the administrator's session. Files move inside one library and none is deleted. The plugin never moves a file, never chooses what the confirmation says, and cannot answer it. See <a href="../api-reference/#eveymediamergeseriespair-permission-mediamerge-slot-adminnav-only"><code>evey.media.mergeSeries</code></a>.</td>
 </tr>
 <tr>
 <td><code>prefs</code></td>
@@ -3517,6 +3525,32 @@ install. Receiving webhooks (<code>webhook.receiver</code>) and providing metada
 </tr>
 </tbody>
 </table>
+<p><strong>Confirmations a plugin asks for.</strong> <code>media.trash</code>, <code>media.request</code> and
+<code>media.merge</code> end in a dialog Evey draws itself. The dialog names the plugin that asks, by the
+name Evey lists it under, never by a string the plugin sent, and only one is
+open at a time. Two guards keep a plugin from steering the answer. The
+confirm button stays disabled for about a second after the dialog opens, so
+a click the plugin timed for something else cannot land on it. After a no,
+the same plugin cannot open another confirmation for two seconds (the call is
+rejected), so it cannot ask again and again until the administrator gives in.
+Leaving the page, or turning it to another plugin, closes a pending dialog as
+a no; an action already confirmed runs to its end and the plugin gets its
+real result.</p>
+<p><strong>Posters the host fetches for a plugin.</strong> A frame cannot load an image from
+another host, so two bridge calls have the host page fetch one and hand it
+over as a <code>data:</code> URL. <code>evey.media.trashedPoster</code> (permission <code>media.trash</code>)
+reads the poster Evey kept of a trashed file, from Evey's own server, on the
+administrator's session. <code>evey.media.catalogPoster</code> (permission <code>media.gaps</code>)
+is the only call that makes the administrator's browser reach another host,
+so it accepts one shape of URL and nothing else:
+<code>https://image.tmdb.org/t/p/&lt;size&gt;/&lt;file&gt;</code>, a single file name with an image
+extension. Evey never fetches the string the plugin sent: it builds the URL
+again from the file name, at a size it chose, sends no cookie and no
+referrer, follows no redirect, and takes only an image of bounded size. The
+file name is all a plugin chooses. It can make the host fetch a poster file
+of that one image host; it cannot make it call Evey's own API on the
+administrator's session, reach a machine of the local network, or reach any
+other site. What it gets back is the image, or that there is none.</p>
 <h2 id="external-fetch-rules">External fetch rules<a class="headerlink" href="#external-fetch-rules" title="Permanent link">¶</a></h2>
 <p>Declared in <code>external_fetch: [...]</code> and checked at install
 (<code>validateExternalFetch</code>). All-or-nothing: one invalid entry refuses the
@@ -3587,12 +3621,51 @@ Only that confirmation writes the grant; the plugin can neither read nor
 change it. The plugin names the source of each request by its <code>source_id</code>,
 which the host gives it in the <code>history.users</code> and <code>history.export</code> events;
 an empty one is accepted only when the plugin holds exactly one source.</p>
+<p>What the plugin may call there is fixed by its manifest. The key the
+server adds usually opens the whole tool (in Radarr it also deletes a film
+with its files), so the manifest lists each call the plugin makes in
+<code>lan_routes</code>, a method (<code>GET</code>, <code>HEAD</code> or <code>POST</code>) and a path prefix:
+<code>POST /api/v3/movie</code>, <code>GET /api/v3/rootfolder</code>. The administrator reads the
+list on the plugin's page when granting a source, and an update that adds a
+route waits for an administrator. The server refuses every other call before
+it leaves, a plugin that only reads (an import from Jellyfin or Plex)
+included:</p>
+<ul>
+<li>the method must be the one a route names (a <code>GET</code> route also covers
+  <code>HEAD</code>), and the path must be the route's prefix or lie below it, segment
+  by segment: <code>POST /api/v3/movie</code> covers <code>/api/v3/movie/import</code>, never
+  <code>/api/v3/movies</code>;</li>
+<li>a path with a <code>.</code> or <code>..</code> segment (also followed by a <code>;</code> parameter:
+  <code>..;</code>, which Java servers read as <code>..</code>), an empty segment, a
+  percent-encoded <code>/</code>, <code>\</code> or <code>.</code>, or the overlong UTF-8 bytes <code>%c0</code> and
+  <code>%c1</code>, is refused whatever the routes: a server could read it as another
+  path;</li>
+<li>the method-override headers (<code>X-HTTP-Method-Override</code>, <code>X-HTTP-Method</code>,
+  <code>X-Method-Override</code>) are dropped, and a <code>_method</code> query parameter is
+  refused, so a declared <code>POST</code> cannot become a <code>DELETE</code> on a server that
+  honours them.</li>
+</ul>
 <p>What the plugin gives, and what it never sees:</p>
 <ul>
 <li>The plugin gives a <strong>path</strong>, starting with <code>/</code>, with its query
   (<code>/Items?userId=...&amp;limit=500</code>). A full URL, a path starting with <code>//</code>, a
   backslash or a control character is refused. The server builds the URL
-  from the granted scheme, host and port: exactly those, no wildcard.</li>
+  from the granted scheme, host, port and base path: exactly those, no
+  wildcard.</li>
+<li>The <strong>base path</strong> is the path the tool answers under on its host, typed
+  by the administrator after the port (<code>http://192.168.1.20:8264/radarr</code>)
+  and checked when the source is saved, with the same refusals as a
+  plugin's path (<code>.</code> and <code>..</code> segments, <code>..;</code>, an empty segment, <code>/</code>, <code>\</code>
+  and <code>.</code> encoded in <code>%</code>, <code>%c0</code>, <code>%c1</code>), no query, fragment, credentials or
+  <code>@</code>. The server puts it before the plugin's path and matches <code>lan_routes</code>
+  on the plugin's path alone, as if the routes began after it: with the base
+  path <code>/radarr</code>, <code>POST /api/v3/movie</code> reaches <code>/radarr/api/v3/movie</code> and
+  still never covers <code>/radarr/api/v3/moviefile</code>. The plugin never reads it:
+  no API hands it over, a redirect under it comes back without it
+  (<code>/radarr/login</code> reads <code>/login</code>), and a path that would leave it (<code>/..</code>,
+  <code>/%2e%2e</code>) is refused. What the tool writes in its own response bodies is
+  returned as it is. Changing the base path, like the address, asks for the
+  key again.</li>
 <li>The plugin never sees the host, the address or the key. The administrator
   types the key and chooses how the server adds it: a header or a query
   parameter, under the name they chose, as the bare key or inside a value
@@ -3613,7 +3686,8 @@ an empty one is accepted only when the plugin holds exactly one source.</p>
 </ul>
 <p>What the server enforces at each request:</p>
 <ul>
-<li><code>GET</code> and <code>HEAD</code> only; the body is capped at 8 MiB (<code>truncated</code> says so),
+<li><code>GET</code>, <code>HEAD</code> and <code>POST</code>, on a declared route only; a <code>POST</code> body is
+  capped at 1 MiB; the response body is capped at 8 MiB (<code>truncated</code> says so),
   the request at 20 seconds, the headers at 8 KiB, and a plugin has at most
   4 requests in flight, <code>Fetch</code> and <code>FetchLan</code> together.</li>
 <li>A 3xx is returned to the plugin as it is, never followed.</li>
@@ -3676,11 +3750,11 @@ is always refused.</p>
 <td><code>FAILED_PRECONDITION</code></td>
 </tr>
 <tr>
-<td>The plugin is disabled, the instance is a demo, or the address is one that is always refused</td>
+<td>The plugin is disabled, the instance is a demo, the address is one that is always refused, or no route of <code>lan_routes</code> covers the call</td>
 <td><code>PERMISSION_DENIED</code></td>
 </tr>
 <tr>
-<td>A path that is not a path, a method other than <code>GET</code> or <code>HEAD</code>, headers over 8 KiB</td>
+<td>A path that is not a path, a method other than <code>GET</code>, <code>HEAD</code> or <code>POST</code>, a body on a <code>GET</code> or <code>HEAD</code>, a body over 1 MiB, headers over 8 KiB</td>
 <td><code>INVALID_ARGUMENT</code></td>
 </tr>
 <tr>
@@ -3779,8 +3853,8 @@ server refuses by default every method that token does not name.</p>
 <ol>
 <li>The administrator uploads a new ZIP. <code>PreviewPluginUpdate</code> runs the static
    analysis and the signature check and returns the difference in
-   permissions, capabilities, slots and <code>external_fetch</code> against the installed
-   version.</li>
+   permissions, capabilities, slots, <code>external_fetch</code> and <code>lan_routes</code>
+   against the installed version.</li>
 <li>If the difference is not empty, the administrator must acknowledge it
    before the update is applied (<code>requires_ack = true</code>; through the upload
    route, <code>accept_permission_changes=true</code>).</li>
@@ -3839,6 +3913,8 @@ subprocess, deny-fork, deny-inet, render-dev: cmd/evey-plugin-launcher/main.go ;
 resource defaults: internal/config/config.go - Plugins
 permission per RPC: internal/adapters/driving/grpcapi/plugin_interceptor.go ; served or not: internal/adapters/driving/pluginhost/host_server.go
 broker: internal/adapters/driving/pluginhost/fetch.go - Fetch, hostAllowed, maxFetchBytes, fetchTimeout
+LAN routes: internal/domain/plugin/lan_routes.go - ParseLanRoute, LanRouteAllowed, checkLanRoutePath, NormalizeLanBasePath ; base path: internal/app/plugin/lan_destination.go - ParseLanURL, sameEndpoint ; pluginhost/fetch_lan.go - buildLanURL, hideBasePath ; fetch_lan_test.go - TestFetchLan_BasePath ; lan_routes_test.go ; pluginhost/fetch_lan_test.go - TestFetchLan_UndeclaredRoutesRefused ; fetch_lan.go - methodOverrideHeaders, maxLanBodyBytes ; internal/app/plugin/update.go - checkPermissionEscalation (lan_route:)
+min_evey_version first: internal/domain/plugin/min_version.go - CheckMinEveyVersion ; pluginrunner/manifest.go - checkVersionFirst ; internal/app/plugin/min_version_chain_test.go
 LAN destination: internal/adapters/driving/pluginhost/fetch_lan.go - FetchLan ; key sealed at rest: internal/app/plugin/lan_destination.go - Set, ResolveForFetch ; internal/pkg/ssrf/lan.go ; internal/domain/plugin/lan_destination.go ; internal/adapters/driven/postgres/migrations/000205_plugin_lan_destination_history_import.up.sql
 frame connect-src: frontend/packages/client/src/plugins/hostProtocol.ts - buildConnectSrc ; internal/adapters/driving/http/plugin_frame_handler.go - pluginFramePolicy
 slots: internal/domain/plugin/slots.go - AllowedSlots

@@ -2746,6 +2746,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#requests-made-from-a-plugin-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Demandes faites depuis la page d'un plugin
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#examples" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3379,6 +3390,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#requests-made-from-a-plugin-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Demandes faites depuis la page d'un plugin
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#examples" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3643,6 +3665,18 @@ de la demande indique à quelle automatisation elle est partie et le code de
 statut. À chaque analyse, une demande ouverte dont l'identifiant TMDB
 correspond à un nouveau film ou une nouvelle série de la bibliothèque passe à
 <strong>Disponible</strong> (événement <code>media.request.available</code>).</p>
+<h2 id="requests-made-from-a-plugin-page">Demandes faites depuis la page d'un plugin<a class="headerlink" href="#requests-made-from-a-plugin-page" title="Permanent link">¶</a></h2>
+<p>Un plugin qui a la permission <code>media.request</code> peut proposer, sur sa page
+d'administration, de demander les films qui manquent à vos sagas. Evey vous
+montre sa propre confirmation et, si vous acceptez, crée les demandes en votre
+nom, <strong>déjà approuvées</strong> : elles n'attendent pas dans <strong>Administration →
+Demandes de média</strong>, aucune notification n'est envoyée pour elles, et chaque
+automatisation <code>media.request.approved</code> active qui accepte les films les reçoit
+aussitôt, exactement comme si vous les aviez approuvées à la main. Seul
+<code>media.request.answered</code> est publié pour elles, pas <code>media.request.created</code>.
+Quand aucune automatisation de ce type n'existe, la confirmation le dit : les
+demandes sont approuvées, mais rien ne les transmet tant que vous n'en avez
+pas créé une.</p>
 <h2 id="examples">Exemples<a class="headerlink" href="#examples" title="Permanent link">¶</a></h2>
 <p>Les corps ci-dessous ont été vérifiés avec l'API actuelle des outils (v3).
 Remplacez le profil de qualité et le dossier racine par les vôtres
