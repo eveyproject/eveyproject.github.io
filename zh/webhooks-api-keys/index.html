@@ -2391,6 +2391,8 @@
       
         
       
+        
+      
     
     
     
@@ -2510,6 +2512,34 @@
     
   
     插件 API 参考
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plugins/native-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    原生界面
   
 
     
@@ -2725,6 +2755,8 @@
       
         
       
+        
+      
     
     
     
@@ -2741,7 +2773,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_9">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2763,14 +2795,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="">
+              <label class="md-nav__link " for="__nav_6_9" id="__nav_6_9_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2797,6 +2829,34 @@
     
   
     编写播放客户端
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/native-ui-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    渲染插件界面
   
 
     
@@ -3286,7 +3346,7 @@ API 密钥让脚本以您的身份调用服务器。两者都由管理员在管�
 </tr>
 <tr>
 <td>请求</td>
-<td><code>media.request.created</code>、<code>media.request.answered</code></td>
+<td><code>media.request.created</code>、<code>media.request.answered</code>、<code>media.request.available</code></td>
 </tr>
 <tr>
 <td>服务器</td>
@@ -3294,6 +3354,7 @@ API 密钥让脚本以您的身份调用服务器。两者都由管理员在管�
 </tr>
 </tbody>
 </table>
+<p>请求类事件带有请求的 <code>MediaType</code>（<code>movie</code>、<code>tv</code> 或 <code>music</code>），以及 <code>Provider</code> 和 <code>ProviderID</code>：选取该标题的来源（<code>tmdb</code>、<code>imdb</code> 或 <code>musicbrainz</code>）及其在该来源中的 id，音乐则为专辑的 MusicBrainz id。手动输入的请求两者都为空；之前保存的、引用与其类型不符的请求（例如专辑上带有电影 id）两者也为空。在 <code>media.request.available</code> 上，<code>MediaItemID</code> 是媒体库中的条目；专辑没有条目，因此为空。</p>
 <p>调用 <code>EmitEvent</code> 的插件会发布 <code>plugin.event.&lt;type&gt;</code>，订阅了<strong>所有事件</strong>的 Webhook 也会收到它。</p>
 <p>每个结束的会话都会触发 <code>playback.stopped</code>，并带有 <code>Reason</code>：播放器请求停止时为 <code>client</code>，服务器结束一个心跳已沉默的会话时为 <code>stale</code>（例如关闭的标签页、关掉的电视）。</p>
 <p><strong>投递。</strong> 每个事件都是一个 JSON 格式的 <code>POST</code> 请求，带有以下请求头：</p>

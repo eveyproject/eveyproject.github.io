@@ -2391,6 +2391,8 @@
       
         
       
+        
+      
     
     
     
@@ -2510,6 +2512,34 @@
     
   
     Plugin API reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plugins/native-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Native interface
   
 
     
@@ -2725,6 +2755,8 @@
       
         
       
+        
+      
     
     
     
@@ -2741,7 +2773,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_9">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2763,14 +2795,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="">
+              <label class="md-nav__link " for="__nav_6_9" id="__nav_6_9_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2797,6 +2829,34 @@
     
   
     Writing a playback client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/native-ui-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rendering plugin interfaces
   
 
     
@@ -3290,7 +3350,7 @@ form offers every event the server publishes; among them:</p>
 </tr>
 <tr>
 <td>Requests</td>
-<td><code>media.request.created</code>, <code>media.request.answered</code></td>
+<td><code>media.request.created</code>, <code>media.request.answered</code>, <code>media.request.available</code></td>
 </tr>
 <tr>
 <td>Server</td>
@@ -3298,6 +3358,14 @@ form offers every event the server publishes; among them:</p>
 </tr>
 </tbody>
 </table>
+<p>A request event carries the request's <code>MediaType</code> (<code>movie</code>, <code>tv</code> or <code>music</code>),
+and <code>Provider</code> and <code>ProviderID</code>: the source the title was picked from (<code>tmdb</code>,
+<code>imdb</code> or <code>musicbrainz</code>) and its id there, the album's MusicBrainz id for
+music. Both are empty for a request typed as free text, and for a request
+stored earlier with a reference that does not fit its type, such as a film id
+on an album. On
+<code>media.request.available</code>, <code>MediaItemID</code> is the library item; an album has
+none, and it is empty.</p>
 <p>A plugin that calls <code>EmitEvent</code> publishes <code>plugin.event.&lt;type&gt;</code>, which a
 webhook on <strong>All events</strong> receives too.</p>
 <p><code>playback.stopped</code> is raised for every session that ends, with a <code>Reason</code>:
@@ -3406,6 +3474,7 @@ disabled. The endpoints themselves are listed in the
 <a href="../api/">Server API</a>, with the other ways to authenticate.</p>
 <!-- sources
 form labels: i18n admin.webhooks.form.* (name, url, secret, events, allEvents), admin.webhooks.createWebhook, common.test, admin.webhooks.testPingSent
+request ids: internal/domain/mediarequest/model.go - ProviderFits, Request.Identity ; internal/app/mediarequest/service.go (RequestCreated, RequestAnswered)
 event list: frontend/packages/client/src/lib/webhookEvents.ts - WEBHOOK_EVENT_TYPES ; EventName() in internal/domain ; plugin events: internal/adapters/driving/pluginhost/host_server.go - pluginEmittedEvent.EventName
 delivery, headers, timeout, retries, signature: internal/app/webhook/service.go - handleAny, attemptDeliver, sign, defaultRetryDelays, deliveryTimeout ; internal/domain/webhook/model.go - MatchesEvent ; history: proto/evey/v1/webhook.proto - ListWebhookDeliveries
 public addresses only: internal/pkg/urlvalidator/validator.go - ValidateWebhookURL, isPrivateIP ; internal/pkg/ssrf/dialer.go

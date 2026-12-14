@@ -2391,6 +2391,8 @@
       
         
       
+        
+      
     
     
     
@@ -2510,6 +2512,34 @@
     
   
     प्लगइन API रेफ़रेंस
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plugins/native-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    नेटिव इंटरफ़ेस
   
 
     
@@ -2725,6 +2755,8 @@
       
         
       
+        
+      
     
     
     
@@ -2741,7 +2773,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_9">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2763,14 +2795,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="">
+              <label class="md-nav__link " for="__nav_6_9" id="__nav_6_9_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2797,6 +2829,34 @@
     
   
     प्लेबैक क्लाइंट लिखना
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/native-ui-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    प्लगइन इंटरफ़ेस दिखाना
   
 
     
@@ -3289,7 +3349,7 @@ event दिखाता है जो सर्वर प्रकाशित 
 </tr>
 <tr>
 <td>अनुरोध</td>
-<td><code>media.request.created</code>, <code>media.request.answered</code></td>
+<td><code>media.request.created</code>, <code>media.request.answered</code>, <code>media.request.available</code></td>
 </tr>
 <tr>
 <td>सर्वर</td>
@@ -3297,6 +3357,12 @@ event दिखाता है जो सर्वर प्रकाशित 
 </tr>
 </tbody>
 </table>
+<p>अनुरोध वाले इवेंट में अनुरोध का <code>MediaType</code> (<code>movie</code>, <code>tv</code> या <code>music</code>) होता
+है, और <code>Provider</code> व <code>ProviderID</code>: वह स्रोत जहाँ से शीर्षक चुना गया (<code>tmdb</code>,
+<code>imdb</code> या <code>musicbrainz</code>) और वहाँ उसकी id, संगीत के लिए एल्बम की MusicBrainz
+id। हाथ से लिखे अनुरोध में दोनों खाली होते हैं, और पहले सहेजे गए
+ऐसे अनुरोध में भी जिसका संदर्भ उसके प्रकार से मेल नहीं खाता, जैसे किसी एल्बम पर फ़िल्म की id। <code>media.request.available</code> पर
+<code>MediaItemID</code> लाइब्रेरी का आइटम है; एल्बम का कोई आइटम नहीं होता, वहाँ वह खाली रहता है।</p>
 <p>जो प्लगइन <code>EmitEvent</code> कॉल करता है, वह <code>plugin.event.&lt;type&gt;</code> प्रकाशित करता है, जो
 <strong>सभी इवेंट</strong> वाले वेबहुक को भी मिलता है।</p>
 <p><code>playback.stopped</code> हर ख़त्म होने वाले सत्र के लिए भेजा जाता है, एक <code>Reason</code> के साथ:

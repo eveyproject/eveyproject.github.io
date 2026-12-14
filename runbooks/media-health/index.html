@@ -2541,6 +2541,8 @@
       
         
       
+        
+      
     
     
     
@@ -2657,6 +2659,34 @@
     
   
     Plugin API reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/native-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Native interface
   
 
     
@@ -2803,6 +2833,8 @@
       
         
       
+        
+      
     
     
     
@@ -2816,7 +2848,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_9">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2838,14 +2870,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_6_9" id="__nav_6_9_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2872,6 +2904,34 @@
     
   
     Writing a playback client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/native-ui-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rendering plugin interfaces
   
 
     
@@ -3460,9 +3520,6 @@ needs doing.</p>
 <li><strong>Coarse seeking</strong>: the rebuilt index still has a hole, most often the final
   credits. A seek into the hole lands at its edge; everywhere else seeking is
   exact.</li>
-<li><strong>Audio at +N s</strong>: an audio track starts after the picture. This is how a
-  dub is lined up with a cut, and every player follows it. Evey never rewrites
-  it.</li>
 <li><strong>Audio tracks N s apart</strong>: the file's own audio tracks disagree, so one of
   them is in the wrong place. Nothing measured can tell which one.</li>
 <li><strong>Sound N s off the picture</strong>: an audio track is away from where the
@@ -3477,6 +3534,10 @@ needs doing.</p>
 <li><strong>Unreadable</strong>: the scan could not read the file (missing, unreadable, or a
   container the parser refused). Check the mount or the source.</li>
 </ul>
+<p>A row can also read <strong>Audio at +N s</strong>: an audio track starts after the
+picture. This is how a dub is lined up with a cut, every player follows it and
+so does Evey's playback. On its own it is a fact about the file, not a
+finding: the file stays <strong>Healthy</strong>, and Evey never rewrites it.</p>
 <h2 id="checking-the-sync-by-eye">Checking the sync by eye<a class="headerlink" href="#checking-the-sync-by-eye" title="Permanent link">¶</a></h2>
 <p>For the three audio remarks, <strong>Check sync</strong> on the file's row builds a short
 clip on the server: pick a moment, a track and an offset to try, then watch it,

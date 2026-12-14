@@ -2507,6 +2507,8 @@
       
         
       
+        
+      
     
     
     
@@ -2623,6 +2625,34 @@
     
   
     插件 API 参考
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/native-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    原生界面
   
 
     
@@ -2769,6 +2799,8 @@
       
         
       
+        
+      
     
     
     
@@ -2782,7 +2814,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_9">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2804,14 +2836,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_6_9" id="__nav_6_9_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2838,6 +2870,34 @@
     
   
     编写播放客户端
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/native-ui-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    渲染插件界面
   
 
     
@@ -3341,7 +3401,8 @@
 <ul>
 <li><strong>HDR</strong> 是一种比普通画面（称为 <strong>SDR</strong>）高光更亮、色彩更丰富的画面。杜比视界是 HDR 的一种。HDR 需要一块能显示它的屏幕。</li>
 <li>在 HDR 屏幕上使用 Android 或 Android TV 应用时（设备还要能解码 HEVC），只要没有别的原因迫使转换，您看到的就是原始的 HDR 画面。</li>
-<li>在任何不是 HDR 的屏幕上，服务器都会把画面转换成 SDR。这是有意为之：HDR 画面显示在 SDR 屏幕上，会显得灰暗、发白。SDR 显示器上的网页浏览器得到 SDR；报告自己是 HDR 显示器并能解码 HEVC 的浏览器则保留 HDR10 和 HLG。杜比视界仍然会被转换。</li>
+<li>在任何不是 HDR 的屏幕上，服务器都会把画面转换成 SDR。这是有意为之：HDR 画面显示在 SDR 屏幕上，会显得灰暗、发白。SDR 显示器上的网页浏览器得到 SDR；报告自己是 HDR 显示器并能解码 HEVC 的浏览器则保留 HDR10 和 HLG。</li>
+<li>杜比视界会通过 Android TV 应用或 Android 手机应用送到声明支持它的屏幕。其他 HDR 屏幕得到的是影片底层携带的 HDR10 画面（如果有的话）。见<a href="#dolby-vision">杜比视界</a>。</li>
 <li>把 HDR 转换成 SDR，是处理器上开销最大的工作。显卡可以分担这项工作：见<a href="../../administration/hardware-acceleration/">硬件加速</a>。</li>
 </ul>
 <p>本页其余部分逐一说明每种情况：保留原始画面、重新编码但保留 HDR，或者转换成 SDR。播放的一般规则见 <a href="../how-playback-is-decided/">Evey 如何选择播放方式</a>。</p>
@@ -3360,7 +3421,7 @@
 </tr>
 <tr>
 <td>浏览器</td>
-<td>在 SDR 显示器上转换成 SDR。当浏览器报告 HDR 显示器（<code>dynamic-range: high</code>）并能解码 HEVC 时，保留 HDR10 和 HLG；杜比视界仍然会被转换。</td>
+<td>在 SDR 显示器上转换成 SDR。当浏览器报告 HDR 显示器（<code>dynamic-range: high</code>）并能解码 HEVC 时，保留 HDR10 和 HLG。杜比视界影片见<a href="#dolby-vision">杜比视界</a>。</td>
 </tr>
 <tr>
 <td>投屏接收端</td>
@@ -3392,44 +3453,56 @@
 <p>在处理器上，色调映射是开销最大的一种转码。服务器会为 HDR 单独测量一个分辨率上限，通常更低，所以在同一台机器上，HDR 影片转换后的分辨率可能比 SDR 影片低。见<a href="../transcoding/#the-server-measures-itself">转码</a>。</p>
 </div>
 <h2 id="dolby-vision">杜比视界<a class="headerlink" href="#dolby-vision" title="Permanent link">¶</a></h2>
-<p>播放器的报告只说明它的屏幕能否显示 HDR，不说明它是否支持杜比视界；Evey 也从不根据“支持 HDR”去推断“支持杜比视界”：把杜比视界发给只支持 HDR10 的屏幕，颜色会出错。只有当视频流带有一个不需要任何杜比视界解码就能正确显示的基础层时，才会直接复制：</p>
+<p>播放器会分别报告两件事：屏幕能否显示 HDR，以及能否显示杜比视界。Evey 从不根据前者去推断后者：把杜比视界发给只支持 HDR10 的屏幕，颜色会出错。目前由 Android TV 应用和 Android 手机应用根据屏幕的报告来声明杜比视界；浏览器和投屏接收端只声明 HDR。</p>
+<p>送出的内容取决于视频轨的配置：</p>
 <table>
 <thead>
 <tr>
 <th>杜比视界配置</th>
-<th>HDR 播放器</th>
-<th>SDR 播放器</th>
+<th>声明支持杜比视界的屏幕</th>
+<th>其他 HDR 屏幕</th>
+<th>SDR 屏幕</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>8.1</strong>（基础层兼容 HDR10）</td>
+<td>原样保留，并标明为杜比视界。</td>
 <td>按 HDR10 处理：适用上面的规则，可以保留原始画面。</td>
 <td>色调映射成 SDR。</td>
 </tr>
 <tr>
-<td><strong>7</strong>（UHD 蓝光）</td>
-<td>HDR10 基础层被重新编码为 10 位 HEVC，并保留 HDR。流信息显示：<strong>Dolby Vision 基础层已重新编码（保留 HDR）</strong>。</td>
+<td><strong>7</strong>（UHD 蓝光，双层）</td>
+<td>复制为配置 8.1：去掉增强层，保留每帧的杜比视界元数据。流信息显示：<strong>已转换为配置 8.1，未重新编码</strong>。</td>
+<td>只复制它的 HDR10 基础层。流信息显示：<strong>仅提供 HDR10 基础层，未重新编码</strong>。</td>
 <td>色调映射成 SDR。</td>
 </tr>
 <tr>
 <td><strong>5</strong>（没有 HDR10 基础层）</td>
 <td>色调映射成 SDR。</td>
 <td>色调映射成 SDR。</td>
+<td>色调映射成 SDR。</td>
 </tr>
 </tbody>
 </table>
+<p>配置 7 的视频轨要从跳转索引已知的 Matroska 文件中复制。如果是 MP4 文件，或者索引还在建立，就改为重新编码它的基础层：服务器有 10 位 HEVC 编码器时保留 HDR（流信息显示：<strong>Dolby Vision 基础层已重新编码（保留 HDR）</strong>），否则色调映射成 SDR。</p>
+<p>影片带有 HDR10+ 元数据时，这些元数据位于基础层，经过上述每一种复制都保持不变。</p>
+<p>如果设备无法解码配置 8.1 的视频流，应用会再请求一次该影片，不再声明杜比视界，并播放 HDR10 基础层。</p>
 <h2 id="checking-what-happened">查看实际情况<a class="headerlink" href="#checking-what-happened" title="Permanent link">¶</a></h2>
 <p><strong>流信息</strong>会显示对视频的处理，并在原因中列出色调映射或保留了 HDR。所有做色调映射的处理方式都会在那里报告，只有一个例外：如果视频流开始的那一刻显卡正好已满负荷，视频流会在计算出流信息之后才转到处理器上。<strong>管理 → 正在播放</strong>会显示实际使用的后端。</p>
 <!-- sources
-decision: internal/app/transcoding/decision.go - evaluateVideo (hdr_tonemapping_needed, dovi_base_layer, doViBaseLayerIsHDR10)
+decision: internal/app/transcoding/decision.go - evaluateVideo (hdr_tonemapping_needed, dovi_profile81_copy, dovi_base_layer_copy, dovi_base_layer, DoViBaseLayerServable, doViBaseLayerIsHDR10)
+profile 7 copy and its fallback: internal/app/transcoding/playback_plan_resolver.go - settleDoViBaseLayer, matroskaSource ; internal/adapters/driven/mkvgo/ondemand.go - buildPlan (DolbyVisionToProfile81, DolbyVisionToBaseLayer) ; internal/adapters/driving/http/transcode_ondemand.go - planDolbyVision, stampOfPlan ; tests: internal/app/transcoding/playback_plan_resolver_dovi_test.go
+dolby vision announced: internal/app/transcoding/manifest_generator.go (CopySupplementalCodecs) ; internal/adapters/driving/http/transcode_ondemand.go - buildHybridMaster
+who declares Dolby Vision: frontend/packages/media-caps/src/displayHdr.ts - displaySupportsDolbyVision ; frontend/packages/client/src/native/displayHdr.ts - probeDisplayDolbyVision ; frontend/apps/tv/src/hooks/usePlaySession.ts, frontend/apps/mobile/src/hooks/usePlaySession.ts (probeDolbyVision) ; frontend/packages/client/src/native/deviceCodecs.ts - getDeviceDolbyVisionSupport ; internal/adapters/driving/http/client_capabilities.go - dvQuerySupported
+retry without Dolby Vision: frontend/packages/client/src/native/playSession.ts - refuseDolbyVision ; frontend/packages/client/src/native/playerErrorDiag.ts - videoDecoderFailure ; frontend/apps/tv/app/(auth)/player/[id].tsx, frontend/apps/mobile/app/(auth)/player/[id].tsx (native_dolby_vision_refused)
 re-encode with HDR kept, copy unavailable: internal/app/transcoding/playback_plan_resolver.go - Decide (hdr_copy_unavailable) ; internal/app/transcoding/resolver_route.go - naturalRoute, passthroughWanted, hwTonemapWanted
 hdr signalling carried: internal/adapters/driven/ffmpeg/hls_args_hw.go - hwHDRPassthroughArgs (no HDR10+ metadata)
 dovi copy rule: internal/app/transcoding/copy_eligibility.go (dovi_profile, DoViBLCompat)
 who declares an HDR screen: frontend/packages/client/src/native/displayHdr.ts - probeDisplayHdr ; frontend/packages/client/src/native/playSession.ts (supportsHdr) ; frontend/apps/web/src/cast-receiver/receiverLogic.ts (hdr=1) ; frontend/packages/client/src/web/codec.ts - canDisplayHdr (dynamic-range: high)
 tonemapx, software HDR ceiling: internal/adapters/driven/ffmpeg/tonemapx.go ; internal/pkg/hdr/hdr.go ; docs/adr/0017-software-hdr-tonemap-delivery-resolution.md
 tests: internal/app/transcoding/route_golden_test.go ; internal/app/transcoding/route_tonemap_report_test.go
-labels: i18n player.streamInfo.reason.* ; admin.nowPlaying
+labels: i18n player.streamInfo.reason.* ; player.streamInfo.doviProfile81Copy, doviBaseLayerCopy ; admin.nowPlaying
 plain opening: rules below ; tone mapping cost: internal/app/transcoding/calibration_service.go (separate HDR ceiling)
 -->
 

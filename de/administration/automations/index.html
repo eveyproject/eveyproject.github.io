@@ -2391,6 +2391,8 @@
       
         
       
+        
+      
     
     
     
@@ -2510,6 +2512,34 @@
     
   
     Plugin-API-Referenz
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/native-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Native Oberfläche
   
 
     
@@ -2836,6 +2866,8 @@
       
         
       
+        
+      
     
     
     
@@ -2852,7 +2884,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_9">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2874,14 +2906,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="">
+              <label class="md-nav__link " for="__nav_6_9" id="__nav_6_9_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2908,6 +2940,34 @@
     
   
     Einen Wiedergabe-Client schreiben
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/native-ui-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plugin-Oberflächen darstellen
   
 
     
@@ -3541,6 +3601,11 @@ wird nicht gesendet.</p>
 <td>IMDb-ID, aus den externen IDs von TMDB</td>
 </tr>
 <tr>
+<td><code>musicbrainz_id</code></td>
+<td>Musikanfrage-Ereignissen</td>
+<td>MusicBrainz-ID des angefragten Albums (seiner Release Group)</td>
+</tr>
+<tr>
 <td><code>title</code>, <code>year</code>, <code>media_type</code></td>
 <td>Anfrage-Ereignissen</td>
 <td>wie angefragt (<code>movie</code>, <code>tv</code>, <code>music</code>)</td>
@@ -3661,12 +3726,19 @@ sind. Die Warteschlange fasst höchstens 10.000 Sendungen; ein Ereignis darüber
 hinaus wird verworfen, und das Verwerfen wird im Verlauf vermerkt. Eine
 Sendung, die einen Tag nach ihrem Ereignis noch wartet (der Server war aus),
 wird auf dieselbe Weise verworfen.</p>
+<p>Eine Sendung ist gesichert, sobald sie in der Warteschlange steht. Zwischen dem
+Ereignis und der Warteschlange existiert sie nur im Arbeitsspeicher: Ein
+normales Anhalten reiht die Ereignisse, die es noch hält, trotzdem ein; ein
+Server, der in diesem Augenblick abgeschossen oder vom Strom getrennt wird,
+verliert sie, ebenso ein Ereignis, das eintrifft, während der Server zu
+ausgelastet ist, um es anzunehmen. Für diese steht nichts im Verlauf.</p>
 <h2 id="follow-up-of-a-media-request">Nachverfolgung einer Medienanfrage<a class="headerlink" href="#follow-up-of-a-media-request" title="Permanent link">¶</a></h2>
 <p>Wenn eine <code>media.request.approved</code>-Automatisierung eine Anfrage sendet, zeigt
 die Seite der Anfrage, an welche Automatisierung sie ging, und den Statuscode.
 Bei jedem Scan wird eine offene Anfrage, deren TMDB-ID zu einem neuen Film oder
-einer neuen Serie der Bibliothek passt, <strong>Verfügbar</strong> (Ereignis
-<code>media.request.available</code>).</p>
+einer neuen Serie der Bibliothek passt oder deren Album in einer
+Musikbibliothek vollständig ist (<a href="../users/#requests">wie ein Album erkannt wird</a>),
+<strong>Verfügbar</strong> (Ereignis <code>media.request.available</code>).</p>
 <h2 id="requests-made-from-a-plugin-page">Anfragen von der Seite eines Plugins<a class="headerlink" href="#requests-made-from-a-plugin-page" title="Permanent link">¶</a></h2>
 <p>Ein Plugin mit der Berechtigung <code>media.request</code> kann auf seiner Verwaltungsseite
 anbieten, die Filme anzufragen, die Ihren Filmreihen fehlen. Evey zeigt Ihnen

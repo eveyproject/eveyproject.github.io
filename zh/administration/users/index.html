@@ -2543,6 +2543,8 @@
       
         
       
+        
+      
     
     
     
@@ -2659,6 +2661,34 @@
     
   
     插件 API 参考
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/native-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    原生界面
   
 
     
@@ -2805,6 +2835,8 @@
       
         
       
+        
+      
     
     
     
@@ -2818,7 +2850,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_9">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2840,14 +2872,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_6_9" id="__nav_6_9_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2874,6 +2906,34 @@
     
   
     编写播放客户端
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/native-ui-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    渲染插件界面
   
 
     
@@ -3525,8 +3585,8 @@
 <p>要决定谁可以发起请求，请打开<strong>访问权限</strong>标签页：先设置<strong>默认允许所有用户发起请求</strong>，再在<strong>按用户设置</strong>里设定例外。</p>
 <p><strong>把已批准的请求交给工具。</strong>
 <strong>插件</strong>标签页在<strong>处理已批准请求的插件</strong>中指定接收已批准请求的插件（默认为<strong>无</strong>）。
-它只列出能做到这一点的已安装插件，即具有 <code>request.fulfiller</code> 能力的插件，例如用于 Radarr 或 Sonarr 的插件（<a href="../../plugins/#hand-approved-requests-to-a-plugin">插件收到什么、能调用什么</a>）。
-从此以后，您批准的每一条电影或电视剧请求都会交给它；待处理、已拒绝或已推迟的请求永远不会。
+它只列出能做到这一点的已安装插件，即具有 <code>request.fulfiller</code> 能力的插件，例如用于 Radarr、Sonarr 或 Lidarr 的插件（<a href="../../plugins/#hand-approved-requests-to-a-plugin">插件收到什么、能调用什么</a>）。
+从此以后，您批准的每一条电影、电视剧或音乐请求都会交给它；待处理、已拒绝或已推迟的请求永远不会。
 在您选择之前就已批准的请求不会自动发送：在该请求上点击<strong>发送给插件</strong>即可移交。</p>
 <p>每条已移交的请求都会在队列中显示插件的答复（<strong>已接受</strong>及其在工具中的参考号，或<strong>被拒绝</strong>及原因），以及之后它报告的进展。
 如果插件没有答复，或服务器在等待期间停止，请求会显示<strong>不确定</strong>：它可能已到达工具，而 Evey 不会自行重新发送，否则可能把同一标题添加两次。
@@ -3535,6 +3595,10 @@
 <p>请求者会在自己的请求上看到进展：<strong>排队中</strong>、<strong>搜索中</strong>、带百分比的<strong>下载中</strong>、<strong>已导入，下次扫描时可用</strong>或<strong>失败</strong>，以及插件的消息，以纯文本显示。
 只有资料库扫描找到该标题时，请求才会变为<strong>已可用</strong>，不论插件报告了什么。
 在演示实例上，<strong>插件</strong>标签页被锁定。</p>
+<p><strong>音乐。</strong> 专辑通过其文件标签中的 MusicBrainz release group 识别（即 Picard 或 beets 写入的标签），绝不通过标题，也绝不通过同一组标签里的其他 MusicBrainz id。
+一旦它的某个版本在音乐媒体库中完整（按标签计数的每张碟的每首曲目），搜索就会标记为<strong>已在库中</strong>，针对它的请求会被拒绝，未完成的请求会变为<strong>已可用</strong>。
+只有部分曲目时（例如下载仍在进行），请求保持未完成。没有这些标签、或标签未给出曲目数的文件永远不会匹配。
+在此功能之前扫描过的文件会在下一次扫描时再读取一次，仅读取标签。</p>
 <h2 id="the-home-page">首页<a class="headerlink" href="#the-home-page" title="Permanent link">¶</a></h2>
 <p>首页由一行一行的内容堆叠而成。没有内容可显示的行会被隐藏。</p>
 <table>

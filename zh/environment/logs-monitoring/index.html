@@ -2504,6 +2504,8 @@
       
         
       
+        
+      
     
     
     
@@ -2620,6 +2622,34 @@
     
   
     插件 API 参考
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/native-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    原生界面
   
 
     
@@ -2766,6 +2796,8 @@
       
         
       
+        
+      
     
     
     
@@ -2779,7 +2811,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_9">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2801,14 +2833,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_6_9" id="__nav_6_9_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2835,6 +2867,34 @@
     
   
     编写播放客户端
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/native-ui-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    渲染插件界面
   
 
     
@@ -3353,6 +3413,12 @@
 <td><code>30</code></td>
 <td>设置了上面的间隔时，超过这个天数的备份会被删除，删除发生在启动时和每次按间隔备份之后。面板里的计划有它自己的<strong>保留天数</strong>。</td>
 <td>数据库备份 → 计划任务 → <strong>保留天数</strong>，实时生效</td>
+</tr>
+<tr>
+<td><code>EVEY_BACKUP_MAX_DUMP_GB</code></td>
+<td><code>8</code></td>
+<td>一次备份生成、一次恢复接受的数据库转储的最大大小，单位为 GiB。超过时备份会被拒绝而不是保存：这台服务器创建的归档，就是它能恢复的归档。</td>
+<td>无</td>
 </tr>
 </tbody>
 </table>

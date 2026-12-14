@@ -1,0 +1,4905 @@
+<!DOCTYPE html><html lang="hi" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Self-hosted media server - documentation">
+      
+      
+      
+        <link rel="canonical" href="https://eveyproject.org/hi/plugins/native-ui/">
+      
+      
+        <link rel="prev" href="../api-reference/">
+      
+      
+        <link rel="next" href="../security-model/">
+      
+      
+        
+          <link rel="alternate" href="../../../plugins/native-ui/" hreflang="en">
+        
+          <link rel="alternate" href="../../../fr/plugins/native-ui/" hreflang="fr">
+        
+          <link rel="alternate" href="../../../de/plugins/native-ui/" hreflang="de">
+        
+          <link rel="alternate" href="../../../es/plugins/native-ui/" hreflang="es">
+        
+          <link rel="alternate" href="./" hreflang="hi">
+        
+          <link rel="alternate" href="../../../zh/plugins/native-ui/" hreflang="zh">
+        
+      
+      
+      <link rel="icon" href="../../../assets/brand/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>नेटिव इंटरफ़ेस - Evey</title>
+      
+    
+    
+  
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+  <style>
+    .md-typeset .mermaid { cursor: zoom-in; }
+    .evey-zoom {
+      position: fixed; inset: 0; z-index: 10000;
+      background: var(--md-default-bg-color);
+      background: color-mix(in srgb, var(--md-default-bg-color) 94%, transparent);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; touch-action: none; cursor: grab;
+    }
+    .evey-zoom[data-dragging] { cursor: grabbing; }
+    .evey-zoom .mermaid {
+      cursor: inherit; margin: 0; transform-origin: 0 0; will-change: transform;
+      position: absolute; left: 0; top: 0;
+    }
+    .evey-zoom__bar {
+      position: absolute; top: .75rem; right: .75rem; display: flex; gap: .25rem; z-index: 1;
+    }
+    .evey-zoom__bar button {
+      width: 2.25rem; height: 2.25rem; border: 0; border-radius: .25rem; cursor: pointer;
+      font: 600 1.1rem/1 var(--md-text-font-family, sans-serif);
+      background: var(--md-default-fg-color--lightest); color: var(--md-default-fg-color);
+    }
+    .evey-zoom__bar button:hover { background: var(--md-accent-fg-color); color: var(--md-accent-bg-color); }
+    .evey-zoom__hint {
+      position: absolute; bottom: .75rem; left: 50%; transform: translateX(-50%);
+      font-size: .7rem; color: var(--md-default-fg-color--light); pointer-events: none;
+    }
+  </style>
+
+    
+      
+    
+    
+      
+        
+        
+        
+        <link rel="stylesheet" href="../../../assets/external/fonts.googleapis.com/css.49ea35f2.css">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/brand.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#native-interface-server-driven-ui" class="md-skip">
+          विषय पर बढ़ें
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="शीर्षक">
+    <a href="../../" title="Evey" class="md-header__button md-logo" aria-label="Evey" data-md-component="logo">
+      
+  <img src="../../../assets/brand/wordmark.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Evey
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              नेटिव इंटरफ़ेस
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom" aria-label="Switch to dark mode" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom" aria-label="Switch to light mode" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="भाषा चुनें">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"></path></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../plugins/native-ui/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../fr/plugins/native-ui/" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../de/plugins/native-ui/" hreflang="de" class="md-select__link">
+              Deutsch
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../es/plugins/native-ui/" hreflang="es" class="md-select__link">
+              Español
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="hi" class="md-select__link">
+              हिन्दी
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../zh/plugins/native-ui/" hreflang="zh" class="md-select__link">
+              中文
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="खोज" placeholder="खोज" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="खोजें">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="शेयर करें" aria-label="शेयर करें" data-clipboard="" data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"></path></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="हटा दें" aria-label="हटा दें" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            खोज शुरू करें
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/eveyproject/evey" title="रिपॉजिटरी पर जाएं" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    eveyproject/evey
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="टैब" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  होम
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../installation/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  शुरुआत
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../administration/libraries/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  एडमिन
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../playback/how-playback-is-decided/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  प्लेबैक
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../operations/troubleshooting/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  सर्वर चलाना
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  प्लगइन और API
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../design-principles/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  अंदर की बनावट
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="नैविगेशन" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="Evey" class="md-nav__button md-logo" aria-label="Evey" data-md-component="logo">
+      
+  <img src="../../../assets/brand/wordmark.svg" alt="logo">
+
+    </a>
+    Evey
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/eveyproject/evey" title="रिपॉजिटरी पर जाएं" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    eveyproject/evey
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    होम
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2">
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    शुरुआत
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    शुरुआत
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    इंस्टॉल
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/first-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    पहला सेटअप
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/apps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ऐप कनेक्ट करें
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/watching/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evey पर देखना
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    अक्सर पूछे जाने वाले सवाल
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/limitations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ज्ञात सीमाएँ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../privacy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    प्राइवेसी पॉलिसी
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3">
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    एडमिन
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    एडमिन
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/libraries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    लाइब्रेरी और मेटाडेटा
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/users/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    यूज़र, प्रोफ़ाइल और पैरेंटल कंट्रोल
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3">
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    रिमोट एक्सेस और HTTPS
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    रिमोट एक्सेस और HTTPS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/remote-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    रिमोट एक्सेस और HTTPS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reverse-proxy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    रिवर्स प्रॉक्सी कॉन्फ़िगरेशन
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/hardware-acceleration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    हार्डवेयर एक्सेलेरेशन
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../oidc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    सिंगल साइन-ऑन (OIDC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notifications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ई-मेल और सूचनाएँ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backups/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    बैकअप और अपडेट
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4">
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    प्लेबैक
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    प्लेबैक
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../playback/how-playback-is-decided/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evey प्लेबैक का तरीका कैसे चुनता है
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../playback/transcoding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ट्रांसकोडिंग और सर्वर की क्षमता
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../playback/mkvgo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evey में MKVGo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../playback/ac3go/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evey में ac3go
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../playback/hdr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HDR और Dolby Vision
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../playback/audio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ऑडियो
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../playback/subtitles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    सबटाइटल
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../playback/casting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chromecast पर कास्ट करना
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../playback/watching-together/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    साथ में देखें
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5">
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    सर्वर चलाना
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    सर्वर चलाना
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    समस्या का हल
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    निगरानी और लॉग
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/background-work/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    बैकग्राउंड काम और सर्वर लोड
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/media-health/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    मीडिया स्वास्थ्य
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    कमांड लाइन
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/recovery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    रिकवरी
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/migration-runbook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    डेटाबेस माइग्रेशन
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbooks/incident-runbook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    गड़बड़ी होने पर क्या करें
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_9">
+        
+          
+          <label class="md-nav__link" for="__nav_5_9" id="__nav_5_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    एडवांस्ड डिप्लॉयमेंट
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    एडवांस्ड डिप्लॉयमेंट
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/advanced-deployments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    एडवांस्ड डिप्लॉयमेंट
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment-bare-metal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    कंटेनर के बिना
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sandbox-deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    प्लगइन सैंडबॉक्स सेटअप
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_10">
+        
+          
+          <label class="md-nav__link" for="__nav_5_10" id="__nav_5_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    एनवायरनमेंट वेरिएबल
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    एनवायरनमेंट वेरिएबल
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    कॉन्फ़िगरेशन रेफ़रेंस
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../environment/server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    सर्वर और नेटवर्क
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../environment/database-search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    डेटाबेस और सर्च
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../environment/accounts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    खाते और साइन-इन
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../environment/libraries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    लाइब्रेरी और मेटाडेटा
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../environment/transcoding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ट्रांसकोडिंग और हार्डवेयर
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../environment/playback-delivery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    प्लेबैक डिलीवरी और डाउनलोड
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../environment/background/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    बैकग्राउंड काम
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../environment/plugins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    प्लगइन और सैंडबॉक्स
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../environment/notifications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ई-मेल और सूचनाएँ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../environment/logs-monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    बैकअप, लॉग और निगरानी
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    प्लगइन और API
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    प्लगइन और API
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    प्लगइन
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dev-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    प्लगइन लिखना
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    प्लगइन API रेफ़रेंस
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    नेटिव इंटरफ़ेस
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    नेटिव इंटरफ़ेस
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="विषय - सूची">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      विषय - सूची
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#declare-a-surface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        सरफ़ेस घोषित करना
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#answer-the-request" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        अनुरोध का जवाब देना
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="अनुरोध का जवाब देना">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#whose-permissions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        अनुमतियाँ किसकी हैं
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#administration-surfaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        एडमिनिस्ट्रेशन सरफ़ेस
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-document" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        दस्तावेज़
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nodes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        नोड
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="नोड">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#panel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        panel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#text" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        text
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kv
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        table
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statbar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        statBar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#link" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        link
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#button" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        button
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#image" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        image
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#video" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        video
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        layers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#input" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        input
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        options
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pictures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        तस्वीरें
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        सीमाएँ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#versions-and-older-clients" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        संस्करण और पुराने क्लाइंट
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#on-each-screen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        हर स्क्रीन पर
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#test-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        इसे परखना
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    परमिशन और स्लॉट
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../themes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    थीम
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../webhooks-api-keys/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    वेबहुक और API keys
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/automations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Automations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_9">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../api/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    सर्वर API
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6_9" id="__nav_6_9_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    सर्वर API
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/playback-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    प्लेबैक क्लाइंट लिखना
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/native-ui-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    प्लगइन इंटरफ़ेस दिखाना
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/public/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    पब्लिक API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/admin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    एडमिन API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/plugins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    प्लगइन API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7">
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    अंदर की बनावट
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    अंदर की बनावट
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design-principles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    डिज़ाइन के सिद्धांत
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    आर्किटेक्चर
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../playback-serving/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    प्लेबैक पाइपलाइन
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SECURITY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    सुरक्षा मॉडल और प्लगइन सैंडबॉक्स
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../client-updates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ऐप अपडेट
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../i18n-accessibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    भाषाएँ और सुलभता
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    योगदान करें
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="विषय - सूची">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      विषय - सूची
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#declare-a-surface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        सरफ़ेस घोषित करना
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#answer-the-request" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        अनुरोध का जवाब देना
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="अनुरोध का जवाब देना">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#whose-permissions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        अनुमतियाँ किसकी हैं
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#administration-surfaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        एडमिनिस्ट्रेशन सरफ़ेस
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-document" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        दस्तावेज़
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nodes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        नोड
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="नोड">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#panel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        panel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#text" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        text
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kv
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        table
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statbar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        statBar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#link" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        link
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#button" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        button
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#image" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        image
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#video" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        video
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        layers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#input" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        input
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        options
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pictures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        तस्वीरें
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        सीमाएँ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#versions-and-older-clients" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        संस्करण और पुराने क्लाइंट
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#on-each-screen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        हर स्क्रीन पर
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#test-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        इसे परखना
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+  <a href="https://github.com/eveyproject/evey/edit/master/wiki/translations/hi/plugins/native-ui.md" title="इस पृष्ठ को संपादित करें" class="md-content__button md-icon" rel="edit">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"></path></svg>
+  </a>
+
+
+<h1 id="native-interface-server-driven-ui">नेटिव इंटरफ़ेस (सर्वर से चलने वाला UI)<a class="headerlink" href="#native-interface-server-driven-ui" title="Permanent link">¶</a></h1>
+<p>प्लगइन बिना कोई वेब पेज साथ लाए इंटरफ़ेस दिखा सकता है। वह किसी स्लॉट में एक
+<em>सरफ़ेस</em> घोषित करता है, और जब कोई क्लाइंट उस स्लॉट को बनाता है तो सर्वर प्लगइन
+से एक <strong>दस्तावेज़</strong> माँगता है: नोड का एक छोटा पेड़ (पैनल, तालिका, बटन...) जो
+JSON में लिखा होता है। हर क्लाइंट दस्तावेज़ को अपने कॉम्पोनेंट से बनाता है: वेब
+ऐप, फ़ोन, टीवी और थर्ड-पार्टी क्लाइंट।</p>
+<p>इस तरह एक ही जवाब हर स्क्रीन तक पहुँचता है:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>फ़्रेम (<code>frontend</code>)</th>
+<th>नेटिव सरफ़ेस (<code>sdui</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>प्लगइन क्या साथ लाता है</td>
+<td>एक JavaScript मॉड्यूल, जो सैंडबॉक्स वाले फ़्रेम में लोड होता है</td>
+<td>कुछ नहीं: वह एक इवेंट का जवाब JSON से देता है</td>
+</tr>
+<tr>
+<td>रूप</td>
+<td>प्लगइन का अपना</td>
+<td>ऐप का अपना: थीम, फ़ॉन्ट, फ़ोकस रिंग</td>
+</tr>
+<tr>
+<td>टीवी</td>
+<td>हर विजेट के लिए एक छिपा पेज इंजन, छोटे बॉक्स पर भारी</td>
+<td>नेटिव व्यू, जो बाक़ी ऐप की तरह रिमोट से चलते हैं</td>
+</tr>
+<tr>
+<td>थर्ड-पार्टी क्लाइंट</td>
+<td>एम्बेडेड ब्राउज़र चाहिए</td>
+<td>उसे अपने विजेट से बनाते हैं</td>
+</tr>
+<tr>
+<td>आज़ादी</td>
+<td>जो कुछ एक वेब पेज कर सकता है</td>
+<td>नीचे दिए नोड, और कुछ नहीं</td>
+</tr>
+</tbody>
+</table>
+<p>जानकारी, तस्वीरों और कुछ कंट्रोल के लिए नेटिव सरफ़ेस चुनें, टीवी पर भी; जो
+कुछ नीचे दिए नोड नहीं बना सकते उसके लिए फ़्रेम चुनें। एक प्लगइन दोनों घोषित कर
+सकता है, अलग-अलग स्लॉट में।</p>
+<p>रिपॉज़िटरी में तीन पूरे प्लगइन हैं, और तीनों मिलकर स्कीमा का हर नोड इस्तेमाल
+करते हैं:</p>
+<ul>
+<li><a href="https://github.com/eveyproject/evey/blob/master/examples/plugins/sdui-library-stats/README.md"><code>sdui-library-stats</code></a>: सिर्फ़ पढ़ने
+  वाला पैनल (<code>panel</code>, <code>statBar</code>, <code>kv</code>, <code>table</code>, <code>text</code>, <code>link</code>);</li>
+<li><a href="https://github.com/eveyproject/evey/blob/master/examples/plugins/sdui-watch-notes/README.md"><code>sdui-watch-notes</code></a>: इंटरैक्टिव पैनल
+  (<code>button</code> और उसकी तीन कार्रवाइयाँ, देखने वाले की पहचान, एक फ़ॉलबैक);</li>
+<li><a href="https://github.com/eveyproject/evey/blob/master/examples/plugins/sdui-weather/README.md"><code>sdui-weather</code></a>: तस्वीरें और
+  इनपुट (<code>layers</code>, <code>video</code>, <code>image</code>, <code>input</code>, <code>options</code>), होम स्क्रीन पर, हर
+  प्रोफ़ाइल की सेटिंग्स में और एडमिनिस्ट्रेशन में।</li>
+</ul>
+<h2 id="declare-a-surface">सरफ़ेस घोषित करना<a class="headerlink" href="#declare-a-surface" title="Permanent link">¶</a></h2>
+<div class="language-yaml highlight"><span class="filename">plugin.yaml</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">min_evey_version</span><span class="p">:</span><span class="w"> </span><span class="s">"0.1.22"</span><span class="w">   </span><span class="c1"># पहला सर्वर जो `sdui` जानता है</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nt">permissions</span><span class="p">:</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">api.user</span><span class="w">                 </span><span class="c1"># वैकल्पिक: तब अनुरोध में देखने वाले का नाम आता है</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nt">sdui</span><span class="p">:</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">slot</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">home.section</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">slot</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">media.detail.sidebar</span>
+</span></code></pre></div>
+<ul>
+<li>नेटिव सरफ़ेस को बैकएंड चाहिए (<code>entrypoint</code> वाला <code>kind: plugin</code>): दस्तावेज़
+  प्लगइन की प्रोसेस से आता है। थीम इसे घोषित नहीं कर सकती।</li>
+<li>नेटिव सरफ़ेस जिन स्लॉट को भर सकता है वे हैं <code>home.section</code>, <code>home.hero</code>,
+  <code>library.sidebar</code>, <code>media.detail.sidebar</code>, <code>sidebar.bottom</code>,
+  <code>settings.user.appearance</code> (हर प्रोफ़ाइल की सेटिंग्स में प्लगइन का पेज) और
+  <code>admin.plugin.config</code> (एडमिनिस्ट्रेशन में प्लगइन का अपना पैनल,
+  <a href="#administration-surfaces">जो सिर्फ़ एडमिनिस्ट्रेटर के लिए बनता है</a>)।</li>
+<li>एक स्लॉट एक ही बार लिखा जाता है, और <code>sdui</code> और <code>frontend</code> दोनों के नीचे नहीं।</li>
+<li>इंटरफ़ेस के लिए न बिल्ड का कोई चरण, न <code>external_fetch</code>। <code>web_root</code> सिर्फ़ उस
+  प्लगइन को चाहिए जिसके दस्तावेज़ <a href="#pictures">तस्वीरें</a> दिखाते हैं: यह वह
+  फ़ोल्डर है जहाँ से वे दी जाती हैं।</li>
+</ul>
+<p>सरफ़ेस के लिए एडमिनिस्ट्रेटर की सहमति चाहिए, फ़्रेम की तरह: इंस्टॉल स्क्रीन उसे
+दिखाती है, और अपडेट से जुड़ा नया सरफ़ेस अपडेट लागू होने से पहले एडमिनिस्ट्रेटर
+का इंतज़ार करता है।</p>
+<h2 id="answer-the-request">अनुरोध का जवाब देना<a class="headerlink" href="#answer-the-request" title="Permanent link">¶</a></h2>
+<p>सर्वर प्लगइन को एक <code>OnEvent</code> कॉल भेजता है और जवाब का इंतज़ार करता है, जैसा वह
+मेटाडेटा अनुरोध के लिए करता है:</p>
+<table>
+<thead>
+<tr>
+<th><code>event_type</code></th>
+<th>कब</th>
+<th>जवाब</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sdui.render</code></td>
+<td>कोई क्लाइंट स्लॉट बनाता है, या उसे दोबारा लोड करता है</td>
+<td>दस्तावेज़</td>
+</tr>
+<tr>
+<td><code>sdui.action</code></td>
+<td>देखने वाले ने ऐसा बटन दबाया, ऐसा विकल्प चुना या ऐसा इनपुट भेजा जिसकी कार्रवाई <code>invoke</code> है</td>
+<td>नया दस्तावेज़, जो पुराने की जगह बनता है</td>
+</tr>
+</tbody>
+</table>
+<p><code>payload_json</code> ही अनुरोध है:</p>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">{</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nt">"slot"</span><span class="p">:</span><span class="w"> </span><span class="s2">"media.detail.sidebar"</span><span class="p">,</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="nt">"schema_version"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="nt">"surface"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tv"</span><span class="p">,</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">  </span><span class="nt">"locale"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fr"</span><span class="p">,</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">  </span><span class="nt">"context"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"media_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0196f0c2-7d3e-7c55-9a41-2f7f6f1f8a10"</span><span class="p">,</span><span class="w"> </span><span class="nt">"library_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">  </span><span class="nt">"user"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0196e9aa-10b2-7e0f-8e0b-51c1c1a6f3d2"</span><span class="p">,</span><span class="w"> </span><span class="nt">"profile_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0196e9aa-2c44-7b1a-b0d3-9c2f0e1d4a77"</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">  </span><span class="nt">"action"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"verdict"</span><span class="p">,</span><span class="w"> </span><span class="nt">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"like"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="p">}</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>फ़ील्ड</th>
+<th>मतलब</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>slot</code></td>
+<td>जो स्लॉट बनाया जा रहा है। एक प्लगइन कई स्लॉट भर सकता है।</td>
+</tr>
+<tr>
+<td><code>schema_version</code></td>
+<td>स्कीमा का वह संस्करण जो सर्वर वापस चाहता है: <code>1</code>।</td>
+</tr>
+<tr>
+<td><code>surface</code></td>
+<td>कौन बना रहा है: <code>web</code>, <code>mobile</code>, <code>tv</code> या <code>other</code> (थर्ड-पार्टी क्लाइंट जिसने नहीं बताया)। यह सिर्फ़ इशारा है कि कितना दिखाना है, फ़ॉर्मेट बदलने की वजह कभी नहीं।</td>
+</tr>
+<tr>
+<td><code>locale</code></td>
+<td>देखने वाले की भाषा।</td>
+</tr>
+<tr>
+<td><code>context.media_id</code></td>
+<td>स्क्रीन पर मौजूद शीर्षक, <code>media.detail.sidebar</code> में; बाक़ी जगह ख़ाली।</td>
+</tr>
+<tr>
+<td><code>context.library_id</code></td>
+<td>स्क्रीन पर मौजूद लाइब्रेरी, <code>library.sidebar</code> में; बाक़ी जगह ख़ाली।</td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>देखने वाले उपयोगकर्ता और प्रोफ़ाइल की id। तभी मौजूद जब प्लगइन के पास <code>api.user</code> परमिशन हो।</td>
+</tr>
+<tr>
+<td><code>action</code></td>
+<td>सिर्फ़ <code>sdui.action</code> में: कंट्रोल का <code>name</code> और <code>params</code>। <a href="#input">इनपुट</a> देखने वाले का टाइप किया हुआ टेक्स्ट <code>params</code> में अपने नाम के नीचे जोड़ता है।</td>
+</tr>
+</tbody>
+</table>
+<p>जवाब एक इवेंट रिस्पॉन्स है जिसमें <code>handled: true</code> और <code>result_json</code> में दस्तावेज़
+होता है:</p>
+<div class="language-js highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nx">OnEvent</span><span class="p">(</span><span class="nx">call</span><span class="p">,</span><span class="w"> </span><span class="nx">callback</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">call</span><span class="p">.</span><span class="nx">request</span><span class="p">.</span><span class="nx">event_type</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="s2">"sdui.render"</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nx">callback</span><span class="p">(</span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">handled</span><span class="o">:</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">});</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">parse</span><span class="p">(</span><span class="nx">call</span><span class="p">.</span><span class="nx">request</span><span class="p">.</span><span class="nx">payload_json</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="s2">"{}"</span><span class="p">);</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">doc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="nx">version</span><span class="o">:</span><span class="w"> </span><span class="mf">1</span><span class="p">,</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="nx">nodes</span><span class="o">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nx">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"panel"</span><span class="p">,</span><span class="w"> </span><span class="nx">title</span><span class="o">:</span><span class="w"> </span><span class="s2">"Hello"</span><span class="p">,</span><span class="w"> </span><span class="nx">children</span><span class="o">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nx">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"text"</span><span class="p">,</span><span class="w"> </span><span class="nx">value</span><span class="o">:</span><span class="w"> </span><span class="sb">`Drawn on </span><span class="si">${</span><span class="nx">request</span><span class="p">.</span><span class="nx">surface</span><span class="si">}</span><span class="sb">`</span><span class="w"> </span><span class="p">}]</span><span class="w"> </span><span class="p">}],</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">  </span><span class="p">};</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">  </span><span class="nx">callback</span><span class="p">(</span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">handled</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nx">result_json</span><span class="o">:</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">(</span><span class="nx">doc</span><span class="p">)</span><span class="w"> </span><span class="p">});</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>लेन-देन के नियम:</p>
+<ul>
+<li><strong>पाँच सेकंड।</strong> स्लॉट तब बनता है जब स्क्रीन खुल रही होती है। पाँच सेकंड के
+  बाद क्लाइंट को बताया जाता है कि प्लगइन ने जवाब नहीं दिया। जो प्लगइन के पास
+  पहले से है उसी से जवाब दें, और बाक़ी को एक <code>refresh</code> लाने दें। जिस क्लाइंट
+  को जवाब नहीं मिला वह अपने पास का दस्तावेज़ बनाए रखता है, एक छोटी पंक्ति में
+  यह बताता है, और दो सेकंड बाद फिर पूछता है, फिर धीरे-धीरे कम बार: जिस प्लगइन
+  को Evey ने सुला दिया था वह इस अनुरोध से जाग जाता है और अगले का जवाब देता है।</li>
+<li><strong>एक समय में एक देखने वाला।</strong> क्लाइंट दस्तावेज़ को उसी प्रोफ़ाइल के लिए
+  रखता है जिसने उसे माँगा था, और किसी के लिए नहीं, हर दबाव पर एक ही कार्रवाई
+  भेजता है, और कार्रवाई के जवाब को उस रीफ़्रेश के ऊपर बनाता है जो अब भी
+  रास्ते में था।</li>
+<li><strong>दिखाने को कुछ नहीं</strong> का मतलब है <code>handled: false</code>, या बिना नोड का दस्तावेज़:
+  स्लॉट कोई जगह नहीं लेता।</li>
+<li><strong>कार्रवाई एक इनपुट है।</strong> क्लाइंट वही <code>name</code> और <code>params</code> वापस भेजता है जो
+  दस्तावेज़ ने बटन को दिए थे, लेकिन क्लाइंट कुछ भी भेज सकता है। नाम जाँचें, हर
+  पैरामीटर जाँचें, और दस्तावेज़ जैसा अब है वैसा जवाब में दें।</li>
+<li><strong>दस्तावेज़ हर अनुरोध के लिए अलग है।</strong> सर्वर कोई दस्तावेज़ नहीं रखता: हर बार
+  बनाते समय फिर पूछा जाता है, और देखने वालों के बीच कुछ कैश नहीं होता।</li>
+<li>जवाब 1 MiB तक सीमित है।</li>
+</ul>
+<h3 id="whose-permissions">अनुमतियाँ किसकी हैं<a class="headerlink" href="#whose-permissions" title="Permanent link">¶</a></h3>
+<p>प्लगइन से पूछने से पहले संदर्भ जाँचा जाता है। कोई <code>media_id</code> या <code>library_id</code>
+प्लगइन तक तभी पहुँचता है जब देखने वाला उसे खोल सकता हो: आइटम मौजूद है, उसकी
+लाइब्रेरी देखने वाले की लाइब्रेरियों में है, और उसकी प्रोफ़ाइल का पैरेंटल
+कंट्रोल उसे आने देता है। जो अनुरोध कुछ और नाम लेता है उसे <code>404</code> मिलता है, ठीक
+वैसे जैसे कोई सरफ़ेस मौजूद न हो, और प्लगइन को कुछ पता नहीं चलता।</p>
+<p>यह जाँच केवल संदर्भ की है, और किसी चीज़ की नहीं। <strong>प्लगइन होस्ट को जो भी कॉल
+करता है वह प्लगइन की अपनी अनुमतियों से चलती है, देखने वाले की अनुमतियों से
+नहीं।</strong> <code>GetMediaItem</code>, <code>ListMediaItems</code> या <code>SearchMedia</code> वही लौटाते हैं जो
+<code>api.library</code> प्लगइन को देता है: हर लाइब्रेरी, देखने वाले की पहुँच चाहे जो
+हो, और वे शीर्षक भी जिन्हें उसका पैरेंटल कंट्रोल छिपा देता। होस्ट नहीं जानता
+कि कॉल किस देखने वाले के लिए की गई है।</p>
+<p>इसलिए जो दस्तावेज़ अनुरोध के अपने संदर्भ से ज़्यादा दिखाता है, उसकी ज़िम्मेदारी
+प्लगइन की है:</p>
+<ul>
+<li>अनुरोध का <code>media_id</code> और <code>library_id</code> बेझिझक दिखाएँ: देखने वाले की जाँच इन्हीं
+  के लिए हुई है।</li>
+<li>होस्ट से पढ़ी गई बाक़ी हर चीज़ (कोई सूची, कोई खोज, कोई दूसरी लाइब्रेरी, किसी
+  एक्शन के <code>params</code> में नामित आइटम) से किसी एक आइटम के शीर्षक, चित्र या आँकड़े
+  दस्तावेज़ में न रखें, जब तक सर्वर का हर देखने वाला उन्हें देख न सकता हो। पूरी
+  लाइब्रेरी की गिनती कम बताती है; शीर्षकों की सूची बता देती है कि किसी प्रोफ़ाइल
+  से क्या दूर रखा गया था।</li>
+<li>किसी एक्शन के <code>params</code> क्लाइंट से आते हैं। उनमें मौजूद आईडी की जाँच <strong>नहीं</strong>
+  हुई है: उसे होस्ट से पढ़कर नतीजा न दिखाएँ।</li>
+</ul>
+<p>यही बात उस पर भी लागू होती है जो प्लगइन <strong>लिखता</strong> है। <code>SetData</code> और <code>SetConfig</code>
+प्लगइन के नाम से चलते हैं: होस्ट यह नहीं पूछता कि देखने वाला वह मान बदल सकता
+है या नहीं। जो किसी देखने वाले का है उसे अनुरोध के <code>user</code> (उसके <code>profile_id</code>)
+से बनी कुंजी के नीचे रखें, और पूरे सर्वर का मान सिर्फ़ उस कार्रवाई के लिए
+लिखें जो एडमिनिस्ट्रेशन सरफ़ेस से आती है।</p>
+<h3 id="administration-surfaces">एडमिनिस्ट्रेशन सरफ़ेस<a class="headerlink" href="#administration-surfaces" title="Permanent link">¶</a></h3>
+<p>जिस स्लॉट का नाम <code>admin.</code> से शुरू होता है उसका सरफ़ेस एडमिनिस्ट्रेटर के लिए
+है: सर्वर उसे सिर्फ़ एडमिनिस्ट्रेटर के लिए बनाता है, और उसकी कार्रवाइयाँ भी
+सिर्फ़ उसी से लेता है। बाक़ी सबको <code>404</code> मिलता है, ठीक वैसे जैसे कोई सरफ़ेस
+मौजूद न हो, और प्लगइन को कुछ पता नहीं चलता। इसलिए ऐसे स्लॉट में, और सिर्फ़
+वहीं, अनुरोध का <code>slot</code> इस बात का सबूत है कि कार्रवाई एडमिनिस्ट्रेटर कर रहा है।</p>
+<p>इसलिए जो प्लगइन <code>settings.user.appearance</code> और <code>admin.plugin.config</code> दोनों भरता
+है, वह कार्रवाई लागू करने से पहले <code>slot</code> पढ़ता है:</p>
+<div class="language-js highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1">// प्रोफ़ाइल की अपनी पसंद, प्रोफ़ाइल की सेटिंग्स से।</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">request</span><span class="p">.</span><span class="nx">slot</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"settings.user.appearance"</span><span class="p">)</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">setData</span><span class="p">(</span><span class="sb">`place:</span><span class="si">${</span><span class="nx">request</span><span class="p">.</span><span class="nx">user</span><span class="p">.</span><span class="nx">profile_id</span><span class="si">}</span><span class="sb">`</span><span class="p">,</span><span class="w"> </span><span class="nx">value</span><span class="p">);</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="c1">// सर्वर का डिफ़ॉल्ट, सिर्फ़ एडमिनिस्ट्रेशन से।</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">request</span><span class="p">.</span><span class="nx">slot</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"admin.plugin.config"</span><span class="p">)</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">setConfig</span><span class="p">(</span><span class="s2">"city"</span><span class="p">,</span><span class="w"> </span><span class="nx">value</span><span class="p">);</span>
+</span></code></pre></div>
+<p><code>SetConfig</code> प्लगइन के <code>config_schema</code> की एक कुंजी लिखता है, जिसकी जाँच
+एडमिनिस्ट्रेशन के अपने फ़ॉर्म की तरह होती है; इसके बाद अपने-आप बना फ़ॉर्म और
+सरफ़ेस एक ही मान दिखाते हैं। जो प्लगइन <code>admin.plugin.config</code> भरता है, उसका
+सरफ़ेस उस फ़ॉर्म की जगह बनता है।</p>
+<h2 id="the-document">दस्तावेज़<a class="headerlink" href="#the-document" title="Permanent link">¶</a></h2>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="p">{</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span><span class="nt">"layout"</span><span class="p">:</span><span class="w"> </span><span class="s2">"stack"</span><span class="p">,</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">  </span><span class="nt">"refresh"</span><span class="p">:</span><span class="w"> </span><span class="mi">60</span><span class="p">,</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">  </span><span class="nt">"nodes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"text"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Hello"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">]</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="p">}</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>फ़ील्ड</th>
+<th>मान</th>
+<th>डिफ़ॉल्ट</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>version</code></td>
+<td><code>1</code>। किसी और संस्करण का दस्तावेज़ नहीं बनाया जाता।</td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><code>layout</code></td>
+<td><code>stack</code>: नोड एक के नीचे एक। <code>grid</code>: जहाँ जगह हो वहाँ साथ-साथ (वेब, टीवी); फ़ोन उन्हें एक के नीचे एक रखता है। <code>layers</code> फ़्रेम हमेशा अपनी अलग पंक्ति लेता है।</td>
+<td><code>stack</code></td>
+</tr>
+<tr>
+<td><code>refresh</code></td>
+<td>जब तक सरफ़ेस स्क्रीन पर है, दो अपने-आप होने वाले रीलोड के बीच के सेकंड, 10 से 3600। <code>0</code>: कभी नहीं।</td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td><code>nodes</code></td>
+<td>नोड, ऊपर से नीचे।</td>
+<td>कोई नहीं</td>
+</tr>
+</tbody>
+</table>
+<p>सर्वर दस्तावेज़ को किसी क्लाइंट के देखने से पहले जाँचता है, और ठुकराने के बजाय
+ठीक करता है: ग़लत मान अपना डिफ़ॉल्ट ले लेता है, बहुत बड़ा मान काट दिया जाता है।
+क्या जाँचा जाता है:</p>
+<ul>
+<li>हर दिखने वाला मान <strong>सादा टेक्स्ट</strong> है। मार्कअप जैसा टाइप किया गया वैसा ही
+  दिखता है; स्कीमा में न HTML है, न Markdown, न रंग;</li>
+<li><strong>तस्वीर</strong> प्लगइन की एक फ़ाइल है, जिसे उसके पथ से बताया जाता है: पता कभी
+  नहीं। देखें <a href="#pictures">तस्वीरें</a>;</li>
+<li>जहाँ टेक्स्ट चाहिए वहाँ आई संख्या दशमलव अंकों में लिखी जाती है; कोई और मान
+  ख़ाली हो जाता है;</li>
+<li><strong>टोन</strong> <code>default</code>, <code>accent</code>, <code>ok</code>, <code>warn</code>, <code>muted</code> में से एक है। रंग ऐप
+  चुनता है;</li>
+<li><strong>लक्ष्य</strong> (<code>to</code>) ऐप की एक स्क्रीन है: <code>/home</code>, <code>/library</code>, <code>/media</code>,
+  <code>/player</code>, <code>/settings</code> या <code>/search</code> के नीचे का पथ, जो अक्षरों, अंकों और
+  <code>/ . _ ~ -</code> से बना हो। URL, क्वेरी स्ट्रिंग या <code>..</code> लक्ष्य नहीं है: तब
+  कंट्रोल टेक्स्ट की तरह बनता है, या निष्क्रिय।</li>
+</ul>
+<h2 id="nodes">नोड<a class="headerlink" href="#nodes" title="Permanent link">¶</a></h2>
+<h3 id="panel">panel<a class="headerlink" href="#panel" title="Permanent link">¶</a></h3>
+<p>शीर्षक वाला डिब्बा जिसमें दूसरे नोड होते हैं।</p>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"panel"</span><span class="p">,</span><span class="w"> </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Library"</span><span class="p">,</span><span class="w"> </span><span class="nt">"subtitle"</span><span class="p">:</span><span class="w"> </span><span class="s2">"All libraries"</span><span class="p">,</span><span class="w"> </span><span class="nt">"children"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>फ़ील्ड</th>
+<th>मान</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>title</code>, <code>subtitle</code></td>
+<td>टेक्स्ट, वैकल्पिक।</td>
+</tr>
+<tr>
+<td><code>children</code></td>
+<td>नोड। पैनल छह स्तर तक एक-दूसरे के अंदर रखे जा सकते हैं; उससे गहरे चाइल्ड हटा दिए जाते हैं।</td>
+</tr>
+</tbody>
+</table>
+<h3 id="text">text<a class="headerlink" href="#text" title="Permanent link">¶</a></h3>
+<p>एक पैराग्राफ़।</p>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"text"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Nothing here yet."</span><span class="p">,</span><span class="w"> </span><span class="nt">"tone"</span><span class="p">:</span><span class="w"> </span><span class="s2">"muted"</span><span class="p">,</span><span class="w"> </span><span class="nt">"size"</span><span class="p">:</span><span class="w"> </span><span class="s2">"md"</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div>
+<p><code>size</code> का मान <code>sm</code>, <code>md</code> (डिफ़ॉल्ट), <code>lg</code> या <code>xl</code> है: ये ऐप के अपने टाइप स्केल
+के पायदान हैं, कोई नाप नहीं।</p>
+<h3 id="kv">kv<a class="headerlink" href="#kv" title="Permanent link">¶</a></h3>
+<p>लेबल वाले मान, हर पंक्ति में एक।</p>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"kv"</span><span class="p">,</span><span class="w"> </span><span class="nt">"pairs"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"k"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Films"</span><span class="p">,</span><span class="w"> </span><span class="nt">"v"</span><span class="p">:</span><span class="w"> </span><span class="s2">"120"</span><span class="p">,</span><span class="w"> </span><span class="nt">"tone"</span><span class="p">:</span><span class="w"> </span><span class="s2">"accent"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div>
+<h3 id="table">table<a class="headerlink" href="#table" title="Permanent link">¶</a></h3>
+<p>कॉलम शीर्षकों के नीचे सेल की पंक्तियाँ। <code>to</code> वाली पंक्ति एक कंट्रोल है: क्लिक,
+टैप या रिमोट पर OK लक्ष्य को खोलता है।</p>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="p">{</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"table"</span><span class="p">,</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">  </span><span class="nt">"columns"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"Kind"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Titles"</span><span class="p">],</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">  </span><span class="nt">"rows"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"cells"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"Films"</span><span class="p">,</span><span class="w"> </span><span class="s2">"120"</span><span class="p">],</span><span class="w"> </span><span class="nt">"tone"</span><span class="p">:</span><span class="w"> </span><span class="s2">"default"</span><span class="p">,</span><span class="w"> </span><span class="nt">"to"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/library/0196e9ab-55d0-7a3c-93f1-0b6d2a4c8e19"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">]</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="p">}</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>फ़ील्ड</th>
+<th>मान</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>columns</code></td>
+<td>12 तक शीर्षक।</td>
+</tr>
+<tr>
+<td><code>rows[].cells</code></td>
+<td>12 तक सेल।</td>
+</tr>
+<tr>
+<td><code>rows[].tone</code></td>
+<td>वैकल्पिक।</td>
+</tr>
+<tr>
+<td><code>rows[].to</code></td>
+<td>वैकल्पिक लक्ष्य।</td>
+</tr>
+</tbody>
+</table>
+<h3 id="statbar">statBar<a class="headerlink" href="#statbar" title="Permanent link">¶</a></h3>
+<p>लेबल वाली पट्टियाँ, हर एक अपने ही अधिकतम के अनुपात में भरी हुई।</p>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"statBar"</span><span class="p">,</span><span class="w"> </span><span class="nt">"items"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Films"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="mi">120</span><span class="p">,</span><span class="w"> </span><span class="nt">"max"</span><span class="p">:</span><span class="w"> </span><span class="mi">200</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div>
+<p><code>value</code> और <code>max</code> संख्याएँ हैं; <code>max</code> कम से कम 1 है, और पट्टी कभी पूरे से आगे
+नहीं बनती।</p>
+<h3 id="link">link<a class="headerlink" href="#link" title="Permanent link">¶</a></h3>
+<p>एक पंक्ति जो ऐप की एक स्क्रीन खोलती है।</p>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"link"</span><span class="p">,</span><span class="w"> </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Open the library"</span><span class="p">,</span><span class="w"> </span><span class="nt">"to"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/library/0196e9ab-55d0-7a3c-93f1-0b6d2a4c8e19"</span><span class="p">,</span><span class="w"> </span><span class="nt">"tone"</span><span class="p">:</span><span class="w"> </span><span class="s2">"accent"</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div>
+<h3 id="button">button<a class="headerlink" href="#button" title="Permanent link">¶</a></h3>
+<p>कार्रवाई वाला कंट्रोल।</p>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"button"</span><span class="p">,</span><span class="w"> </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"I liked it"</span><span class="p">,</span><span class="w"> </span><span class="nt">"tone"</span><span class="p">:</span><span class="w"> </span><span class="s2">"accent"</span><span class="p">,</span><span class="w"> </span><span class="nt">"action"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"invoke"</span><span class="p">,</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"verdict"</span><span class="p">,</span><span class="w"> </span><span class="nt">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"like"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>कार्रवाई</th>
+<th>असर</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{ "type": "invoke", "name": "...", "params": { } }</code></td>
+<td>प्लगइन को <code>sdui.action</code> मिलता है और वह नया दस्तावेज़ जवाब में देता है। <code>name</code> एक अक्षर से शुरू होता है, फिर अक्षर, अंक, <code>.</code>, <code>_</code> या <code>-</code>, ज़्यादा से ज़्यादा 64 कैरेक्टर। <code>params</code> टेक्स्ट का एक सपाट मैप है, ज़्यादा से ज़्यादा 16 प्रविष्टियाँ, नाम उसी रूप के।</td>
+</tr>
+<tr>
+<td><code>{ "type": "refresh" }</code></td>
+<td>क्लाइंट दस्तावेज़ फिर माँगता है (<code>sdui.render</code>)।</td>
+</tr>
+<tr>
+<td><code>{ "type": "navigate", "to": "/search" }</code></td>
+<td>क्लाइंट अपनी एक स्क्रीन खोलता है। प्लगइन को कुछ पता नहीं चलता।</td>
+</tr>
+</tbody>
+</table>
+<p>जिस बटन की कार्रवाई नहीं है या समझी नहीं गई, वह निष्क्रिय बनता है। जब तक कोई
+<code>invoke</code> रास्ते में है, सरफ़ेस के कंट्रोल रोके रहते हैं।</p>
+<h3 id="image">image<a class="headerlink" href="#image" title="Permanent link">¶</a></h3>
+<p>प्लगइन की एक तस्वीर।</p>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"image"</span><span class="p">,</span><span class="w"> </span><span class="nt">"src"</span><span class="p">:</span><span class="w"> </span><span class="s2">"moon/8.png"</span><span class="p">,</span><span class="w"> </span><span class="nt">"alt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Full moon"</span><span class="p">,</span><span class="w"> </span><span class="nt">"fit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"contain"</span><span class="p">,</span><span class="w"> </span><span class="nt">"size"</span><span class="p">:</span><span class="w"> </span><span class="s2">"md"</span><span class="p">,</span><span class="w"> </span><span class="nt">"rev"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>फ़ील्ड</th>
+<th>मान</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src</code></td>
+<td>फ़ाइल, प्लगइन के <code>web_root</code> के नीचे के पथ के रूप में। देखें <a href="#pictures">तस्वीरें</a>।</td>
+</tr>
+<tr>
+<td><code>alt</code></td>
+<td>तस्वीर क्या दिखाती है, स्क्रीन रीडर के लिए। सजावट के लिए ख़ाली।</td>
+</tr>
+<tr>
+<td><code>fit</code></td>
+<td><code>contain</code> (डिफ़ॉल्ट): पूरी तस्वीर। <code>cover</code>: अपना डिब्बा भरती है, कटकर।</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td><code>auto</code> (डिफ़ॉल्ट), <code>sm</code>, <code>md</code>, <code>lg</code>: पायदान जो ऐप चुनता है। <code>fill</code>: अपने कंटेनर की चौड़ाई।</td>
+</tr>
+<tr>
+<td><code>rev</code></td>
+<td>फ़ाइल का वैकल्पिक संशोधन। देखें <a href="#pictures">तस्वीरें</a>।</td>
+</tr>
+</tbody>
+</table>
+<h3 id="video">video<a class="headerlink" href="#video" title="Permanent link">¶</a></h3>
+<p>छोटा, बिना आवाज़ का, लूप में चलने वाला वीडियो: एक चलती-फिरती पृष्ठभूमि, फ़िल्म
+नहीं।</p>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"video"</span><span class="p">,</span><span class="w"> </span><span class="nt">"src"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sky/clear-day.mp4"</span><span class="p">,</span><span class="w"> </span><span class="nt">"poster"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sky/clear-day.jpg"</span><span class="p">,</span><span class="w"> </span><span class="nt">"alt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Clear sky"</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>फ़ील्ड</th>
+<th>मान</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src</code></td>
+<td>प्लगइन के <code>web_root</code> के नीचे की एक MP4 फ़ाइल, H.264 में एन्कोड की हुई।</td>
+</tr>
+<tr>
+<td><code>poster</code></td>
+<td>वैकल्पिक तस्वीर, जो वीडियो चलने तक दिखती है, और जहाँ वह नहीं चलता वहाँ उसकी जगह।</td>
+</tr>
+<tr>
+<td><code>alt</code>, <code>rev</code></td>
+<td>जैसे तस्वीर के लिए।</td>
+</tr>
+</tbody>
+</table>
+<p>वह हमेशा म्यूट, लूप में, बिना कंट्रोल के चलता है, और कोई फ़ोकस नहीं लेता। एक
+दस्तावेज़ में <strong>एक</strong> ही वीडियो होता है; दूसरे की जगह उसका <code>fallback</code> आता है।
+दस्तावेज़ जिस हालत में है उसी का वीडियो बताएँ (इस घड़ी का आसमान), हर हालत के
+लिए एक नहीं: क्लाइंट वही डाउनलोड करता है जो दस्तावेज़ बताता है, और कुछ नहीं।</p>
+<h3 id="layers">layers<a class="headerlink" href="#layers" title="Permanent link">¶</a></h3>
+<p>ऐसा फ़्रेम जिसके चाइल्ड एक-दूसरे के ऊपर बनते हैं: एक पृष्ठभूमि, और वह जो उसके
+ऊपर पढ़ा जाता है।</p>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="p">{</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"layers"</span><span class="p">,</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">  </span><span class="nt">"ratio"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3:1"</span><span class="p">,</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="w">  </span><span class="nt">"layers"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"anchor"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fill"</span><span class="p">,</span><span class="w"> </span><span class="nt">"child"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"video"</span><span class="p">,</span><span class="w"> </span><span class="nt">"src"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sky/clear-day.mp4"</span><span class="p">,</span><span class="w"> </span><span class="nt">"poster"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sky/clear-day.jpg"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"anchor"</span><span class="p">:</span><span class="w"> </span><span class="s2">"top-end"</span><span class="p">,</span><span class="w"> </span><span class="nt">"child"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"image"</span><span class="p">,</span><span class="w"> </span><span class="nt">"src"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sun.png"</span><span class="p">,</span><span class="w"> </span><span class="nt">"alt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Sun"</span><span class="p">,</span><span class="w"> </span><span class="nt">"size"</span><span class="p">:</span><span class="w"> </span><span class="s2">"lg"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"anchor"</span><span class="p">:</span><span class="w"> </span><span class="s2">"start"</span><span class="p">,</span><span class="w"> </span><span class="nt">"child"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"text"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"7 °C"</span><span class="p">,</span><span class="w"> </span><span class="nt">"size"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xl"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="w">  </span><span class="p">]</span>
+</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="p">}</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>फ़ील्ड</th>
+<th>मान</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ratio</code></td>
+<td>फ़्रेम का आकार: <code>16:9</code> (डिफ़ॉल्ट), <code>21:9</code>, <code>32:9</code>, <code>4:3</code>, <code>3:1</code> या <code>1:1</code>। उसकी चौड़ाई सरफ़ेस की चौड़ाई है।</td>
+</tr>
+<tr>
+<td><code>layers</code></td>
+<td>12 तक परतें, पहली सबसे नीचे।</td>
+</tr>
+<tr>
+<td><code>layers[].anchor</code></td>
+<td>चाइल्ड कहाँ बैठता है: <code>fill</code> (फ़्रेम को ढकता है), <code>top-start</code>, <code>top</code>, <code>top-end</code>, <code>start</code>, <code>center</code> (डिफ़ॉल्ट), <code>end</code>, <code>bottom-start</code>, <code>bottom</code>, <code>bottom-end</code>। <code>start</code> और <code>end</code> पढ़ने की दिशा के साथ चलते हैं।</td>
+</tr>
+<tr>
+<td><code>layers[].child</code></td>
+<td>एक नोड: <code>text</code>, <code>image</code>, <code>video</code>, <code>kv</code>, <code>statBar</code>, <code>link</code> या <code>button</code>।</td>
+</tr>
+</tbody>
+</table>
+<p>कोई निर्देशांक नहीं हैं: एंकर एक कोना, एक किनारा या बीच बताता है, और ऐप एक
+हाशिया रखता है। तस्वीर के ऊपर का टेक्स्ट हल्के रंग में, छाया के साथ बनता है,
+थीम चाहे जो हो, इसलिए उसके नीचे की तस्वीर इतनी गहरी रखें कि उस पर पढ़ा जा
+सके।</p>
+<h3 id="input">input<a class="headerlink" href="#input" title="Permanent link">¶</a></h3>
+<p>एक टेक्स्ट फ़ील्ड जिसका मान प्लगइन को भेजा जाता है।</p>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"input"</span><span class="p">,</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"q"</span><span class="p">,</span><span class="w"> </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Change city"</span><span class="p">,</span><span class="w"> </span><span class="nt">"placeholder"</span><span class="p">:</span><span class="w"> </span><span class="s2">"City name"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span><span class="w"> </span><span class="nt">"submit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Search"</span><span class="p">,</span><span class="w"> </span><span class="nt">"action"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"invoke"</span><span class="p">,</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"search"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>फ़ील्ड</th>
+<th>मान</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>वह नाम जिसके नीचे टाइप किया हुआ मान भेजा जाता है। रूप वही जो कार्रवाई के पैरामीटर के नाम का है।</td>
+</tr>
+<tr>
+<td><code>label</code>, <code>placeholder</code></td>
+<td>टेक्स्ट।</td>
+</tr>
+<tr>
+<td><code>value</code></td>
+<td>दस्तावेज़ बनते समय फ़ील्ड में जो है, ज़्यादा से ज़्यादा 100 कैरेक्टर।</td>
+</tr>
+<tr>
+<td><code>submit</code></td>
+<td>भेजने वाले बटन का लेबल। इसके बिना कीबोर्ड की अपनी कुंजी भेजती है।</td>
+</tr>
+<tr>
+<td><code>action</code></td>
+<td>एक <code>invoke</code> कार्रवाई। और कुछ स्वीकार नहीं होता: इसके बिना इनपुट निष्क्रिय बनता है।</td>
+</tr>
+</tbody>
+</table>
+<p>जब देखने वाला भेजता है, तो प्लगइन को <code>sdui.action</code> मिलता है, जिसमें कार्रवाई
+के <code>params</code> होते हैं और टाइप किया हुआ टेक्स्ट <code>name</code> के नीचे जुड़ा होता है:
+यहाँ <code>{ "name": "search", "params": { "q": "Springfield" } }</code>। टेक्स्ट देखने
+वाले का है: ज़्यादा से ज़्यादा 100 कैरेक्टर, और उसमें कुछ भी हो सकता है। जवाब
+में नया दस्तावेज़ दें जिसमें फ़ील्ड का <code>value</code> वही हो जो खोजा गया था, और
+नतीजे उसके नीचे हों।</p>
+<h3 id="options">options<a class="headerlink" href="#options" title="Permanent link">¶</a></h3>
+<p>एक सूची जिसमें से देखने वाला एक पंक्ति चुनता है।</p>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="p">{</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"options"</span><span class="p">,</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">  </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Choose a city"</span><span class="p">,</span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="w">  </span><span class="nt">"items"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Springfield"</span><span class="p">,</span><span class="w"> </span><span class="nt">"detail"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Illinois, United States"</span><span class="p">,</span><span class="w"> </span><span class="nt">"selected"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nt">"action"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"invoke"</span><span class="p">,</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"city"</span><span class="p">,</span><span class="w"> </span><span class="nt">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"lat"</span><span class="p">:</span><span class="w"> </span><span class="s2">"39.80172"</span><span class="p">,</span><span class="w"> </span><span class="nt">"lon"</span><span class="p">:</span><span class="w"> </span><span class="s2">"-89.64371"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="w">  </span><span class="p">]</span>
+</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="p">}</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>फ़ील्ड</th>
+<th>मान</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>label</code></td>
+<td>टेक्स्ट, वैकल्पिक: क्या चुना जा रहा है।</td>
+</tr>
+<tr>
+<td><code>items[].label</code></td>
+<td>पंक्ति।</td>
+</tr>
+<tr>
+<td><code>items[].detail</code></td>
+<td>वैकल्पिक दूसरी पंक्ति: वह जो एक ही लेबल वाली दो पंक्तियों में फ़र्क़ बताती है।</td>
+</tr>
+<tr>
+<td><code>items[].selected</code></td>
+<td>लागू पंक्ति पर <code>true</code>।</td>
+</tr>
+<tr>
+<td><code>items[].action</code></td>
+<td>पंक्ति चुने जाने पर चलती है। इसके बिना पंक्ति निष्क्रिय बनती है।</td>
+</tr>
+</tbody>
+</table>
+<h2 id="pictures">तस्वीरें<a class="headerlink" href="#pictures" title="Permanent link">¶</a></h2>
+<p><code>image</code> और <code>video</code> <strong>प्लगइन की एक फ़ाइल</strong> बताते हैं, प्लगइन के <code>web_root</code> के
+नीचे उसके पथ से:</p>
+<div class="language-yaml highlight"><span class="filename">plugin.yaml</span><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="nt">web_root</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">assets</span><span class="w">          </span><span class="c1"># assets/sky/clear-day.mp4 यानी "sky/clear-day.mp4"</span>
+</span></code></pre></div>
+<ul>
+<li>पथ ऐसे नामों से बनता है जिनमें अक्षर, अंक और <code>. _ -</code> हों, और जो <code>/</code> से अलग
+  किए गए हों। कोई पता (<code>https://...</code>, <code>//host/...</code>, <code>data:</code>), शुरू का <code>/</code>,
+  क्वेरी स्ट्रिंग या <code>..</code> पथ नहीं है: तब नोड की जगह उसका <code>fallback</code> आता है,
+  वरना वह हटा दिया जाता है। दस्तावेज़ किसी क्लाइंट से किसी दूसरे होस्ट से कुछ
+  नहीं मँगवा सकता।</li>
+<li>तस्वीर ज़्यादा से ज़्यादा <strong>2 MiB</strong> की PNG, JPEG या WebP है। वीडियो ज़्यादा
+  से ज़्यादा <strong>3 MiB</strong> की MP4 है जिसका चित्र <strong>H.264</strong> में है। दस्तावेज़ के
+  निकलने से पहले सर्वर फ़ाइल खोलता है: जो फ़ाइल नहीं मिलती, बहुत भारी है या
+  किसी और क़िस्म की है, उसकी जगह उसका <code>fallback</code> आता है, वरना वह हटा दी जाती
+  है।</li>
+<li>Evey फ़ाइल साइन इन किए हुए देखने वाले को देता है। क्लाइंट जो डाउनलोड कर
+  चुके हैं उसे रखते हैं: जो दस्तावेज़ वही फ़ाइल दोबारा बताता है उसकी कोई
+  क़ीमत नहीं लगती।</li>
+<li><strong>फ़ाइल सबके लिए एक जैसी है।</strong> साइन इन किया हुआ कोई भी देखने वाला उसे ले
+  सकता है, और टीवी या फ़ोन उसे उसके लिए रखता है जो डिवाइस को अगली बार
+  इस्तेमाल करे। जो निजी है वह दस्तावेज़ में जाता है, फ़ाइल में कभी नहीं।</li>
+<li><strong><code>rev</code></strong> उन्हें बताता है कि उसे फिर कब लेना है। जिस फ़ाइल की सामग्री उसी
+  नाम के नीचे बदलती है (ऐसी तस्वीर जिसे प्लगइन दोबारा लिखता है), उसके साथ एक
+  <code>rev</code> होता है जो उसके साथ बदलता है: अक्षर, अंक और <code>. _ -</code>, ज़्यादा से
+  ज़्यादा 32 कैरेक्टर।</li>
+</ul>
+<p><strong>ऐसी तस्वीर जो प्लगइन बनाता है।</strong> प्लगइन का फ़ोल्डर उसका अपना है: चलते समय
+वह अपने <code>web_root</code> के नीचे फ़ाइल लिख सकता है (कोई चार्ट जो उसने बनाया, कोई
+फ़ोटो जो उसने होस्ट के <code>Fetch</code> से पढ़ी), और फिर उसे किसी भी दूसरी फ़ाइल की
+तरह, एक <code>rev</code> के साथ, बता सकता है। सर्वर उसे पैकेज की फ़ाइलों की तरह जाँचता
+है।</p>
+<p><strong>वीडियो हल्के रखें।</strong> पृष्ठभूमि का लूप कुछ सेकंड की नरम आकृतियाँ हैं, छोटे
+आकार में (टेक्स्ट के पीछे 640 गुणा 360 काफ़ी है), और वेब के लिए एन्कोड की
+हुई: H.264, कोई ऑडियो ट्रैक नहीं, इंडेक्स फ़ाइल के शुरू में (ffmpeg के साथ
+<code>-movflags +faststart</code>)। ज़्यादातर कुछ सौ किलोबाइट में आ जाते हैं। उन्हें ऐसे
+बनाएँ कि आख़िरी फ़्रेम पहले फ़्रेम में मिल जाए।</p>
+<h2 id="limits">सीमाएँ<a class="headerlink" href="#limits" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>क्या</th>
+<th>सीमा</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>एक दस्तावेज़ में नोड</td>
+<td>250</td>
+</tr>
+<tr>
+<td>पैनल की नेस्टिंग</td>
+<td>6 स्तर</td>
+</tr>
+<tr>
+<td>टेक्स्ट</td>
+<td>हर मान में 500 कैरेक्टर</td>
+</tr>
+<tr>
+<td>चाइल्ड, जोड़े, पंक्तियाँ, आइटम</td>
+<td>हर नोड में 100</td>
+</tr>
+<tr>
+<td>कॉलम, हर पंक्ति के सेल</td>
+<td>12</td>
+</tr>
+<tr>
+<td>एक <code>invoke</code> के पैरामीटर</td>
+<td>16</td>
+</tr>
+<tr>
+<td>एक <code>layers</code> नोड में परतें</td>
+<td>12</td>
+</tr>
+<tr>
+<td>एक दस्तावेज़ में वीडियो</td>
+<td>1</td>
+</tr>
+<tr>
+<td>एक वीडियो फ़ाइल</td>
+<td>3 MiB, MP4 में H.264</td>
+</tr>
+<tr>
+<td>एक तस्वीर फ़ाइल</td>
+<td>2 MiB, PNG, JPEG या WebP</td>
+</tr>
+<tr>
+<td>तस्वीर का पथ</td>
+<td>200 कैरेक्टर</td>
+</tr>
+<tr>
+<td><code>input</code> का मान</td>
+<td>100 कैरेक्टर</td>
+</tr>
+<tr>
+<td><code>refresh</code></td>
+<td>10 से 3600 सेकंड</td>
+</tr>
+</tbody>
+</table>
+<p>सीमा के पार दस्तावेज़ काटा जाता है, ठुकराया नहीं जाता।</p>
+<h2 id="versions-and-older-clients">संस्करण और पुराने क्लाइंट<a class="headerlink" href="#versions-and-older-clients" title="Permanent link">¶</a></h2>
+<p>स्कीमा सिर्फ़ बढ़ता है। संस्करण 1 के अंदर, नया सर्वर और नए ऐप इस पेज पर दिए गए
+से ज़्यादा नोड टाइप और ज़्यादा फ़ील्ड जान सकते हैं, और जो चीज़ कोई क्लाइंट नहीं
+जानता उसके लिए हर क्लाइंट एक ही नियम मानता है:</p>
+<ul>
+<li><strong>अनजान फ़ील्ड</strong> को अनदेखा किया जाता है;</li>
+<li><code>tone</code>, <code>layout</code>, <code>size</code>, <code>fit</code>, <code>ratio</code> या <code>anchor</code> का <strong>अनजान मान</strong>
+  डिफ़ॉल्ट ले लेता है;</li>
+<li><strong>अनजान कार्रवाई</strong> अपने कंट्रोल को निष्क्रिय छोड़ देती है;</li>
+<li><strong>अनजान नोड टाइप</strong> की जगह उसका <code>fallback</code> आता है अगर उसके पास हो, वरना वह
+  हटा दिया जाता है।</li>
+</ul>
+<p><code>fallback</code> वह तरीक़ा है जिससे प्लगइन नया नोड इस्तेमाल करता है और पुराने क्लाइंट
+में ख़ाली जगह नहीं छूटती:</p>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"gauge"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nt">"max"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nt">"fallback"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"text"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Score: 2 / 2"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div>
+<p>जो क्लाइंट <code>gauge</code> जानता है वह उसे बनाता है; बाक़ी सब टेक्स्ट बनाते हैं। फ़ॉलबैक
+का अपना फ़ॉलबैक भी हो सकता है।</p>
+<p><code>image</code>, <code>video</code>, <code>layers</code>, <code>input</code>, <code>options</code> और टेक्स्ट का <code>size</code> संस्करण 1
+में उसकी पहली रिलीज़ के बाद जुड़े। उनसे पहले का ऐप ऊपर के नियम मानता है: जब
+सरफ़ेस को वहाँ फिर भी कुछ कहना हो तो इनमें से हर नोड को एक <code>fallback</code> दें
+(<code>layers</code> फ़्रेम के आँकड़े <code>panel</code> के रूप में, <code>video</code> अपनी स्थिर <code>image</code> के
+रूप में)।</p>
+<p>ऐसा बदलाव जिसे पुराने क्लाइंट झेल न सकें, संस्करण 2 होगा। अनुरोध का
+<code>schema_version</code> बताता है कि सर्वर कौन-सा संस्करण चाहता है; उसी में जवाब दें।
+जो दस्तावेज़ कोई और संस्करण घोषित करता है उसे सर्वर ठुकरा देता है और कोई
+क्लाइंट उसे नहीं बनाता।</p>
+<h2 id="on-each-screen">हर स्क्रीन पर<a class="headerlink" href="#on-each-screen" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>वेब</strong>: <code>grid</code> लेआउट पैनल को साथ-साथ रखता है, और <code>layers</code> फ़्रेम को उसकी
+  अपनी अलग पंक्ति में। लिंक और पंक्तियाँ असली लिंक
+  हैं (माँगने पर नए टैब में खुलते हैं)। वीडियो तब लिया जाता है जब उसका
+  सरफ़ेस स्क्रॉल होकर नज़र में आता है, और नज़र से बाहर जाने पर रुक जाता है;
+  जिस देखने वाले ने अपने सिस्टम से कम मोशन माँगा है उसे पोस्टर दिखता है।</li>
+<li><strong>फ़ोन</strong>: नोड एक के नीचे एक रखे जाते हैं, कंट्रोल टच टारगेट हैं, स्क्रीन रीडर
+  हर कंट्रोल का लेबल पढ़ता है। वीडियो तब तक चलता है जब तक उसकी स्क्रीन सामने
+  है और उसका सरफ़ेस नज़र में है।</li>
+<li><strong>टीवी</strong>: <code>grid</code> लेआउट तीन तक नोड साथ-साथ रखता है, और <code>layers</code> फ़्रेम को
+  उसकी अपनी अलग पंक्ति में; बाक़ी हर दस्तावेज़ में नोड एक के नीचे एक रखे जाते
+  हैं। हर लिंक, हर खुलने वाली पंक्ति, हर
+  बटन, हर विकल्प और हर इनपुट रिमोट के लिए एक पड़ाव है, दस्तावेज़ के क्रम में;
+  बिना कंट्रोल वाला दस्तावेज़ कोई फ़ोकस नहीं लेता। पेज उसी कंट्रोल तक स्क्रॉल
+  होता है जिस पर फ़ोकस है, और किसी चीज़ तक नहीं: जिस फ़्रेम में कोई कंट्रोल
+  नहीं है वह स्क्रीन से बाहर रह सकता है, इसलिए जो ज़रूर दिखना चाहिए उसमें एक
+  कंट्रोल रखें (मौसम वाला उदाहरण, जब <code>surface</code> का मान <code>tv</code> हो, अपना रीफ़्रेश
+  बटन आसमान के अंदर ले जाता है)। इनपुट पर OK ऑन-स्क्रीन
+  कीबोर्ड खोलता है, जिसकी खोज कुंजी टेक्स्ट भेजती है। कंट्रोल कम रखें और लेबल
+  छोटे। वीडियो डिवाइस का वीडियो डिकोडर सिर्फ़ तब तक रखता है जब तक उसकी स्क्रीन
+  सामने है: फ़िल्म शुरू होने से पहले वह लौटा दिया जाता है, और तब तक पोस्टर
+  उसकी जगह रहता है। <code>/media</code>,
+  <code>/library</code> और <code>/player</code> के नीचे के लक्ष्य, और <code>/home</code>, <code>/search</code>,
+  <code>/settings</code>, मेल खाने वाली स्क्रीन खोलते हैं; सेटिंग्स का उससे गहरा पथ टीवी
+  पर कहीं नहीं ले जाता।</li>
+<li>टीवी ब्राउज़र के लिए बना वेब ऐप सिर्फ़ फ़्रेम बनाता है: जो प्लगइन सिर्फ़ नेटिव
+  सरफ़ेस घोषित करता है वह वहाँ कुछ नहीं दिखाता।</li>
+</ul>
+<h2 id="test-it">इसे परखना<a class="headerlink" href="#test-it" title="Permanent link">¶</a></h2>
+<p>तीनों उदाहरणों में <code>surface.js</code> सादे डेटा से दस्तावेज़ बनाता है, बिना किसी
+निर्भरता के, इसलिए वह बिना सर्वर के किसी भी टेस्ट रनर में चलता है। यह देखने के
+लिए कि सर्वर किसी दस्तावेज़ का क्या करता है, प्लगइन इंस्टॉल करें और पढ़ें कि
+क्लाइंट को क्या मिलता है:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>curl<span class="w"> </span>-s<span class="w"> </span><span class="s2">"</span><span class="nv">$SERVER</span><span class="s2">/api/v1/plugins/</span><span class="nv">$PLUGIN_ID</span><span class="s2">/sdui/home.section"</span><span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$TOKEN</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>jq
+</span></code></pre></div>
+<p><a href="../../api/native-ui-client/#conformance-vectors">अनुरूपता वेक्टर</a> एक-एक मामले
+में बताते हैं कि जाँच किसी दस्तावेज़ के साथ क्या करती है।</p>
+<!-- sources
+manifest: internal/domain/plugin/model.go - PluginManifest.Sdui, validateSdui, validateWebRoot, SlotNames ; internal/domain/plugin/slots.go - SduiSlots, IsAdminSlot ; internal/domain/plugin/sdui_manifest_test.go
+admin slots: internal/adapters/driving/http/plugin_sdui_handler.go - pluginSduiRequest ; internal/adapters/driving/http/plugin_sdui_handler_test.go - TestPluginSdui_AdminSlot
+pictures: internal/domain/sdui/sdui.go - SafeAsset, MaxVideoBytes, MaxImageBytes, MaxVideos ; internal/app/plugin/sdui_assets.go - SduiAssetDir.Check, isH264MP4 ; internal/app/plugin/sdui_assets_test.go ; internal/adapters/driving/http/plugin_asset_handler.go
+input, options: frontend/packages/client/src/sdui/useSduiSurface.ts - withTypedValues
+video on each client: frontend/apps/web/src/features/sdui/sduiAssets.ts ; frontend/apps/tv/src/features/sdui/SduiVideo.tsx ; frontend/packages/client/src/sdui/videoGate.ts ; frontend/apps/tv/app/(auth)/player/[id].tsx - holdSduiVideos
+consent: internal/app/plugin/permissions.go - DiffSlots ; internal/app/plugin/sdui_escalation_internal_test.go
+events, payload, timeout: internal/app/plugin/sdui_surface.go - SduiRenderEvent, SduiActionEvent, sduiPayload, sduiAskTimeout ; internal/app/plugin/sdui_surface_test.go
+schema, limits, validation: internal/domain/sdui/sdui.go - Sanitize, SafePath, NodeTypes ; frontend/packages/client/src/sdui/schema.ts - sanitizeSduiDocument ; frontend/packages/client/src/sdui/conformance.json
+renderers: frontend/apps/web/src/features/sdui/SduiRenderer.tsx ; frontend/packages/client/src/native/SduiView.tsx ; frontend/apps/tv/src/features/sdui/SduiSurface.tsx - tvSduiNavTarget ; frontend/apps/mobile/src/features/sdui/SduiSurface.tsx
+examples: frontend/packages/client/src/sdui/examplePlugins.test.ts ; frontend/packages/client/src/sdui/weatherExample.test.ts
+decision: docs/adr/0021-plugins-on-tv.md
+-->
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  शीर्षभाग पर लौटें
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="फुटर">
+        
+          
+          <a href="../api-reference/" class="md-footer__link md-footer__link--prev" aria-label="पिछला: प्लगइन API रेफ़रेंस">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                पिछला
+              </span>
+              <div class="md-ellipsis">
+                प्लगइन API रेफ़रेंस
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../security-model/" class="md-footer__link md-footer__link--next" aria-label="आगामी: परमिशन और स्लॉट">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                आगामी
+              </span>
+              <div class="md-ellipsis">
+                परमिशन और स्लॉट
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      AGPL-3.0-or-later
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/eveyproject" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.tracking", "navigation.indexes", "navigation.footer", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.action.edit", "search.suggest", "search.highlight", "search.share", "toc.follow"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u0915\u094d\u0932\u093f\u092a\u092c\u094b\u0930\u094d\u0921 \u092a\u0930 \u0915\u0949\u092a\u0940 \u0915\u0930 \u0926\u093f\u092f\u093e \u0917\u092f\u093e", "clipboard.copy": "\u0915\u094d\u0932\u093f\u092a\u092c\u094b\u0930\u094d\u0921 \u092a\u0930 \u0915\u0949\u092a\u0940 \u0915\u0930\u0947\u0902", "search.result.more.one": "1 \u0914\u0930 \u0907\u0938 \u092a\u0943\u0937\u094d\u0920 \u092a\u0930", "search.result.more.other": "# \u0914\u0930 \u0907\u0938 \u092a\u0943\u0937\u094d\u0920 \u092a\u0930", "search.result.none": "\u0915\u094b\u0908 \u092e\u093f\u0932\u093e\u0928 \u0921\u0949\u0915\u094d\u092f\u0942\u092e\u0947\u0902\u091f \u0928\u0939\u0940\u0902", "search.result.one": "1 \u092e\u093f\u0932\u093e\u0928 \u0921\u0949\u0915\u094d\u092f\u0942\u092e\u0947\u0902\u091f", "search.result.other": "# \u092e\u093f\u0932\u093e\u0928 \u0921\u093e\u0915\u094d\u092f\u0942\u092e\u0947\u0902\u091f\u094d\u0938", "search.result.placeholder": "\u0916\u094b\u091c \u0936\u0941\u0930\u0942 \u0915\u0930\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u091f\u093e\u0907\u092a \u0915\u0930\u0947\u0902", "search.result.term.missing": "\u095a\u093e\u092f\u092c", "select.version": "\u0935\u0930\u094d\u0936\u0928 \u091a\u0941\u0928\u0947\u0902"}, "version": null}</script>
+    
+    
+  
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  <script>
+    (function () {
+      var open = null;
+
+      function close() {
+        if (!open) return;
+        var o = open; open = null;
+        o.placeholder.replaceWith(o.node);
+        o.node.style.transform = "";
+        o.layer.remove();
+        document.removeEventListener("keydown", onKey);
+      }
+
+      function onKey(e) {
+        if (!open) return;
+        if (e.key === "Escape") { e.preventDefault(); close(); }
+        else if (e.key === "+" || e.key === "=") zoomBy(1.25, null);
+        else if (e.key === "-") zoomBy(0.8, null);
+        else if (e.key === "0") fit();
+      }
+
+      function apply() {
+        var o = open;
+        o.node.style.transform = "translate(" + o.x + "px," + o.y + "px) scale(" + o.k + ")";
+      }
+
+      // Zoom about a point of the layer (the cursor, or its centre).
+      function zoomBy(factor, at) {
+        var o = open, r = o.layer.getBoundingClientRect();
+        var px = at ? at.x - r.left : r.width / 2, py = at ? at.y - r.top : r.height / 2;
+        var k = Math.min(12, Math.max(0.2, o.k * factor));
+        var ratio = k / o.k;
+        o.x = px - (px - o.x) * ratio;
+        o.y = py - (py - o.y) * ratio;
+        o.k = k;
+        apply();
+      }
+
+      // Fill the viewport: the whole point is reading labels that were tiny.
+      function fit() {
+        var o = open, r = o.layer.getBoundingClientRect();
+        var w = o.width || 1, h = o.height || 1, pad = 48;
+        o.k = Math.max(1, Math.min((r.width - 2 * pad) / w, (r.height - 2 * pad) / h));
+        o.x = (r.width - w * o.k) / 2;
+        o.y = (r.height - h * o.k) / 2;
+        apply();
+      }
+
+      function button(label, title, onClick) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = label; b.title = title; b.setAttribute("aria-label", title);
+        b.addEventListener("click", function (e) { e.stopPropagation(); onClick(); });
+        return b;
+      }
+
+      function openDiagram(node) {
+        if (open) close();
+        var rect = node.getBoundingClientRect();
+        var layer = document.createElement("div");
+        layer.className = "evey-zoom";
+        layer.setAttribute("role", "dialog");
+        layer.setAttribute("aria-label", "Diagram");
+        var bar = document.createElement("div");
+        bar.className = "evey-zoom__bar";
+        bar.append(
+          button("\u2212", "Zoom out", function () { zoomBy(0.8, null); }),
+          button("+", "Zoom in", function () { zoomBy(1.25, null); }),
+          button("\u21BA", "Fit to screen", fit),
+          button("\u00D7", "Close", close)
+        );
+        var hint = document.createElement("div");
+        hint.className = "evey-zoom__hint";
+        hint.textContent = "Scroll or pinch to zoom, drag to pan, Esc to close";
+        var placeholder = document.createElement("div");
+        placeholder.style.height = rect.height + "px";
+        node.replaceWith(placeholder);
+        // The diagram keeps its rendered width so the transform has a stable base.
+        node.style.width = rect.width + "px";
+        layer.append(node, bar, hint);
+        document.body.append(layer);
+        open = { node: node, layer: layer, placeholder: placeholder, width: rect.width, height: rect.height, k: 1, x: 0, y: 0 };
+        fit();
+        document.addEventListener("keydown", onKey);
+
+        layer.addEventListener("wheel", function (e) {
+          e.preventDefault();
+          zoomBy(e.deltaY < 0 ? 1.15 : 1 / 1.15, { x: e.clientX, y: e.clientY });
+        }, { passive: false });
+
+        // Pointer events cover mouse, pen and touch; two fingers pinch.
+        var pointers = new Map(), lastDist = 0, moved = false;
+        layer.addEventListener("pointerdown", function (e) {
+          pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          layer.setPointerCapture(e.pointerId);
+          layer.setAttribute("data-dragging", "");
+          moved = false;
+        });
+        layer.addEventListener("pointermove", function (e) {
+          var p = pointers.get(e.pointerId);
+          if (!p) return;
+          if (pointers.size === 2) {
+            var pts = Array.from(pointers.values());
+            var other = pts[0] === p ? pts[1] : pts[0];
+            var dist = Math.hypot(e.clientX - other.x, e.clientY - other.y);
+            if (lastDist) zoomBy(dist / lastDist, { x: (e.clientX + other.x) / 2, y: (e.clientY + other.y) / 2 });
+            lastDist = dist;
+          } else {
+            open.x += e.clientX - p.x; open.y += e.clientY - p.y; apply();
+          }
+          if (Math.abs(e.clientX - p.x) + Math.abs(e.clientY - p.y) > 2) moved = true;
+          p.x = e.clientX; p.y = e.clientY;
+        });
+        function up(e) {
+          pointers.delete(e.pointerId);
+          if (pointers.size < 2) lastDist = 0;
+          if (pointers.size === 0) {
+            layer.removeAttribute("data-dragging");
+            // A plain click on the backdrop (not on the diagram) closes.
+            if (!moved && e.target === layer) close();
+          }
+        }
+        layer.addEventListener("pointerup", up);
+        layer.addEventListener("pointercancel", up);
+      }
+
+      function arm(root) {
+        root.querySelectorAll(".md-typeset .mermaid").forEach(function (node) {
+          if (node.dataset.eveyZoom) return;
+          node.dataset.eveyZoom = "1";
+          node.setAttribute("tabindex", "0");
+          node.setAttribute("role", "button");
+          node.setAttribute("aria-label", "Open the diagram full screen");
+          node.addEventListener("click", function () { openDiagram(node); });
+          node.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDiagram(node); }
+          });
+        });
+      }
+
+      // The theme swaps each pre.mermaid for a div.mermaid once Mermaid has
+      // rendered it, and instant navigation replaces the whole article: watch
+      // the document rather than hook the theme's internals.
+      arm(document);
+      new MutationObserver(function () { arm(document); })
+        .observe(document.body, { childList: true, subtree: true });
+    })();
+  </script>
+  <script>
+    (function () {
+      var LOCALES = ["fr", "de", "es", "hi", "zh"];
+
+      function langOf(path) {
+        var seg = path.replace(/^\/+/, "").split("/")[0];
+        return LOCALES.indexOf(seg) !== -1 ? seg : "en";
+      }
+
+      var current = langOf(window.location.pathname);
+
+      function filter(list) {
+        var items = list.querySelectorAll(".md-search-result__item");
+        var kept = 0;
+        items.forEach(function (item) {
+          var link = item.querySelector("a[href]");
+          if (!link) return;
+          var path;
+          try {
+            path = new URL(link.href, window.location.origin).pathname;
+          } catch (e) {
+            return;
+          }
+          var match = langOf(path) === current;
+          item.hidden = !match;
+          if (match) kept++;
+        });
+        return kept;
+      }
+
+      function watch() {
+        var list = document.querySelector(".md-search-result__list");
+        if (!list) return false;
+        filter(list);
+        new MutationObserver(function () { filter(list); })
+          .observe(list, { childList: true, subtree: true });
+        return true;
+      }
+
+      if (!watch()) {
+        // The result list is created on first query.
+        var root = document.querySelector(".md-search__output") || document.body;
+        new MutationObserver(function (_, obs) {
+          if (watch()) obs.disconnect();
+        }).observe(root, { childList: true, subtree: true });
+      }
+    })();
+  </script>
+
+  
+<script id="init-glightbox">document.querySelectorAll('.glightbox').forEach(function(element) {
+    try {
+        var img = element.querySelector('img');
+        if (img && img.src) {
+            element.setAttribute('href', img.src);
+        } else {
+            console.log('No img element with src attribute found');
+        }
+    } catch (error) {
+        console.log('Error:', error);
+    }
+});
+const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

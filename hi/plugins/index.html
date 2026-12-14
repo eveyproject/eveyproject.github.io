@@ -2391,6 +2391,8 @@
       
         
       
+        
+      
     
     
     
@@ -2715,6 +2717,34 @@
   
   
     <li class="md-nav__item">
+      <a href="native-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    नेटिव इंटरफ़ेस
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="security-model/" class="md-nav__link">
         
   
@@ -2841,6 +2871,8 @@
       
         
       
+        
+      
     
     
     
@@ -2857,7 +2889,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_9">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2879,14 +2911,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="">
+              <label class="md-nav__link " for="__nav_6_9" id="__nav_6_9_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2913,6 +2945,34 @@
     
   
     प्लेबैक क्लाइंट लिखना
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/native-ui-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    प्लगइन इंटरफ़ेस दिखाना
   
 
     
@@ -3878,14 +3938,14 @@ manifest किसी सर्वर का नाम नहीं लेता
 लिखा जाता है, कुंजी के बिना।</p>
 <h2 id="hand-approved-requests-to-a-plugin">स्वीकृत अनुरोध किसी प्लगइन को सौंपें<a class="headerlink" href="#hand-approved-requests-to-a-plugin" title="Permanent link">¶</a></h2>
 <p><code>request.fulfiller</code> क्षमता वाला प्लगइन आपके स्वीकृत मीडिया अनुरोध लेकर
-आपके नेटवर्क के किसी टूल तक पहुँचा सकता है, जैसे फ़िल्मों के लिए Radarr या
-सीरीज़ के लिए Sonarr। आप उसे <strong>एडमिन → मीडिया अनुरोध</strong> में चुनते हैं और
+आपके नेटवर्क के किसी टूल तक पहुँचा सकता है, जैसे फ़िल्मों के लिए Radarr,
+सीरीज़ के लिए Sonarr या संगीत के लिए Lidarr। आप उसे <strong>एडमिन → मीडिया अनुरोध</strong> में चुनते हैं और
 वह जो भी अनुरोध लेता है, उसे वहीं देखते हैं (<a href="../administration/users/#requests">अनुरोध</a>)।
 एक समय में एक ही प्लगइन उन्हें लेता है।</p>
-<p>प्लगइन को आपका स्वीकृत हर फ़िल्म या सीरीज़ अनुरोध मिलता है, और सिर्फ़ वही:
+<p>प्लगइन को आपका स्वीकृत हर फ़िल्म, सीरीज़ या संगीत अनुरोध मिलता है, और सिर्फ़ वही:
 लंबित, अस्वीकृत या टाला गया अनुरोध उस तक कभी नहीं पहुँचता, और इंस्टॉल किया
 गया पर न चुना गया प्लगइन कुछ नहीं पाता। उसे अनुरोध का शीर्षक, साल, प्रकार,
-id (TMDB, TVDB, IMDb), सीज़न, और अनुरोध करने वाले का एक अपारदर्शी संदर्भ मिलता है,
+id (TMDB, TVDB, IMDb, या संगीत के लिए MusicBrainz), सीज़न, और अनुरोध करने वाले का एक अपारदर्शी संदर्भ मिलता है,
 जो एक व्यक्ति के इस प्लगइन को भेजे सभी अनुरोधों के लिए एक ही है और हर दूसरे
 प्लगइन के लिए अलग; उसका नाम नहीं, और आपके उपयोगकर्ताओं, उनके दूसरे अनुरोधों या आपके नोट के बारे में और कुछ नहीं।
 वह टूल तक उस सर्वर से पहुँचता है जो आप उसे <strong>आपके नेटवर्क के सर्वर</strong> में

@@ -2391,6 +2391,8 @@
       
         
       
+        
+      
     
     
     
@@ -2715,6 +2717,34 @@
   
   
     <li class="md-nav__item">
+      <a href="native-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    原生界面
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="security-model/" class="md-nav__link">
         
   
@@ -2841,6 +2871,8 @@
       
         
       
+        
+      
     
     
     
@@ -2857,7 +2889,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_9">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2879,14 +2911,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="">
+              <label class="md-nav__link " for="__nav_6_9" id="__nav_6_9_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2913,6 +2945,34 @@
     
   
     编写播放客户端
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/native-ui-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    渲染插件界面
   
 
     
@@ -3784,11 +3844,11 @@ CPU 优先级对之后启动的插件生效；更改沙箱模式会立即重启�
 增加或删除权限的插件更新会删除它的每一台服务器，您在阅读新的权限之后再重新授予。
 每一次授予、更改和撤销都会写入审计日志，但不包含密钥。</p>
 <h2 id="hand-approved-requests-to-a-plugin">把已批准的请求交给插件<a class="headerlink" href="#hand-approved-requests-to-a-plugin" title="Permanent link">¶</a></h2>
-<p>具有 <code>request.fulfiller</code> 能力的插件可以接收您批准的媒体请求，并转交给您网络中的某个工具，例如电影用 Radarr、电视剧用 Sonarr。
+<p>具有 <code>request.fulfiller</code> 能力的插件可以接收您批准的媒体请求，并转交给您网络中的某个工具，例如电影用 Radarr、电视剧用 Sonarr、音乐用 Lidarr。
 您在<strong>管理 → 媒体请求</strong>中选择它，并在那里跟踪它接收的每个请求（<a href="../administration/users/#requests">请求</a>）。
 同一时间只有一个插件接收请求。</p>
-<p>插件会收到您批准的每一条电影或电视剧请求，而且只收到这些：待处理、已拒绝或已推迟的请求永远不会到达它，已安装但未被选中的插件什么都收不到。
-它收到请求的标题、年份、类型、id（TMDB、TVDB、IMDb）、季，以及一个指向请求者的不透明引用：同一个人发给此插件的所有请求都相同，对任何其他插件都不同；不会收到请求者的名字，也不会收到关于您的用户、他们的其他请求或您的备注的任何其他内容。
+<p>插件会收到您批准的每一条电影、电视剧或音乐请求，而且只收到这些：待处理、已拒绝或已推迟的请求永远不会到达它，已安装但未被选中的插件什么都收不到。
+它收到请求的标题、年份、类型、id（TMDB、TVDB、IMDb，音乐则为 MusicBrainz）、季，以及一个指向请求者的不透明引用：同一个人发给此插件的所有请求都相同，对任何其他插件都不同；不会收到请求者的名字，也不会收到关于您的用户、他们的其他请求或您的备注的任何其他内容。
 它通过您在<strong>你网络中的服务器</strong>中授予它的服务器访问工具（<a href="#give-a-plugin-access-to-a-server-of-your-network">见上文</a>），只能使用清单列出的调用，并且只报告交给它的请求，直到每一条结束。
 对其他请求的报告，或在您选择了另一个插件之后的报告，都会被拒绝并写入审计日志。</p>
 <p>自动化仍是另一条路：在<strong>请求：已批准</strong>上设置一个 webhook，不需要插件（<a href="../administration/automations/">自动化</a>）。</p>

@@ -2485,6 +2485,8 @@
       
         
       
+        
+      
     
     
     
@@ -2601,6 +2603,34 @@
     
   
     Referencia de la API de plugins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/native-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interfaz nativa
   
 
     
@@ -2747,6 +2777,8 @@
       
         
       
+        
+      
     
     
     
@@ -2760,7 +2792,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_9">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2782,14 +2814,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_6_9" id="__nav_6_9_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2816,6 +2848,34 @@
     
   
     Escribir un cliente de reproducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/native-ui-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mostrar las interfaces de los plugins
   
 
     
@@ -3384,9 +3444,15 @@ sin cuenta), no en el reproductor con la sesión iniciada.</p>
 <p>Quien se une tarde empieza donde está la sala en ese momento, no donde
 estaba cuando se envió la última orden.</p>
 <p>Si el anfitrión se va, el miembro que lleva más tiempo en la sala pasa a ser
-el anfitrión. Cuando se va el último miembro, la sala se cierra y se retira
-el acceso de invitado que daba su código. Una sala en la que nunca entró
-nadie se borra al cabo de una hora.</p>
+el anfitrión. Cuando el último miembro se va con <strong>Salir</strong>, la sala se cierra
+y se retira el acceso de invitado que daba su código. Si lo que se corta es
+la conexión de todos (la app enviada a segundo plano, la red perdida, la
+pestaña cerrada), la sala espera 15 minutos y su código sigue valiendo: quien
+vuelve la encuentra tal como estaba, y un anfitrión que vuelve sigue siendo
+el anfitrión. Si solo vuelven otros miembros, el que lleva más tiempo en la
+sala pasa a ser el anfitrión. Si para entonces no ha vuelto nadie, la sala se
+cierra; un reinicio del servidor entretanto alarga esa espera a una hora. Una
+sala en la que nunca entró nadie se borra al cabo de una hora.</p>
 <h2 id="guests-without-an-account">Invitados sin cuenta<a class="headerlink" href="#guests-without-an-account" title="Permanent link">¶</a></h2>
 <p>Un invitado que escribe un código en la página de inicio de sesión ve ese
 título y nada más:</p>

@@ -2391,6 +2391,8 @@
       
         
       
+        
+      
     
     
     
@@ -2732,6 +2734,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../native-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    नेटिव इंटरफ़ेस
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../security-model/" class="md-nav__link">
         
   
@@ -2858,6 +2888,8 @@
       
         
       
+        
+      
     
     
     
@@ -2874,7 +2906,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_9">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2896,14 +2928,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="">
+              <label class="md-nav__link " for="__nav_6_9" id="__nav_6_9_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2930,6 +2962,34 @@
     
   
     प्लेबैक क्लाइंट लिखना
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/native-ui-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    प्लगइन इंटरफ़ेस दिखाना
   
 
     
@@ -3794,6 +3854,10 @@ manifest <code>prefs</code> या <code>public</code> बताता है, �
 <a href="https://github.com/eveyproject/evey-plugin-weather">evey-plugin-weather</a> build step वाला एक पूरा विजेट है;
 <code>examples/plugins/data-demo</code> <code>prefs</code>, <code>public</code> और <code>admin.nav</code> स्लॉट दिखाता है। bridge
 और स्लॉट <a href="../api-reference/#frontend-api">प्लगइन API संदर्भ</a> में बताए गए हैं।</p>
+<p>जो प्लगइन सिर्फ़ जानकारी और कुछ बटन दिखाता है, वह मॉड्यूल के बिना भी चल सकता है:
+वह स्लॉट को <code>sdui</code> के नीचे घोषित करता है, अनुरोध का जवाब एक JSON दस्तावेज़ से
+देता है, और हर ऐप उसे अपने कॉम्पोनेंट से बनाता है, टीवी भी। देखें
+<a href="../native-ui/">नेटिव इंटरफ़ेस</a>।</p>
 <h2 id="6-reach-the-outside-world">6. इंटरनेट तक पहुँचें<a class="headerlink" href="#6-reach-the-outside-world" title="Permanent link">¶</a></h2>
 <p>प्लगइन का प्रोसेस हर उस मोड में इंटरनेट की ओर कोई socket नहीं खोल
 सकता जिसमें लॉन्चर चलता है (लॉन्चर के बिना <code>basic</code> सिर्फ़ <code>execve</code> को रोकता है)। इंटरनेट तक पहुँचने का एकमात्र तरीका <code>HostService</code> का <code>Fetch</code> कॉल है: सर्वर लक्ष्य को

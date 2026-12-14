@@ -2504,6 +2504,8 @@
       
         
       
+        
+      
     
     
     
@@ -2620,6 +2622,34 @@
     
   
     Plugin API reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/native-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Native interface
   
 
     
@@ -2766,6 +2796,8 @@
       
         
       
+        
+      
     
     
     
@@ -2779,7 +2811,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_9">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2801,14 +2833,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_6_9" id="__nav_6_9_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2835,6 +2867,34 @@
     
   
     Writing a playback client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/native-ui-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rendering plugin interfaces
   
 
     
@@ -3355,6 +3415,12 @@ side is in <a href="../../backups/">Backups and updates</a> and
 <td><code>30</code></td>
 <td>Backups older than this are deleted when the interval above is set, at startup and after each of its runs. The panel schedule has its own <strong>Retention</strong>.</td>
 <td>Database Backup → Schedule → <strong>Retention</strong>, live</td>
+</tr>
+<tr>
+<td><code>EVEY_BACKUP_MAX_DUMP_GB</code></td>
+<td><code>8</code></td>
+<td>The largest database dump, in GiB, a backup produces and a restore accepts. Past it a backup is refused instead of stored, so an archive this server created is one it restores.</td>
+<td>none</td>
 </tr>
 </tbody>
 </table>

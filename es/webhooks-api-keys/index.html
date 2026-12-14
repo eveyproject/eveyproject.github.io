@@ -2391,6 +2391,8 @@
       
         
       
+        
+      
     
     
     
@@ -2510,6 +2512,34 @@
     
   
     Referencia de la API de plugins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plugins/native-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interfaz nativa
   
 
     
@@ -2725,6 +2755,8 @@
       
         
       
+        
+      
     
     
     
@@ -2741,7 +2773,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_9">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2763,14 +2795,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="">
+              <label class="md-nav__link " for="__nav_6_9" id="__nav_6_9_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2797,6 +2829,34 @@
     
   
     Escribir un cliente de reproducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/native-ui-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mostrar las interfaces de los plugins
   
 
     
@@ -3291,7 +3351,7 @@ entre ellos:</p>
 </tr>
 <tr>
 <td>Solicitudes</td>
-<td><code>media.request.created</code>, <code>media.request.answered</code></td>
+<td><code>media.request.created</code>, <code>media.request.answered</code>, <code>media.request.available</code></td>
 </tr>
 <tr>
 <td>Servidor</td>
@@ -3299,6 +3359,14 @@ entre ellos:</p>
 </tr>
 </tbody>
 </table>
+<p>Un evento de solicitud lleva el <code>MediaType</code> de la solicitud (<code>movie</code>, <code>tv</code> o
+<code>music</code>), y <code>Provider</code> y <code>ProviderID</code>: la fuente de la que se eligió el título
+(<code>tmdb</code>, <code>imdb</code> o <code>musicbrainz</code>) y su id en ella, el id de MusicBrainz del
+álbum para la música. Ambos están vacíos en una solicitud escrita a mano, y en una solicitud
+guardada antes con una referencia que no encaja con su tipo, como el id de una
+película en un álbum. En
+<code>media.request.available</code>, <code>MediaItemID</code> es el elemento de la biblioteca; un
+álbum no tiene, y está vacío.</p>
 <p>Un plugin que llama a <code>EmitEvent</code> publica <code>plugin.event.&lt;type&gt;</code>, que también
 recibe un webhook suscrito a <strong>Todos los eventos</strong>.</p>
 <p><code>playback.stopped</code> se emite por cada sesión que termina, con un <code>Reason</code>:

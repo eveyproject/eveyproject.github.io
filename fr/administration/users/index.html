@@ -2543,6 +2543,8 @@
       
         
       
+        
+      
     
     
     
@@ -2659,6 +2661,34 @@
     
   
     Référence de l'API des plugins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/native-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interface native
   
 
     
@@ -2805,6 +2835,8 @@
       
         
       
+        
+      
     
     
     
@@ -2818,7 +2850,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_9">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2840,14 +2872,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_6_9" id="__nav_6_9_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2874,6 +2906,34 @@
     
   
     Écrire un client de lecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/native-ui-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Afficher les interfaces des plugins
   
 
     
@@ -3611,10 +3671,10 @@ utilisateur</strong> pour les exceptions.</p>
 plugin qui prend les demandes validées, dans <strong>Plugin qui traite les
 demandes validées</strong> (<strong>Aucun</strong> par défaut). Il ne liste que les plugins
 installés qui le peuvent, ceux dotés de la capacité <code>request.fulfiller</code>,
-comme un plugin pour Radarr ou Sonarr
+comme un plugin pour Radarr, Sonarr ou Lidarr
 (<a href="../../plugins/#hand-approved-requests-to-a-plugin">ce que le plugin reçoit et peut appeler</a>).
-Dès lors, chaque demande de film ou de série que vous validez lui est
-confiée ; une demande en attente, refusée ou reportée ne l'est jamais. Une
+Dès lors, chaque demande de film, de série ou de musique que vous validez
+lui est confiée ; une demande en attente, refusée ou reportée ne l'est jamais. Une
 demande validée avant votre choix n'est pas envoyée d'elle-même : <strong>Envoyer
 au plugin</strong>, sur cette demande, la lui confie.</p>
 <p>Chaque demande confiée montre, dans la file, la réponse du plugin (<strong>Prise
@@ -3635,6 +3695,17 @@ message du plugin, affiché en texte brut. La demande ne devient
 <strong>Disponible</strong> que lorsqu'un scan de la bibliothèque trouve le titre, quoi
 qu'ait signalé le plugin. Sur l'instance de démonstration, l'onglet
 <strong>Plugin</strong> est verrouillé.</p>
+<p><strong>Musique.</strong> Un album est reconnu au release group MusicBrainz dont ses
+fichiers sont tagués, tel que Picard ou beets l'écrivent, jamais à son titre,
+et jamais à un autre identifiant MusicBrainz des mêmes tags. Dès qu'une de
+ses éditions est complète dans une bibliothèque musicale, chaque piste de
+chaque disque comme ses tags les comptent, la recherche le marque <strong>Déjà
+disponible</strong>, une demande pour lui est refusée, et une demande ouverte pour
+lui passe à <strong>Disponible</strong>. Tant qu'une partie seulement est là, un
+téléchargement encore en cours par exemple, la demande reste ouverte. Les
+fichiers sans ces tags, ou dont les tags ne donnent pas le nombre de pistes,
+ne correspondent jamais. Les fichiers analysés avant cette prise en charge
+sont relus une fois à l'analyse suivante, leurs tags seulement.</p>
 <h2 id="the-home-page">La page d'accueil<a class="headerlink" href="#the-home-page" title="Permanent link">¶</a></h2>
 <p>La page d'accueil est une suite de rangées. Une rangée qui n'a rien à montrer
 est cachée.</p>

@@ -13,7 +13,7 @@
         <link rel="prev" href="../">
       
       
-        <link rel="next" href="../public/">
+        <link rel="next" href="../native-ui-client/">
       
       
         
@@ -2391,6 +2391,8 @@
       
         
       
+        
+      
     
     
     
@@ -2510,6 +2512,34 @@
     
   
     Plugin API reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/native-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Native interface
   
 
     
@@ -2658,6 +2688,8 @@
       
         
       
+        
+      
     
     
     
@@ -2674,7 +2706,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8" checked="">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_9" checked="">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2696,14 +2728,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="">
+              <label class="md-nav__link " for="__nav_6_9" id="__nav_6_9_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_6_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_9_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2917,6 +2949,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../native-ui-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rendering plugin interfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -3651,6 +3711,10 @@ browser plays, which is rarely what a native app wants: declare them.</p>
 <td><code>1</code> when the display renders HDR10 or HLG; otherwise an HDR source is tone-mapped.</td>
 </tr>
 <tr>
+<td><code>dv</code></td>
+<td><code>1</code> when the display also renders Dolby Vision and the device plays a profile 8 stream. Read beside <code>hdr</code> only: a two-layer profile 7 track is then served converted to profile 8.1, instead of as its HDR10 base layer.</td>
+</tr>
+<tr>
 <td><code>maxAudioChannels</code></td>
 <td>Channels of the audio output (2 for a stereo television).</td>
 </tr>
@@ -4028,13 +4092,13 @@ spec conformance: internal/contractguard/streaming_spec_test.go
         
         
           
-          <a href="../public/" class="md-footer__link md-footer__link--next" aria-label="Next: Public API">
+          <a href="../native-ui-client/" class="md-footer__link md-footer__link--next" aria-label="Next: Rendering plugin interfaces">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Public API
+                Rendering plugin interfaces
               </div>
             </div>
             <div class="md-footer__button md-icon">

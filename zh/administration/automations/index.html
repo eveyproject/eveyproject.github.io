@@ -2391,6 +2391,8 @@
       
         
       
+        
+      
     
     
     
@@ -2510,6 +2512,34 @@
     
   
     插件 API 参考
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/native-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    原生界面
   
 
     
@@ -2836,6 +2866,8 @@
       
         
       
+        
+      
     
     
     
@@ -2852,7 +2884,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_9">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2874,14 +2906,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="">
+              <label class="md-nav__link " for="__nav_6_9" id="__nav_6_9_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2908,6 +2940,34 @@
     
   
     编写播放客户端
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/native-ui-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    渲染插件界面
   
 
     
@@ -3512,6 +3572,11 @@
 <td>IMDb id，来自 TMDB 的外部 id</td>
 </tr>
 <tr>
+<td><code>musicbrainz_id</code></td>
+<td>音乐请求类事件</td>
+<td>所请求专辑的 MusicBrainz id（其 release group）</td>
+</tr>
+<tr>
 <td><code>title</code>、<code>year</code>、<code>media_type</code></td>
 <td>请求类事件</td>
 <td>与请求时一致（<code>movie</code>、<code>tv</code>、<code>music</code>）</td>
@@ -3572,8 +3637,9 @@
 <li>服务器停止时请求可能已写出的发送为 <strong>不确定</strong>（对于 <code>POST</code>、<code>PATCH</code> 或 webhook），等待 <strong>重新发送</strong>；或者会被再次发送（对于 <code>GET</code>、<code>PUT</code> 或 <code>DELETE</code>）。</li>
 </ul>
 <p>正常停止时，最多等待 15 秒让进行中的发送完成。队列最多容纳 10,000 个发送；超出的事件会被丢弃，丢弃情况会写入历史记录。事件发生一天后仍在等待的发送（服务器处于关闭状态）也会以同样方式被丢弃。</p>
+<p>发送从进入队列的那一刻起才被保存。在事件和队列之间，它只存在于内存中：正常停止时，服务器仍会把手中的事件放入队列；在那一刻被强制终止或断电的服务器会丢失它们，服务器过于繁忙而无法接收的事件也会丢失。这些情况不会在历史记录中留下任何内容。</p>
 <h2 id="follow-up-of-a-media-request">媒体请求的后续跟踪<a class="headerlink" href="#follow-up-of-a-media-request" title="Permanent link">¶</a></h2>
-<p>当 <code>media.request.approved</code> 自动化发送请求时，请求页面会显示它发往了哪个自动化以及状态码。每次扫描时，TMDB id 与媒体库中新电影或新剧集相匹配的未完成请求会变为 <strong>已可用</strong>（事件 <code>media.request.available</code>）。</p>
+<p>当 <code>media.request.approved</code> 自动化发送请求时，请求页面会显示它发往了哪个自动化以及状态码。每次扫描时，TMDB id 与媒体库中新电影或新剧集相匹配、或其专辑在音乐媒体库中已完整（<a href="../users/#requests">专辑如何识别</a>）的未完成请求会变为 <strong>已可用</strong>（事件 <code>media.request.available</code>）。</p>
 <h2 id="requests-made-from-a-plugin-page">从插件页面发起的请求<a class="headerlink" href="#requests-made-from-a-plugin-page" title="Permanent link">¶</a></h2>
 <p>获得 <code>media.request</code> 权限的插件可以在其管理页面上提供为您的系列补齐缺失电影的请求。Evey 会显示自己的确认窗口，您同意后，它会以您的名义创建这些请求，并且<strong>已直接批准</strong>：它们不会在 <strong>管理 → 媒体请求</strong> 中等待，也不会为它们发送任何通知，每个已启用且接受电影的 <code>media.request.approved</code> 自动化会立即收到它们，与您手动批准完全相同。对这些请求只发布 <code>media.request.answered</code>，不发布 <code>media.request.created</code>。如果没有这样的自动化，确认窗口会说明：请求已获批准，但在您创建一个自动化之前，没有任何东西会转发它们。</p>
 <h2 id="examples">示例<a class="headerlink" href="#examples" title="Permanent link">¶</a></h2>

@@ -2391,6 +2391,8 @@
       
         
       
+        
+      
     
     
     
@@ -2732,6 +2734,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../native-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Native interface
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../security-model/" class="md-nav__link">
         
   
@@ -2858,6 +2888,8 @@
       
         
       
+        
+      
     
     
     
@@ -2874,7 +2906,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_9">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2896,14 +2928,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="">
+              <label class="md-nav__link " for="__nav_6_9" id="__nav_6_9_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2930,6 +2962,34 @@
     
   
     Writing a playback client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/native-ui-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rendering plugin interfaces
   
 
     
@@ -3820,6 +3880,10 @@ the frame. <a href="https://github.com/eveyproject/evey-plugin-weather">evey-plu
 <code>examples/plugins/data-demo</code> shows <code>prefs</code>, <code>public</code> and the <code>admin.nav</code> slot.
 The bridge and the slots are described in the
 <a href="../api-reference/#frontend-api">API reference</a>.</p>
+<p>A plugin that only shows information and a few buttons can skip the module
+altogether: it declares the slot under <code>sdui</code>, answers a request with a JSON
+document, and every app draws it with its own components, the television
+included. See <a href="../native-ui/">Native interface</a>.</p>
 <h2 id="6-reach-the-outside-world">6. Reach the outside world<a class="headerlink" href="#6-reach-the-outside-world" title="Permanent link">¶</a></h2>
 <p>A plugin process can open no socket to the internet, in every mode where the
 launcher runs (<code>basic</code> without the launcher only denies <code>execve</code>). The

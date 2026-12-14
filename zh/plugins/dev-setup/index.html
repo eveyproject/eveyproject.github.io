@@ -2391,6 +2391,8 @@
       
         
       
+        
+      
     
     
     
@@ -2732,6 +2734,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../native-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    原生界面
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../security-model/" class="md-nav__link">
         
   
@@ -2858,6 +2888,8 @@
       
         
       
+        
+      
     
     
     
@@ -2874,7 +2906,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_9">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2896,14 +2928,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="">
+              <label class="md-nav__link " for="__nav_6_9" id="__nav_6_9_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2930,6 +2962,34 @@
     
   
     编写播放客户端
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/native-ui-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    渲染插件界面
   
 
     
@@ -3753,6 +3813,7 @@
 <code>evey.prefs.*</code> 和 <code>evey.media.*</code> 会借助宿主为框架持有的一个短期令牌访问服务器。
 <a href="https://github.com/eveyproject/evey-plugin-weather">evey-plugin-weather</a> 是一个带构建步骤的完整小组件；<code>examples/plugins/data-demo</code> 演示了 <code>prefs</code>、<code>public</code> 和 <code>admin.nav</code> 插槽。
 桥接接口和插槽的说明见<a href="../api-reference/#frontend-api">插件 API 参考</a>。</p>
+<p>只显示信息和几个按钮的插件可以完全不带模块：它在 <code>sdui</code> 下声明插槽，用一份 JSON 文档回答请求，每个应用（包括电视）都用自己的组件把它画出来。参见<a href="../native-ui/">原生界面</a>。</p>
 <h2 id="6-reach-the-outside-world">6. 与外界通信<a class="headerlink" href="#6-reach-the-outside-world" title="Permanent link">¶</a></h2>
 <p>在启动器运行的每一种模式下，插件进程都不能打开通向互联网的套接字（没有启动器的 <code>basic</code> 只拒绝 <code>execve</code>）。唯一的途径是 <code>HostService</code> 的 <code>Fetch</code> 调用：
 服务器按清单检查目标，然后由它自己发出请求。</p>

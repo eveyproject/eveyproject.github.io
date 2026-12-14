@@ -2389,6 +2389,8 @@
       
         
       
+        
+      
     
     
     
@@ -2505,6 +2507,34 @@
     
   
     Plugin API reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plugins/native-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Native interface
   
 
     
@@ -2651,6 +2681,8 @@
       
         
       
+        
+      
     
     
     
@@ -2664,7 +2696,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_9">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2686,14 +2718,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_6_9" id="__nav_6_9_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2720,6 +2752,34 @@
     
   
     Writing a playback client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/native-ui-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rendering plugin interfaces
   
 
     
@@ -3414,7 +3474,7 @@ and keeps its own code in front of an older server.</p>
 </ul>
 <h2 id="native-runtime-version">Native runtime version<a class="headerlink" href="#native-runtime-version" title="Permanent link">¶</a></h2>
 <p>A bundle only runs on the native build it was made for. Each app declares a
-<code>runtimeVersion</code> in its <code>app.json</code> (<code>mobile-1</code>, <code>tv-1</code>), and a bundle is stored
+<code>runtimeVersion</code> in its <code>app.json</code> (<code>mobile-2</code>, <code>tv-2</code>), and a bundle is stored
 and requested under that name.</p>
 <p><strong>Bump <code>runtimeVersion</code> in the same change as anything native</strong>: a new or
 upgraded native module, an Expo SDK or React Native upgrade, a config plugin,
@@ -3450,7 +3510,12 @@ an old signed release and bring back a bug fixed since.</p>
 <li>When the guard drops a release that had already rendered, the one before it
   is usually below the floor: the app runs its built-in code until the instance
   publishes a newer release.</li>
-<li>A build whose floor cannot be read accepts no update at all.</li>
+<li>A build is dated by the commit Gradle records (<code>evey_client_update_floor</code>,
+  referenced from the Android manifest so the release build's resource
+  shrinker keeps it). A build that lost that record is dated by its built-in
+  manifest, a few minutes after the commit. Nothing that is not a signature
+  may make a build refuse every update: a store build cannot be repaired by
+  an update it refuses. <code>scripts/check-expo-updates-patch.mjs</code> holds both.</li>
 <li>Two builds of one commit are two releases with nearly the same date. The
   apps store one release per date: should both dates collide, the second is
   not stored and the app keeps what it runs. Build once per release.</li>
@@ -3511,6 +3576,19 @@ certificate or an app's native side.</p>
 <li><strong>The signing certificate</strong> (<code>leaf &lt;dir&gt; [days]</code>), one year by default,
   issued by the root. Its key is what a release build holds.</li>
 </ul>
+<p>Its certificate is public (every signed manifest carries it), and a copy is
+committed as <code>frontend/client-updates/signing-certificate.pem</code>. CI checks it
+on every run: a warning from 60 days before it expires, a failure from 30
+(<code>make client-update-cert-check</code>). The signing job also requires the key it
+holds to be that certificate's.</p>
+<p>Renew it with <code>make client-update-cert-renew</code>, on the machine that holds the
+root key: the current pair moves to <code>retired/</code>, a new one is issued for a
+year, the public copy is updated, and the two secrets of the
+<code>client-update-signing</code> environment are replaced through <code>gh</code> (the commands
+are printed when <code>gh</code> is not logged in). Commit the new public copy. Nothing
+changes in the apps: they only know the root. It refuses while the current
+certificate has more than 60 days left (<code>EVEY_CLIENT_UPDATE_RENEW_FORCE=1</code>
+overrides).</p>
 <p>Renew the signing certificate before it expires: the publication tool refuses
 one with less than 30 days left, and devices refuse a release once its
 certificate has expired, so an image stops handing out its bundle a year after

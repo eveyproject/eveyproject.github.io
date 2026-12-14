@@ -2496,6 +2496,8 @@
       
         
       
+        
+      
     
     
     
@@ -2612,6 +2614,34 @@
     
   
     Plugin API reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/native-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Native interface
   
 
     
@@ -2758,6 +2788,8 @@
       
         
       
+        
+      
     
     
     
@@ -2771,7 +2803,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_9">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2793,14 +2825,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_6_9" id="__nav_6_9_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2827,6 +2859,34 @@
     
   
     Writing a playback client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/native-ui-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rendering plugin interfaces
   
 
     
@@ -3415,11 +3475,12 @@ server as a remux or a transcode; in Direct Play the control reads
 <strong>Available during transcoded playback only</strong>. Applying a shift restarts the
 stream at the current position. A copied track cannot be shifted, so the
 server re-encodes it and Stream info shows <strong>Audio resync requested</strong>.</p>
-<p>When the offset is in the file itself (an audio track that starts after the
-picture, or tracks that disagree with each other), <strong>Admin → Media Health</strong>
-reports it but never rewrites it on its own: an offset that starts late is
-usually a deliberate dub alignment. <strong>Check sync</strong> on the file's row lets you
-judge it by eye and apply a shift, which its history can undo. See
+<p>An audio track that starts after the picture plays where the file puts it,
+as in every player: that offset is how a dub is lined up with a cut. When the
+offset in the file is wrong (tracks that disagree with each other, sound away
+from the picture), <strong>Admin → Media Health</strong> reports it but never rewrites it
+on its own. <strong>Check sync</strong> on the file's row lets you judge it by eye and
+apply a shift, which its history can undo. See
 <a href="../../runbooks/media-health/#checking-the-sync-by-eye">Media health</a>.</p>
 <!-- sources
 track choice: internal/app/transcoding/decision.go - selectedAudioSpec ; frontend/packages/client/src/hooks/usePlayerTrackSelection.ts

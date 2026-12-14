@@ -2507,6 +2507,8 @@
       
         
       
+        
+      
     
     
     
@@ -2623,6 +2625,34 @@
     
   
     Référence de l'API des plugins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/native-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interface native
   
 
     
@@ -2769,6 +2799,8 @@
       
         
       
+        
+      
     
     
     
@@ -2782,7 +2814,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_9">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2804,14 +2836,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_6_9" id="__nav_6_9_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2838,6 +2870,34 @@
     
   
     Écrire un client de lecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/native-ui-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Afficher les interfaces des plugins
   
 
     
@@ -3348,8 +3408,10 @@
 <li>Sur tout écran qui n'est pas HDR, le serveur convertit l'image en SDR.
   C'est voulu : du HDR affiché sur un écran SDR paraît gris et délavé. Un
   navigateur web sur un affichage SDR reçoit du SDR ; un navigateur qui
-  signale un affichage HDR et décode le HEVC garde le HDR10 et le HLG. Dolby
-  Vision est toujours converti.</li>
+  signale un affichage HDR et décode le HEVC garde le HDR10 et le HLG.</li>
+<li>Le Dolby Vision arrive sur un écran qui le déclare, par l'application
+  Android TV ou Android pour téléphone. Tout autre écran HDR reçoit l'image HDR10 que le titre porte en
+  dessous, quand il en porte une. Voir <a href="#dolby-vision">Dolby Vision</a>.</li>
 <li>Convertir du HDR en SDR est le travail le plus lourd que puisse faire le
   processeur. Une carte graphique aide : voir
   <a href="../../administration/hardware-acceleration/">Accélération matérielle</a>.</li>
@@ -3373,7 +3435,7 @@ de lecture sont dans
 </tr>
 <tr>
 <td>Un navigateur</td>
-<td>Une conversion en SDR sur un affichage SDR. Quand le navigateur signale un affichage HDR (<code>dynamic-range: high</code>) et décode le HEVC, le HDR10 et le HLG sont conservés ; Dolby Vision est toujours converti.</td>
+<td>Une conversion en SDR sur un affichage SDR. Quand le navigateur signale un affichage HDR (<code>dynamic-range: high</code>) et décode le HEVC, le HDR10 et le HLG sont conservés. Pour un titre Dolby Vision, voir <a href="#dolby-vision">Dolby Vision</a>.</td>
 </tr>
 <tr>
 <td>Un récepteur de diffusion</td>
@@ -3430,37 +3492,54 @@ résolution inférieure à celle d'un titre SDR sur la même machine. Voir
 <a href="../transcoding/#the-server-measures-itself">Transcodage</a>.</p>
 </div>
 <h2 id="dolby-vision">Dolby Vision<a class="headerlink" href="#dolby-vision" title="Permanent link">¶</a></h2>
-<p>La déclaration d'un lecteur dit si son écran affiche le HDR, pas s'il prend en
-charge le Dolby Vision, et Evey ne déduit jamais la prise en charge du Dolby
-Vision de celle du HDR : envoyer du Dolby Vision à un écran qui ne gère que le
-HDR10 donne de fausses couleurs. Le flux n'est copié que s'il porte une couche
-de base qui s'affiche correctement sans aucun décodage Dolby Vision :</p>
+<p>Un lecteur dit deux choses distinctes sur son écran : s'il affiche le HDR, et
+s'il affiche le Dolby Vision. Evey ne déduit jamais la seconde de la première :
+envoyer du Dolby Vision à un écran qui ne gère que le HDR10 donne de fausses
+couleurs. Aujourd'hui, les applications Android TV et Android pour téléphone
+déclarent le Dolby Vision, d'après ce que l'écran annonce ; un navigateur et
+un récepteur Cast déclarent le HDR seul.</p>
+<p>Ce qui est servi dépend du profil de la piste :</p>
 <table>
 <thead>
 <tr>
 <th>Profil Dolby Vision</th>
-<th>Lecteur HDR</th>
-<th>Lecteur SDR</th>
+<th>Écran qui déclare le Dolby Vision</th>
+<th>Autre écran HDR</th>
+<th>Écran SDR</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>8.1</strong> (couche de base compatible HDR10)</td>
+<td>Conservé tel quel, et annoncé comme Dolby Vision.</td>
 <td>Traité comme du HDR10 : les règles ci-dessus s'appliquent, l'original peut être conservé.</td>
 <td>Converti en SDR.</td>
 </tr>
 <tr>
-<td><strong>7</strong> (Blu-ray UHD)</td>
-<td>La couche de base HDR10 est réencodée en HEVC 10 bits avec HDR conservé. Infos du flux : <strong>Couche de base Dolby Vision réencodée (HDR conservé)</strong>.</td>
+<td><strong>7</strong> (Blu-ray UHD, deux couches)</td>
+<td>Copié en profil 8.1 : la couche d'amélioration est retirée, les métadonnées Dolby Vision de chaque image sont conservées. Infos du flux : <strong>Converti en profil 8.1, sans réencodage</strong>.</td>
+<td>Sa couche de base HDR10 est copiée seule. Infos du flux : <strong>Couche de base HDR10 servie seule, sans réencodage</strong>.</td>
 <td>Converti en SDR.</td>
 </tr>
 <tr>
 <td><strong>5</strong> (sans couche de base HDR10)</td>
 <td>Converti en SDR.</td>
 <td>Converti en SDR.</td>
+<td>Converti en SDR.</td>
 </tr>
 </tbody>
 </table>
+<p>Une piste en profil 7 est copiée depuis un fichier Matroska dont l'index de
+lecture est connu. Depuis un fichier MP4, ou tant que l'index est en cours de
+construction, sa couche de base est réencodée à la place : en HEVC 10 bits
+avec HDR conservé quand le serveur dispose d'un tel encodeur (Infos du flux :
+<strong>Couche de base Dolby Vision réencodée (HDR conservé)</strong>), convertie en SDR
+sinon.</p>
+<p>Les métadonnées HDR10+, quand le titre en porte, se trouvent dans la couche de
+base et traversent chacune de ces copies sans être touchées.</p>
+<p>Si l'appareil échoue à décoder le flux en profil 8.1, l'application redemande
+le titre une fois, sans déclarer le Dolby Vision, et lit la couche de base
+HDR10.</p>
 <h2 id="checking-what-happened">Vérifier ce qui s'est passé<a class="headerlink" href="#checking-what-happened" title="Permanent link">¶</a></h2>
 <p>Les <strong>Infos du flux</strong> montrent la décision vidéo et, parmi les raisons, le
 tone mapping ou le HDR conservé. Toutes les voies qui font du tone mapping

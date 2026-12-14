@@ -2485,6 +2485,8 @@
       
         
       
+        
+      
     
     
     
@@ -2601,6 +2603,34 @@
     
   
     Référence de l'API des plugins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/native-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interface native
   
 
     
@@ -2747,6 +2777,8 @@
       
         
       
+        
+      
     
     
     
@@ -2760,7 +2792,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_9">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2782,14 +2814,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_6_9" id="__nav_6_9_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2816,6 +2848,34 @@
     
   
     Écrire un client de lecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/native-ui-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Afficher les interfaces des plugins
   
 
     
@@ -3384,9 +3444,15 @@ compte), pas dans le lecteur d'un compte connecté.</p>
 <p>Une personne qui arrive en cours de route démarre là où en est la salle
 maintenant, pas là où elle en était lors de la dernière commande.</p>
 <p>Si l'hôte s'en va, le membre présent depuis le plus longtemps devient l'hôte.
-Quand le dernier membre part, la salle se ferme, et l'accès invité que son
-code avait ouvert est retiré. Une salle où personne n'est jamais entré est
-supprimée au bout d'une heure.</p>
+Quand le dernier membre part avec <strong>Quitter</strong>, la salle se ferme, et l'accès
+invité que son code avait ouvert est retiré. Si ce sont les connexions de
+tout le monde qui tombent (l'application passée en arrière-plan, le réseau
+perdu, l'onglet fermé), la salle attend 15 minutes et son code reste valable :
+qui revient la retrouve telle quelle, et un hôte qui revient reste l'hôte. Si
+seuls d'autres membres reviennent, celui qui est là depuis le plus longtemps
+devient l'hôte. Si personne n'est revenu d'ici là, la salle se ferme ; un
+redémarrage du serveur entre-temps porte cette attente à une heure. Une salle
+où personne n'est jamais entré est supprimée au bout d'une heure.</p>
 <h2 id="guests-without-an-account">Invités sans compte<a class="headerlink" href="#guests-without-an-account" title="Permanent link">¶</a></h2>
 <p>Un invité qui saisit un code sur la page de connexion regarde ce seul titre,
 et rien d'autre :</p>

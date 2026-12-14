@@ -2389,6 +2389,8 @@
       
         
       
+        
+      
     
     
     
@@ -2505,6 +2507,34 @@
     
   
     Referencia de la API de plugins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plugins/native-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interfaz nativa
   
 
     
@@ -2651,6 +2681,8 @@
       
         
       
+        
+      
     
     
     
@@ -2664,7 +2696,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_9">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2686,14 +2718,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_6_9" id="__nav_6_9_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2720,6 +2752,34 @@
     
   
     Escribir un cliente de reproducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/native-ui-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mostrar las interfaces de los plugins
   
 
     
@@ -3416,7 +3476,7 @@ conserva su propio código frente a un servidor más antiguo.</p>
 </ul>
 <h2 id="native-runtime-version">Versión del runtime nativo<a class="headerlink" href="#native-runtime-version" title="Permanent link">¶</a></h2>
 <p>Un bundle solo funciona en la compilación nativa para la que se hizo. Cada app
-declara una <code>runtimeVersion</code> en su <code>app.json</code> (<code>mobile-1</code>, <code>tv-1</code>), y un
+declara una <code>runtimeVersion</code> en su <code>app.json</code> (<code>mobile-2</code>, <code>tv-2</code>), y un
 bundle se almacena y se solicita con ese nombre.</p>
 <p><strong>Sube <code>runtimeVersion</code> en el mismo cambio que cualquier cosa nativa</strong>: un
 módulo nativo nuevo o actualizado, una actualización del SDK de Expo o de
@@ -3459,7 +3519,14 @@ fallo corregido desde entonces.</p>
 <li>Cuando el guardián descarta una versión que ya se había mostrado, la
   anterior suele estar por debajo del suelo: la app ejecuta su código
   integrado hasta que la instancia publica una versión más reciente.</li>
-<li>Una compilación cuyo suelo no se puede leer no acepta ninguna actualización.</li>
+<li>Una compilación se fecha por el commit que Gradle registra
+  (<code>evey_client_update_floor</code>, referenciado desde el manifiesto de Android
+  para que la reducción de recursos de la compilación de release lo
+  conserve). Una compilación que ha perdido ese registro se fecha por su
+  manifiesto integrado, unos minutos después del commit. Nada que no sea una
+  firma puede hacer que una compilación rechace todas las actualizaciones:
+  una compilación de la tienda no se puede reparar con una actualización que
+  rechaza. <code>scripts/check-expo-updates-patch.mjs</code> garantiza ambas cosas.</li>
 <li>Dos compilaciones de un mismo commit son dos versiones con casi la misma
   fecha. Las apps almacenan una versión por fecha: si las dos fechas
   coinciden, la segunda no se almacena y la app conserva lo que ejecuta.
@@ -3528,6 +3595,19 @@ o el lado nativo de una app.</p>
 <li><strong>El certificado de firma</strong> (<code>leaf &lt;dir&gt; [days]</code>), un año por defecto,
   emitido por la raíz. Su clave es la que usa una compilación de publicación.</li>
 </ul>
+<p>Su certificado es público (cada manifiesto firmado lo lleva), y hay una copia
+en el repositorio, <code>frontend/client-updates/signing-certificate.pem</code>. La CI lo
+comprueba en cada ejecución: un aviso desde 60 días antes de que caduque, un
+fallo desde 30 (<code>make client-update-cert-check</code>). El job de firma exige además
+que la clave que tiene sea la de ese certificado.</p>
+<p>Renuévalo con <code>make client-update-cert-renew</code>, en la máquina que guarda la
+clave raíz: el par actual pasa a <code>retired/</code>, se emite uno nuevo para un año,
+se actualiza la copia pública y los dos secretos del entorno
+<code>client-update-signing</code> se reemplazan mediante <code>gh</code> (los comandos se muestran
+cuando <code>gh</code> no tiene sesión iniciada). Haz commit de la nueva copia pública.
+Nada cambia en las apps: solo conocen la raíz. El comando se niega mientras al
+certificado actual le queden más de 60 días
+(<code>EVEY_CLIENT_UPDATE_RENEW_FORCE=1</code> lo fuerza).</p>
 <p>Renueva el certificado de firma antes de que caduque: la herramienta de
 publicación rechaza uno al que le quedan menos de 30 días, y los dispositivos
 rechazan una versión en cuanto su certificado ha caducado, de modo que una

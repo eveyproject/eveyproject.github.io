@@ -2391,6 +2391,8 @@
       
         
       
+        
+      
     
     
     
@@ -2715,6 +2717,34 @@
   
   
     <li class="md-nav__item">
+      <a href="native-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Native Oberfläche
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="security-model/" class="md-nav__link">
         
   
@@ -2841,6 +2871,8 @@
       
         
       
+        
+      
     
     
     
@@ -2857,7 +2889,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_9">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2879,14 +2911,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="">
+              <label class="md-nav__link " for="__nav_6_9" id="__nav_6_9_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2913,6 +2945,34 @@
     
   
     Einen Wiedergabe-Client schreiben
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/native-ui-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plugin-Oberflächen darstellen
   
 
     
@@ -3906,14 +3966,14 @@ geschrieben, ohne den Schlüssel.</p>
 <h2 id="hand-approved-requests-to-a-plugin">Genehmigte Anfragen an ein Plugin übergeben<a class="headerlink" href="#hand-approved-requests-to-a-plugin" title="Permanent link">¶</a></h2>
 <p>Ein Plugin mit der Capability <code>request.fulfiller</code> kann die Medienanfragen,
 die Sie genehmigen, übernehmen und an ein Tool in Ihrem Netzwerk
-weiterreichen, etwa Radarr für Filme oder Sonarr für Serien. Sie wählen es
+weiterreichen, etwa Radarr für Filme, Sonarr für Serien oder Lidarr für Musik. Sie wählen es
 aus und verfolgen jede Anfrage, die es übernimmt, unter <strong>Verwaltung →
 Medienanfragen</strong> (<a href="../administration/users/#requests">Anfragen</a>). Es
 übernimmt immer nur ein Plugin.</p>
-<p>Das Plugin erhält jede Film- oder Serienanfrage, die Sie genehmigen, und nur
+<p>Das Plugin erhält jede Anfrage für einen Film, eine Serie oder Musik, die Sie genehmigen, und nur
 diese: Eine ausstehende, abgelehnte oder verschobene Anfrage erreicht es
 nie, und ein installiertes, aber nicht gewähltes Plugin erhält nichts. Es
-erhält Titel, Jahr, Typ, IDs (TMDB, TVDB, IMDb) und Staffeln der Anfrage und
+erhält Titel, Jahr, Typ, IDs (TMDB, TVDB, IMDb, oder MusicBrainz für Musik) und Staffeln der Anfrage und
 eine opake Referenz auf den Anfragenden, gleich für alle Anfragen
 einer Person an dieses Plugin und anders für jedes andere Plugin; nicht den
 Namen und sonst nichts über Ihre Benutzer, ihre

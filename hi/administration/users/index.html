@@ -2543,6 +2543,8 @@
       
         
       
+        
+      
     
     
     
@@ -2659,6 +2661,34 @@
     
   
     प्लगइन API रेफ़रेंस
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/native-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    नेटिव इंटरफ़ेस
   
 
     
@@ -2805,6 +2835,8 @@
       
         
       
+        
+      
     
     
     
@@ -2818,7 +2850,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_9">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2840,14 +2872,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_6_9" id="__nav_6_9_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2874,6 +2906,34 @@
     
   
     प्लेबैक क्लाइंट लिखना
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/native-ui-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    प्लगइन इंटरफ़ेस दिखाना
   
 
     
@@ -3594,10 +3654,10 @@
 <p><strong>स्वीकृत अनुरोध किसी टूल को सौंपें।</strong> <strong>प्लगइन</strong> टैब उस प्लगइन को चुनता
 है जो स्वीकृत अनुरोध लेता है, <strong>स्वीकृत अनुरोध संभालने वाला प्लगइन</strong> में
 (डिफ़ॉल्ट रूप से <strong>कोई नहीं</strong>)। वह सिर्फ़ वे इंस्टॉल किए गए प्लगइन दिखाता है
-जो ऐसा कर सकते हैं, यानी <code>request.fulfiller</code> क्षमता वाले, जैसे Radarr या
-Sonarr के लिए कोई प्लगइन
+जो ऐसा कर सकते हैं, यानी <code>request.fulfiller</code> क्षमता वाले, जैसे Radarr, Sonarr या
+Lidarr के लिए कोई प्लगइन
 (<a href="../../plugins/#hand-approved-requests-to-a-plugin">प्लगइन को क्या मिलता है और वह क्या कॉल कर सकता है</a>)।
-तब से आपका स्वीकृत हर फ़िल्म या सीरीज़ अनुरोध उसे सौंपा जाता है; लंबित,
+तब से आपका स्वीकृत हर फ़िल्म, सीरीज़ या संगीत अनुरोध उसे सौंपा जाता है; लंबित,
 अस्वीकृत या टाला गया कभी नहीं। आपके चुनने से पहले स्वीकृत अनुरोध अपने आप
 नहीं भेजा जाता: उस अनुरोध पर <strong>प्लगइन को भेजें</strong> उसे सौंप देता है।</p>
 <p>हर सौंपा गया अनुरोध कतार में प्लगइन का जवाब (<strong>स्वीकार किया गया</strong>, टूल में
@@ -3614,6 +3674,16 @@ Sonarr के लिए कोई प्लगइन
 पर उपलब्ध</strong> या <strong>विफल</strong>, प्लगइन के संदेश के साथ, सादे टेक्स्ट के रूप में।
 अनुरोध तभी <strong>उपलब्ध</strong> होता है जब लाइब्रेरी स्कैन शीर्षक ढूँढ ले, प्लगइन ने
 जो भी बताया हो। डेमो इंस्टेंस पर <strong>प्लगइन</strong> टैब लॉक रहता है।</p>
+<p><strong>संगीत।</strong> किसी एल्बम को उस MusicBrainz release group से पहचाना जाता है जिससे
+उसकी फ़ाइलें टैग की गई हैं, जैसा Picard या beets लिखते हैं; उसके शीर्षक से
+कभी नहीं, और उन्हीं टैग की किसी दूसरी MusicBrainz id से भी कभी नहीं। जैसे ही
+उसका कोई संस्करण किसी संगीत लाइब्रेरी में पूरा हो जाता है, यानी टैग के हिसाब से
+हर डिस्क का हर ट्रैक, खोज उसे <strong>पहले से उपलब्ध</strong> दिखाती है, उसका अनुरोध मना हो
+जाता है, और उसका खुला अनुरोध <strong>उपलब्ध</strong> हो जाता है। जब तक उसका सिर्फ़ एक हिस्सा
+मौजूद है, जैसे कोई डाउनलोड अभी चल रहा हो, अनुरोध खुला रहता है। इन टैग के बिना
+फ़ाइलें, या जिनके टैग ट्रैक की संख्या नहीं बताते, कभी मेल नहीं खातीं। इस
+सुविधा से पहले स्कैन की गई फ़ाइलें अगले स्कैन पर एक बार फिर पढ़ी जाती हैं,
+सिर्फ़ उनके टैग।</p>
 <h2 id="the-home-page">होम पेज<a class="headerlink" href="#the-home-page" title="Permanent link">¶</a></h2>
 <p>होम पेज कई लाइनों से बना है, एक के नीचे एक। जिस लाइन में दिखाने को कुछ नहीं
 है, वह छिप जाती है।</p>

@@ -2391,6 +2391,8 @@
       
         
       
+        
+      
     
     
     
@@ -2732,6 +2734,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../native-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Native Oberfläche
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../security-model/" class="md-nav__link">
         
   
@@ -2858,6 +2888,8 @@
       
         
       
+        
+      
     
     
     
@@ -2874,7 +2906,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_9">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2896,14 +2928,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="">
+              <label class="md-nav__link " for="__nav_6_9" id="__nav_6_9_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2930,6 +2962,34 @@
     
   
     Einen Wiedergabe-Client schreiben
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/native-ui-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plugin-Oberflächen darstellen
   
 
     
@@ -3812,6 +3872,11 @@ einen kurzlebigen Token, den der Host für den Frame verwaltet.
 <code>examples/plugins/data-demo</code> zeigt <code>prefs</code>, <code>public</code> und den Slot
 <code>admin.nav</code>. Die Brücke und die Slots sind in der
 <a href="../api-reference/#frontend-api">Plugin-API-Referenz</a> beschrieben.</p>
+<p>Ein Plugin, das nur Informationen und ein paar Schaltflächen zeigt, kann ganz
+auf das Modul verzichten: Es deklariert den Slot unter <code>sdui</code>, beantwortet
+eine Anfrage mit einem JSON-Dokument, und jede App zeichnet es mit ihren
+eigenen Komponenten, der Fernseher eingeschlossen. Siehe
+<a href="../native-ui/">Native Oberfläche</a>.</p>
 <h2 id="6-reach-the-outside-world">6. Externe Dienste erreichen<a class="headerlink" href="#6-reach-the-outside-world" title="Permanent link">¶</a></h2>
 <p>Ein Plugin-Prozess kann keinen Socket ins Internet öffnen, in allen
 Modi, in denen der Launcher läuft (<code>basic</code> ohne den Launcher verbietet nur <code>execve</code>). Die einzige Verbindung nach außen ist der Aufruf <code>Fetch</code> von

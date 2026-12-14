@@ -2389,6 +2389,8 @@
       
         
       
+        
+      
     
     
     
@@ -2505,6 +2507,34 @@
     
   
     Référence de l'API des plugins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plugins/native-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interface native
   
 
     
@@ -2651,6 +2681,8 @@
       
         
       
+        
+      
     
     
     
@@ -2664,7 +2696,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_9">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2686,14 +2718,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_6_9" id="__nav_6_9_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2720,6 +2752,34 @@
     
   
     Écrire un client de lecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/native-ui-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Afficher les interfaces des plugins
   
 
     
@@ -3420,7 +3480,7 @@ celle qu'elle exécute, et garde son propre code face à un serveur plus ancien.
 <h2 id="native-runtime-version">Version du runtime natif<a class="headerlink" href="#native-runtime-version" title="Permanent link">¶</a></h2>
 <p>Un bundle ne fonctionne que sur la build native pour laquelle il a été fait.
 Chaque application déclare une <code>runtimeVersion</code> dans son <code>app.json</code>
-(<code>mobile-1</code>, <code>tv-1</code>), et un bundle est stocké et demandé sous ce nom.</p>
+(<code>mobile-2</code>, <code>tv-2</code>), et un bundle est stocké et demandé sous ce nom.</p>
 <p><strong>Montez <code>runtimeVersion</code> dans le même changement que tout ce qui est
 natif</strong> : un module natif ajouté ou mis à jour, une montée du SDK Expo ou de
 React Native, un plugin de configuration, le manifeste Android, ou le code Go
@@ -3463,8 +3523,14 @@ release signée et faire revenir un bug corrigé depuis.</p>
 <li>Quand le garde écarte une release qui s'était déjà affichée, celle d'avant
   est en général sous le plancher : l'application exécute son code intégré
   jusqu'à ce que l'instance publie une release plus récente.</li>
-<li>Une build dont le plancher ne peut pas être lu n'accepte aucune mise à
-  jour.</li>
+<li>Une build est datée par le commit que Gradle enregistre
+  (<code>evey_client_update_floor</code>, référencé depuis le manifeste Android pour que
+  l'optimisation des ressources de la build de release le conserve). Une build
+  qui a perdu cet enregistrement est datée par son manifeste intégré, quelques
+  minutes après le commit. Rien d'autre qu'une signature ne peut amener une
+  build à refuser toutes les mises à jour : une build du store ne peut pas
+  être réparée par une mise à jour qu'elle refuse.
+  <code>scripts/check-expo-updates-patch.mjs</code> garantit les deux.</li>
 <li>Deux builds d'un même commit sont deux releases de date presque identique.
   Les applications stockent une release par date : si les deux dates
   coïncident, la seconde n'est pas stockée et l'application garde ce qu'elle
@@ -3534,6 +3600,19 @@ application.</p>
 <li><strong>Le certificat de signature</strong> (<code>leaf &lt;dir&gt; [days]</code>), un an par défaut, émis
   par la racine. Sa clé est ce que détient une build de release.</li>
 </ul>
+<p>Son certificat est public (chaque manifeste signé le transporte), et une copie
+est commitée dans <code>frontend/client-updates/signing-certificate.pem</code>. La CI le
+vérifie à chaque exécution : un avertissement à partir de 60 jours avant son
+expiration, un échec à partir de 30 (<code>make client-update-cert-check</code>). Le job de
+signature exige aussi que la clé qu'il détient soit celle de ce certificat.</p>
+<p>Renouvelez-le avec <code>make client-update-cert-renew</code>, sur la machine qui détient
+la clé racine : la paire actuelle part dans <code>retired/</code>, une nouvelle est émise
+pour un an, la copie publique est mise à jour, et les deux secrets de
+l'environnement <code>client-update-signing</code> sont remplacés via <code>gh</code> (les commandes
+sont affichées quand <code>gh</code> n'est pas connecté). Commitez la nouvelle copie
+publique. Rien ne change dans les applications : elles ne connaissent que la
+racine. La commande refuse tant qu'il reste plus de 60 jours au certificat
+actuel (<code>EVEY_CLIENT_UPDATE_RENEW_FORCE=1</code> passe outre).</p>
 <p>Renouvelez le certificat de signature avant son expiration : l'outil de
 publication en refuse un auquel il reste moins de 30 jours, et les appareils
 refusent une release une fois son certificat expiré, si bien qu'une image

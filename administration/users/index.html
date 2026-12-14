@@ -2543,6 +2543,8 @@
       
         
       
+        
+      
     
     
     
@@ -2659,6 +2661,34 @@
     
   
     Plugin API reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/native-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Native interface
   
 
     
@@ -2805,6 +2835,8 @@
       
         
       
+        
+      
     
     
     
@@ -2818,7 +2850,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_9">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2840,14 +2872,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_6_9" id="__nav_6_9_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2874,6 +2906,34 @@
     
   
     Writing a playback client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/native-ui-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rendering plugin interfaces
   
 
     
@@ -3589,9 +3649,9 @@ for all users</strong>, then <strong>Per-user overrides</strong> for exceptions.
 <p><strong>Hand approved requests to a tool.</strong> The <strong>Plugin</strong> tab names the plugin
 that takes the approved requests, in <strong>Plugin that takes approved requests</strong>
 (<strong>None</strong> by default). It lists only the installed plugins that can, those
-with the <code>request.fulfiller</code> capability, such as a plugin for Radarr or
-Sonarr (<a href="../../plugins/#hand-approved-requests-to-a-plugin">what the plugin receives and may call</a>).
-From then on each movie or series request you approve is handed to it; a
+with the <code>request.fulfiller</code> capability, such as a plugin for Radarr, Sonarr
+or Lidarr (<a href="../../plugins/#hand-approved-requests-to-a-plugin">what the plugin receives and may call</a>).
+From then on each request you approve, movie, series or music, is handed to it; a
 request pending, rejected or postponed never is. A request approved before
 you chose the plugin is not sent by itself: <strong>Send to the plugin</strong>, on that
 request, hands it over.</p>
@@ -3610,6 +3670,16 @@ next scan</strong> or <strong>Failed</strong>, with the plugin's message, shown 
 The request becomes <strong>Available</strong> only when a library scan finds the title,
 whatever the plugin reported. On the demo instance the <strong>Plugin</strong> tab is
 locked.</p>
+<p><strong>Music.</strong> An album is recognized by the MusicBrainz release group its files
+are tagged with, as Picard or beets write it, never by its title, and never
+by another MusicBrainz id of the same tags. Once one edition of it is
+complete in a music library, every track of every disc as its tags count
+them, the search marks it <strong>Already available</strong>, a request for it is refused, and an
+open request for it becomes <strong>Available</strong>. While only part of it is there, a
+download still running for instance, the request stays open. Files without
+these tags, or whose tags do not give the number of tracks, never match. The
+files scanned before this support are read once more at the next scan, tags
+only.</p>
 <h2 id="the-home-page">The home page<a class="headerlink" href="#the-home-page" title="Permanent link">¶</a></h2>
 <p>The home page is a stack of rows. A row with nothing to show is hidden.</p>
 <table>

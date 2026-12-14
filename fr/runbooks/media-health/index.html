@@ -2541,6 +2541,8 @@
       
         
       
+        
+      
     
     
     
@@ -2657,6 +2659,34 @@
     
   
     Référence de l'API des plugins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/native-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interface native
   
 
     
@@ -2803,6 +2833,8 @@
       
         
       
+        
+      
     
     
     
@@ -2816,7 +2848,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_9">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2838,14 +2870,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_6_9" id="__nav_6_9_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2872,6 +2904,34 @@
     
   
     Écrire un client de lecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/native-ui-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Afficher les interfaces des plugins
   
 
     
@@ -3465,9 +3525,6 @@ fichier se lit correctement, il n'y a rien à faire.</p>
 <li><strong>Recherche imprécise</strong> : l'index reconstruit a encore un trou, le plus souvent
   le générique de fin. Un déplacement dans ce trou aboutit à sa limite ; partout
   ailleurs, la recherche est exacte.</li>
-<li><strong>Audio à +N s</strong> : une piste audio commence après l'image. C'est ainsi qu'un
-  doublage est calé sur un montage, et tous les lecteurs le respectent. Evey ne le
-  réécrit jamais.</li>
 <li><strong>Pistes audio décalées de N s</strong> : les pistes audio du fichier ne concordent
   pas entre elles, donc l'une d'elles est mal placée. Aucune mesure ne peut dire
   laquelle.</li>
@@ -3483,6 +3540,11 @@ fichier se lit correctement, il n'y a rien à faire.</p>
 <li><strong>Illisible</strong> : l'analyse n'a pas pu lire le fichier (absent, illisible, ou un
   conteneur refusé par l'analyseur). Vérifiez le montage ou la source.</li>
 </ul>
+<p>Une ligne peut aussi indiquer <strong>Audio à +N s</strong> : une piste audio commence
+après l'image. C'est ainsi qu'un doublage est calé sur un montage, tous les
+lecteurs le respectent, la lecture d'Evey comprise. À lui seul, c'est un fait
+sur le fichier, pas un constat : le fichier reste <strong>Sain</strong>, et Evey ne le
+réécrit jamais.</p>
 <h2 id="checking-the-sync-by-eye">Vérifier la synchro à l'œil<a class="headerlink" href="#checking-the-sync-by-eye" title="Permanent link">¶</a></h2>
 <p>Pour les trois remarques sur l'audio, <strong>Vérifier la synchro</strong>, sur la ligne du
 fichier, fabrique un court extrait sur le serveur : choisissez un moment, une

@@ -2485,6 +2485,8 @@
       
         
       
+        
+      
     
     
     
@@ -2601,6 +2603,34 @@
     
   
     प्लगइन API रेफ़रेंस
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/native-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    नेटिव इंटरफ़ेस
   
 
     
@@ -2747,6 +2777,8 @@
       
         
       
+        
+      
     
     
     
@@ -2760,7 +2792,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_9">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2782,14 +2814,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_6_9" id="__nav_6_9_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2816,6 +2848,34 @@
     
   
     प्लेबैक क्लाइंट लिखना
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/native-ui-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    प्लगइन इंटरफ़ेस दिखाना
   
 
     
@@ -3382,9 +3442,14 @@
 <p>जो देर से जुड़ता है, वह वहाँ से शुरू करता है जहाँ रूम अभी है, वहाँ से नहीं जहाँ
 आखिरी कमांड भेजते समय था।</p>
 <p>अगर होस्ट चला जाता है, तो जो सदस्य सबसे लंबे समय से रूम में है, वह होस्ट बन
-जाता है। जब आखिरी सदस्य चला जाता है, तो रूम बंद हो जाता है, और उसके कोड से
-मेहमानों को जो एक्सेस मिला था, वह वापस ले लिया जाता है। जिस रूम में कभी कोई नहीं
-आया, वह एक घंटे बाद हटा दिया जाता है।</p>
+जाता है। जब आखिरी सदस्य <strong>छोड़ें</strong> से चला जाता है, तो रूम बंद हो जाता है, और उसके
+कोड से मेहमानों को जो एक्सेस मिला था, वह वापस ले लिया जाता है। अगर इसके बजाय सबका
+कनेक्शन टूट जाता है (ऐप बैकग्राउंड में चला गया, नेटवर्क चला गया, टैब बंद हो गया), तो
+रूम 15 मिनट इंतज़ार करता है और उसका कोड मान्य रहता है: जो लौटता है उसे रूम वैसा ही
+मिलता है, और लौटने वाला होस्ट होस्ट ही रहता है। अगर सिर्फ़ दूसरे सदस्य लौटते हैं, तो
+उनमें से जो सबसे लंबे समय से रूम में है, वह होस्ट बन जाता है। तब तक कोई न लौटे तो
+रूम बंद हो जाता है; बीच में सर्वर रीस्टार्ट हो जाए तो यह इंतज़ार एक घंटे तक बढ़ जाता है।
+जिस रूम में कभी कोई नहीं आया, वह एक घंटे बाद हटा दिया जाता है।</p>
 <h2 id="guests-without-an-account">बिना खाते वाले मेहमान<a class="headerlink" href="#guests-without-an-account" title="Permanent link">¶</a></h2>
 <p>जो मेहमान साइन-इन पेज पर कोड डालता है, वह सिर्फ़ वही एक टाइटल देखता है, और
 कुछ नहीं:</p>

@@ -2391,6 +2391,8 @@
       
         
       
+        
+      
     
     
     
@@ -2510,6 +2512,34 @@
     
   
     Referencia de la API de plugins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/native-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interfaz nativa
   
 
     
@@ -2836,6 +2866,8 @@
       
         
       
+        
+      
     
     
     
@@ -2852,7 +2884,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_9">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2874,14 +2906,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="">
+              <label class="md-nav__link " for="__nav_6_9" id="__nav_6_9_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2908,6 +2940,34 @@
     
   
     Escribir un cliente de reproducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/native-ui-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mostrar las interfaces de los plugins
   
 
     
@@ -3540,6 +3600,11 @@ no se envía.</p>
 <td>id de IMDb, de los ids externos de TMDB</td>
 </tr>
 <tr>
+<td><code>musicbrainz_id</code></td>
+<td>los eventos de solicitud de música</td>
+<td>id de MusicBrainz del álbum solicitado (su release group)</td>
+</tr>
+<tr>
 <td><code>title</code>, <code>year</code>, <code>media_type</code></td>
 <td>los eventos de solicitud</td>
 <td>tal como se solicitó (<code>movie</code>, <code>tv</code>, <code>music</code>)</td>
@@ -3657,12 +3722,18 @@ La cola admite como mucho 10.000 envíos; un evento por encima de eso se
 descarta, y el descarte queda escrito en el historial. Un envío que sigue
 esperando un día después de su evento (el servidor estaba apagado) se descarta
 de la misma forma.</p>
+<p>Un envío se conserva desde el momento en que está en la cola. Entre el evento y
+la cola solo existe en memoria: una parada normal sigue poniendo en cola los
+eventos que retiene, un servidor matado o cortado en ese instante los pierde, y
+también se pierde un evento que llega cuando el servidor está demasiado ocupado
+para atenderlo. De esos no queda nada escrito en el historial.</p>
 <h2 id="follow-up-of-a-media-request">Seguimiento de una solicitud de medio<a class="headerlink" href="#follow-up-of-a-media-request" title="Permanent link">¶</a></h2>
 <p>Cuando una automatización <code>media.request.approved</code> envía una petición, la
 página de la solicitud muestra a qué automatización fue y el código de estado.
 En cada análisis, una solicitud abierta cuyo id de TMDB coincide con una
-película o serie nueva de la biblioteca pasa a <strong>Disponible</strong> (evento
-<code>media.request.available</code>).</p>
+película o serie nueva de la biblioteca, o cuyo álbum está completo en una
+biblioteca de música (<a href="../users/#requests">cómo se reconoce un álbum</a>), pasa a
+<strong>Disponible</strong> (evento <code>media.request.available</code>).</p>
 <h2 id="requests-made-from-a-plugin-page">Solicitudes hechas desde la página de un plugin<a class="headerlink" href="#requests-made-from-a-plugin-page" title="Permanent link">¶</a></h2>
 <p>Un plugin con el permiso <code>media.request</code> puede ofrecer, en su página de
 administración, solicitar las películas que les faltan a tus sagas. Evey te

@@ -13,7 +13,7 @@
         <link rel="prev" href="../dev-setup/">
       
       
-        <link rel="next" href="../security-model/">
+        <link rel="next" href="../native-ui/">
       
       
         
@@ -2391,6 +2391,8 @@
       
         
       
+        
+      
     
     
     
@@ -2969,6 +2971,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../native-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    原生界面
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../security-model/" class="md-nav__link">
         
   
@@ -3095,6 +3125,8 @@
       
         
       
+        
+      
     
     
     
@@ -3111,7 +3143,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_9">
         
           
           <div class="md-nav__link md-nav__container">
@@ -3133,14 +3165,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="">
+              <label class="md-nav__link " for="__nav_6_9" id="__nav_6_9_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3167,6 +3199,34 @@
     
   
     编写播放客户端
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/native-ui-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    渲染插件界面
   
 
     
@@ -4084,6 +4144,10 @@
 <td><code>slot</code> 必须在<a href="#slots">插槽列表</a>里；<code>src</code> 必须位于 <code>web_root</code> 之下。</td>
 </tr>
 <tr>
+<td><code>sdui[]</code></td>
+<td>只有 <code>slot</code>：插件用<a href="../native-ui/">原生界面</a>而不是框架来填充的插槽。只能是 <code>home.section</code>, <code>home.hero</code>, <code>library.sidebar</code>, <code>media.detail.sidebar</code>, <code>sidebar.bottom</code> 之一；每个插槽只列一次，并且不能同时出现在 <code>frontend</code> 下。需要 <code>entrypoint</code>：主题不能声明。</td>
+</tr>
+<tr>
 <td><code>config_schema</code></td>
 <td>字段名到 <code>{type, label, description, required, default, min, max, options}</code> 的映射；<code>label</code> 不会显示，面板用键名作为字段标签。类型：<code>string</code>、<code>text</code>、<code>password</code>、<code>boolean</code>、<code>integer</code>、<code>number</code>、<code>select</code>（配合 <code>options: [{value, label}]</code>）。</td>
 </tr>
@@ -4310,7 +4374,7 @@
 <p>管理员选择您的文本替换 <code>title</code>、<code>overview</code> 和 <code>tagline</code> 中的哪些字段，并可以一次性就整个媒体库向您查询（<a href="../#metadata-plugins">元数据插件</a>）。季和单集不会发送。</p>
 <h3 id="media-requests">媒体请求<a class="headerlink" href="#media-requests" title="Permanent link">¶</a></h3>
 <p>管理员指定一个具有 <code>request.fulfiller</code> 能力的插件（<strong>管理 → 媒体请求</strong>，<strong>插件</strong>标签页）。
-每当一条电影或电视剧请求被批准，服务器就向该插件发送一个 <code>event_type</code> 为 <code>request.fulfill</code> 的 <code>OnEvent</code>，最多等待 30 秒。
+每当一条电影、电视剧或音乐请求被批准，服务器就向该插件发送一个 <code>event_type</code> 为 <code>request.fulfill</code> 的 <code>OnEvent</code>，最多等待 30 秒。
 插件只会因已批准的请求被调用，并且只在它仍是被指定的插件时：这两点都会在调用前一刻再次检查。
 它永远不会收到待处理、已拒绝或已推迟的请求，也不会收到其他用户的请求或管理员的备注。
 <code>payload_json</code> 只包含以下字段：</p>
@@ -4328,11 +4392,11 @@
 </tr>
 <tr>
 <td><code>media_type</code></td>
-<td><code>movie</code> 或 <code>series</code>。</td>
+<td><code>movie</code>、<code>series</code> 或 <code>music</code>。</td>
 </tr>
 <tr>
 <td><code>provider_ids</code></td>
-<td><code>tmdb</code>、<code>tvdb</code> 和 <code>imdb</code> 中已知的 id。</td>
+<td><code>tmdb</code>、<code>tvdb</code> 和 <code>imdb</code> 中已知的 id；音乐则为 <code>musicbrainz</code>，即专辑的 MusicBrainz id（其 release group）。</td>
 </tr>
 <tr>
 <td><code>title</code></td>
@@ -5032,13 +5096,13 @@ examples: examples/plugins/* ; Makefile - plugin-zips
         
         
           
-          <a href="../security-model/" class="md-footer__link md-footer__link--next" aria-label="下一页: 权限与插槽">
+          <a href="../native-ui/" class="md-footer__link md-footer__link--next" aria-label="下一页: 原生界面">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 下一页
               </span>
               <div class="md-ellipsis">
-                权限与插槽
+                原生界面
               </div>
             </div>
             <div class="md-footer__button md-icon">

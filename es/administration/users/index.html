@@ -2543,6 +2543,8 @@
       
         
       
+        
+      
     
     
     
@@ -2659,6 +2661,34 @@
     
   
     Referencia de la API de plugins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/native-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interfaz nativa
   
 
     
@@ -2805,6 +2835,8 @@
       
         
       
+        
+      
     
     
     
@@ -2818,7 +2850,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_9">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2840,14 +2872,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_6_9" id="__nav_6_9_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2874,6 +2906,34 @@
     
   
     Escribir un cliente de reproducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/native-ui-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mostrar las interfaces de los plugins
   
 
     
@@ -3603,10 +3663,10 @@ por usuario</strong> para los casos especiales.</p>
 <strong>Plugin</strong> nombra el plugin que toma las solicitudes aprobadas, en <strong>Plugin
 que gestiona las solicitudes aprobadas</strong> (<strong>Ninguno</strong> por defecto). Solo
 lista los plugins instalados que pueden hacerlo, los que tienen la capacidad
-<code>request.fulfiller</code>, como un plugin para Radarr o Sonarr
+<code>request.fulfiller</code>, como un plugin para Radarr, Sonarr o Lidarr
 (<a href="../../plugins/#hand-approved-requests-to-a-plugin">lo que el plugin recibe y puede llamar</a>).
-Desde entonces, cada solicitud de película o de serie que apruebas se le
-entrega; una pendiente, rechazada o pospuesta nunca. Una solicitud aprobada
+Desde entonces, cada solicitud de película, de serie o de música que
+apruebas se le entrega; una pendiente, rechazada o pospuesta nunca. Una solicitud aprobada
 antes de tu elección no se envía sola: <strong>Enviar al plugin</strong>, en esa
 solicitud, se la entrega.</p>
 <p>Cada solicitud entregada muestra, en la cola, la respuesta del plugin
@@ -3625,6 +3685,17 @@ escaneo</strong> o <strong>Error</strong>, con el mensaje del plugin como texto 
 solicitud solo pasa a <strong>Disponible</strong> cuando un escaneo de la biblioteca
 encuentra el título, diga lo que diga el plugin. En la instancia de
 demostración, la pestaña <strong>Plugin</strong> está bloqueada.</p>
+<p><strong>Música.</strong> Un álbum se reconoce por el release group de MusicBrainz con el
+que están etiquetados sus archivos, tal como lo escriben Picard o beets,
+nunca por su título, y nunca por otro id de MusicBrainz de las mismas
+etiquetas. En cuanto una edición suya está completa en una biblioteca de
+música, cada pista de cada disco según las cuentan sus etiquetas, la búsqueda
+lo marca <strong>Ya disponible</strong>, una solicitud para él se rechaza y una
+solicitud abierta para él pasa a <strong>Disponible</strong>. Mientras solo haya una
+parte, por ejemplo con una descarga aún en curso, la solicitud sigue abierta.
+Los archivos sin estas etiquetas, o cuyas etiquetas no dan el número de
+pistas, nunca coinciden. Los archivos analizados antes de este soporte se
+leen una vez más en el siguiente análisis, solo sus etiquetas.</p>
 <h2 id="the-home-page">La página de inicio<a class="headerlink" href="#the-home-page" title="Permanent link">¶</a></h2>
 <p>La página de inicio está formada por filas. Una fila que no tiene nada que
 mostrar se oculta.</p>

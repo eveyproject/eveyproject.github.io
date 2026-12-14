@@ -2391,6 +2391,8 @@
       
         
       
+        
+      
     
     
     
@@ -2715,6 +2717,34 @@
   
   
     <li class="md-nav__item">
+      <a href="native-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interface native
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="security-model/" class="md-nav__link">
         
   
@@ -2841,6 +2871,8 @@
       
         
       
+        
+      
     
     
     
@@ -2857,7 +2889,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_9">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2879,14 +2911,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="">
+              <label class="md-nav__link " for="__nav_6_9" id="__nav_6_9_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2913,6 +2945,34 @@
     
   
     Écrire un client de lecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/native-ui-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Afficher les interfaces des plugins
   
 
     
@@ -3900,15 +3960,15 @@ modification et révocation est inscrit dans le journal d'audit, sans la clé.</
 <h2 id="hand-approved-requests-to-a-plugin">Confier les demandes validées à un plugin<a class="headerlink" href="#hand-approved-requests-to-a-plugin" title="Permanent link">¶</a></h2>
 <p>Un plugin doté de la capacité <code>request.fulfiller</code> peut prendre les demandes
 de médias que vous validez et les transmettre à un outil de votre réseau,
-comme Radarr pour les films ou Sonarr pour les séries. Vous le choisissez,
+comme Radarr pour les films, Sonarr pour les séries ou Lidarr pour la musique. Vous le choisissez,
 et vous suivez chaque demande qu'il prend, dans <strong>Administration → Demandes
 de média</strong> (<a href="../administration/users/#requests">Demandes</a>). Un seul plugin
 les prend à la fois.</p>
-<p>Le plugin reçoit chaque demande de film ou de série que vous validez, et
+<p>Le plugin reçoit chaque demande de film, de série ou de musique que vous validez, et
 seulement celles-là : une demande en attente, refusée ou reportée ne
 l'atteint jamais, et un plugin installé mais non choisi ne reçoit rien. Il
 reçoit le titre de la demande, son année, son type, ses identifiants (TMDB,
-TVDB, IMDb), ses saisons, et une référence opaque au demandeur, la même pour toutes les
+TVDB, IMDb, ou MusicBrainz pour la musique), ses saisons, et une référence opaque au demandeur, la même pour toutes les
 demandes d'une même personne à ce plugin et différente pour tout autre
 plugin ; ni son nom ni rien d'autre de vos utilisateurs, de leurs autres demandes ni de vos notes. Il atteint
 l'outil par le serveur que vous lui accordez dans <strong>Serveurs de votre

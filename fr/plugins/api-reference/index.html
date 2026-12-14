@@ -13,7 +13,7 @@
         <link rel="prev" href="../dev-setup/">
       
       
-        <link rel="next" href="../security-model/">
+        <link rel="next" href="../native-ui/">
       
       
         
@@ -2391,6 +2391,8 @@
       
         
       
+        
+      
     
     
     
@@ -2969,6 +2971,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../native-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interface native
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../security-model/" class="md-nav__link">
         
   
@@ -3095,6 +3125,8 @@
       
         
       
+        
+      
     
     
     
@@ -3111,7 +3143,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_9">
         
           
           <div class="md-nav__link md-nav__container">
@@ -3133,14 +3165,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="">
+              <label class="md-nav__link " for="__nav_6_9" id="__nav_6_9_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3167,6 +3199,34 @@
     
   
     Écrire un client de lecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/native-ui-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Afficher les interfaces des plugins
   
 
     
@@ -4088,6 +4148,10 @@ plus.</p>
 <td><code>slot</code> doit figurer dans la <a href="#slots">liste des emplacements</a> ; <code>src</code> doit être sous <code>web_root</code>.</td>
 </tr>
 <tr>
+<td><code>sdui[]</code></td>
+<td><code>slot</code> seulement : un emplacement que le plugin remplit avec une <a href="../native-ui/">interface native</a> au lieu d'un cadre. L'un de <code>home.section</code>, <code>home.hero</code>, <code>library.sidebar</code>, <code>media.detail.sidebar</code>, <code>sidebar.bottom</code> ; listé une seule fois, et pas aussi sous <code>frontend</code>. Demande un <code>entrypoint</code> : un thème ne peut pas en déclarer.</td>
+</tr>
+<tr>
 <td><code>config_schema</code></td>
 <td>Une table nom de champ vers <code>{type, label, description, required, default, min, max, options}</code> ; <code>label</code> n'est pas affiché, le panneau nomme les champs par leur clé. Types : <code>string</code>, <code>text</code>, <code>password</code>, <code>boolean</code>, <code>integer</code>, <code>number</code>, <code>select</code> (avec <code>options: [{value, label}]</code>).</td>
 </tr>
@@ -4370,7 +4434,7 @@ texte remplace, et peut vous interroger sur toute la bibliothèque d'un coup
 <h3 id="media-requests">Demandes de médias<a class="headerlink" href="#media-requests" title="Permanent link">¶</a></h3>
 <p>L'administrateur désigne un plugin doté de la capacité <code>request.fulfiller</code>
 (<strong>Administration → Demandes de média</strong>, onglet <strong>Plugin</strong>). À chaque
-validation d'une demande de film ou de série, le serveur envoie à ce plugin
+validation d'une demande de film, de série ou de musique, le serveur envoie à ce plugin
 un <code>OnEvent</code> dont l'<code>event_type</code> est <code>request.fulfill</code>, et attend jusqu'à
 30 secondes. Le plugin n'est appelé que pour une demande validée, et
 seulement tant qu'il est le plugin désigné : les deux sont vérifiés à
@@ -4391,11 +4455,11 @@ l'administrateur. <code>payload_json</code> contient ces champs et aucun autre :
 </tr>
 <tr>
 <td><code>media_type</code></td>
-<td><code>movie</code> ou <code>series</code>.</td>
+<td><code>movie</code>, <code>series</code> ou <code>music</code>.</td>
 </tr>
 <tr>
 <td><code>provider_ids</code></td>
-<td>Les identifiants connus parmi <code>tmdb</code>, <code>tvdb</code> et <code>imdb</code>.</td>
+<td>Les identifiants connus parmi <code>tmdb</code>, <code>tvdb</code> et <code>imdb</code> ; pour la musique, <code>musicbrainz</code>, l'identifiant MusicBrainz de l'album (son release group).</td>
 </tr>
 <tr>
 <td><code>title</code></td>
@@ -5417,13 +5481,13 @@ examples: examples/plugins/* ; Makefile - plugin-zips
         
         
           
-          <a href="../security-model/" class="md-footer__link md-footer__link--next" aria-label="Suivant: Permissions et slots">
+          <a href="../native-ui/" class="md-footer__link md-footer__link--next" aria-label="Suivant: Interface native">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Suivant
               </span>
               <div class="md-ellipsis">
-                Permissions et slots
+                Interface native
               </div>
             </div>
             <div class="md-footer__button md-icon">

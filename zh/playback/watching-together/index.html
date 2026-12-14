@@ -2485,6 +2485,8 @@
       
         
       
+        
+      
     
     
     
@@ -2601,6 +2603,34 @@
     
   
     插件 API 参考
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/native-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    原生界面
   
 
     
@@ -2747,6 +2777,8 @@
       
         
       
+        
+      
     
     
     
@@ -2760,7 +2792,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_9">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2782,14 +2814,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_6_9" id="__nav_6_9_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2816,6 +2848,34 @@
     
   
     编写播放客户端
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/native-ui-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    渲染插件界面
   
 
     
@@ -3364,7 +3424,7 @@
 </table>
 <p>在网页播放器里，房主的控制由专门的按钮代替。<strong>同步所有人</strong>会把整个房间带到您的进度，并继续播放；任何成员都能用，不只是房主。<strong>追上进度</strong>会把您带回房间当前的进度，不会影响其他人；它出现在访客页面上（用代码加入、没有账户的人），登录后的播放器里没有这个按钮。</p>
 <p>中途加入的人，会从房间当前的进度开始看，而不是从最后一条指令发出时的位置开始。</p>
-<p>如果房主离开，在房间里停留时间最长的成员会成为新房主。最后一个成员离开时，房间就会关闭，通过这个代码获得的访客权限也会被撤销。如果一个房间从来没有人进入过，一小时后会被删除。</p>
+<p>如果房主离开，在房间里停留时间最长的成员会成为新房主。最后一个成员通过<strong>离开</strong>退出时，房间就会关闭，通过这个代码获得的访客权限也会被撤销。如果是所有人的连接都断开了（应用切到后台、网络断开、标签页关闭），房间会等待 15 分钟，代码在此期间仍然有效：回来的人会看到房间保持原样，回来的房主仍然是房主。如果只有其他成员回来，其中在房间里停留时间最长的成员会成为新房主。到时仍无人回来，房间就会关闭；如果期间服务器重启，这段等待会延长到一小时。如果一个房间从来没有人进入过，一小时后会被删除。</p>
 <h2 id="guests-without-an-account">没有账户的访客<a class="headerlink" href="#guests-without-an-account" title="Permanent link">¶</a></h2>
 <p>在登录页上输入代码的访客，只能观看这一部影片，不能观看其他内容：</p>
 <ul>

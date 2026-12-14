@@ -2391,6 +2391,8 @@
       
         
       
+        
+      
     
     
     
@@ -2715,6 +2717,34 @@
   
   
     <li class="md-nav__item">
+      <a href="native-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Native interface
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="security-model/" class="md-nav__link">
         
   
@@ -2841,6 +2871,8 @@
       
         
       
+        
+      
     
     
     
@@ -2857,7 +2889,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_9">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2879,14 +2911,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="">
+              <label class="md-nav__link " for="__nav_6_9" id="__nav_6_9_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2913,6 +2945,34 @@
     
   
     Writing a playback client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/native-ui-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rendering plugin interfaces
   
 
     
@@ -3880,14 +3940,14 @@ the audit log, without the key.</p>
 <h2 id="hand-approved-requests-to-a-plugin">Hand approved requests to a plugin<a class="headerlink" href="#hand-approved-requests-to-a-plugin" title="Permanent link">¶</a></h2>
 <p>A plugin with the <code>request.fulfiller</code> capability can take the media requests
 you approve and pass them on to a tool of your network, such as Radarr for
-movies or Sonarr for series. You choose it, and follow each request it
+movies, Sonarr for series or Lidarr for music. You choose it, and follow each request it
 takes, in <strong>Admin → Media Requests</strong>
 (<a href="../administration/users/#requests">Requests</a>). Only one plugin takes them
 at a time.</p>
-<p>The plugin is handed each movie or series request you approve, and only
-those: a request still pending, rejected or postponed never reaches it, and
+<p>The plugin is handed each request you approve, for a movie, a series or
+music, and only those: a request still pending, rejected or postponed never reaches it, and
 a plugin installed but not chosen receives nothing. It receives the
-request's title, year, type, ids (TMDB, TVDB, IMDb) and seasons, and an
+request's title, year, type, ids (TMDB, TVDB, IMDb, or MusicBrainz for music) and seasons, and an
 opaque reference to the requester, the same for all of one person's
 requests to this plugin and different for any other plugin; not their name,
 nothing else of your users, of their other requests or of your notes. It reaches the tool through the server you grant it in

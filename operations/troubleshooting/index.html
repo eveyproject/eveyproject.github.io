@@ -2563,6 +2563,8 @@
       
         
       
+        
+      
     
     
     
@@ -2679,6 +2681,34 @@
     
   
     Plugin API reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/native-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Native interface
   
 
     
@@ -2825,6 +2855,8 @@
       
         
       
+        
+      
     
     
     
@@ -2838,7 +2870,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_9">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2860,14 +2892,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_8" id="__nav_6_8_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_6_9" id="__nav_6_9_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2894,6 +2926,34 @@
     
   
     Writing a playback client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/native-ui-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rendering plugin interfaces
   
 
     
@@ -3642,13 +3702,14 @@ A title that is converted when you expected it to play as it is: see
 <li>No sound in a browser only, with a Dolby Digital (AC-3/E-AC-3) track: a
   reverse proxy that sets its own Content-Security-Policy may block the
   decoder the web player uses. See <a href="../../playback/audio/#dolby-digital-in-a-browser">Audio</a>.</li>
-<li>Sound out of sync on one title: <strong>Admin → Media Health</strong> detects audio that
-  starts after the picture and tracks that disagree with each other.</li>
+<li>Sound out of sync on one title: <strong>Admin → Media Health</strong> detects audio
+  tracks that disagree with each other and sound away from the picture.
+  <strong>Audio sync</strong> in the player shifts it for the current title.</li>
 <li>Subtitles do not appear: <a href="../../playback/subtitles/">Subtitles</a> says which
   formats the players draw and which ones the server has to burn into the
   picture.</li>
-<li><strong>Subtitles are being prepared…</strong> stays for minutes: the file has no index
-  for that track and the server reads it through, once. See
+<li>Subtitles take minutes to appear after <strong>Subtitles are being prepared…</strong>:
+  the file has no index for that track and the server reads it through, once. See
   <a href="../../playback/subtitles/#the-first-time-a-subtitle-is-shown">The first time a subtitle is shown</a>.</li>
 <li>Transcoded titles refuse to start or stall while titles already played
   keep working, or administrators receive <strong>Subtitle cache full</strong>: the disk
