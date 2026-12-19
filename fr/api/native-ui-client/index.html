@@ -10,7 +10,7 @@
         <link rel="canonical" href="https://eveyproject.org/fr/api/native-ui-client/">
       
       
-        <link rel="prev" href="../playback-client/">
+        <link rel="prev" href="../web-push/">
       
       
         <link rel="next" href="../public/">
@@ -2690,6 +2690,8 @@
       
         
       
+        
+      
     
     
     
@@ -2762,6 +2764,34 @@
     
   
     Écrire un client de lecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../web-push/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web Push
   
 
     
@@ -3813,7 +3843,7 @@ servis, ce sont :</p>
 </tr>
 <tr>
 <td><code>text</code></td>
-<td><code>value</code> : texte. <code>tone</code>. <code>size</code> : <code>sm</code>, <code>md</code>, <code>lg</code> ou <code>xl</code>.</td>
+<td><code>value</code> : texte. <code>tone</code>. <code>size</code> : <code>sm</code>, <code>md</code>, <code>lg</code> ou <code>xl</code>. <code>weight</code> : <code>regular</code> ou <code>bold</code>.</td>
 </tr>
 <tr>
 <td><code>kv</code></td>
@@ -3844,8 +3874,12 @@ servis, ce sont :</p>
 <td><code>src</code> : le chemin d'une image, un MP4. <code>poster</code> : le chemin d'une image, ou vide. <code>alt</code> : texte. <code>rev</code>.</td>
 </tr>
 <tr>
+<td><code>overlay</code></td>
+<td><code>src</code> : le chemin d'une image, un MP4. <code>blend</code> : <code>screen</code>. <code>rev</code>.</td>
+</tr>
+<tr>
 <td><code>layers</code></td>
-<td><code>ratio</code> : <code>16:9</code>, <code>21:9</code>, <code>32:9</code>, <code>4:3</code>, <code>3:1</code> ou <code>1:1</code>. <code>layers</code> : liste de <code>{anchor, child}</code>, <code>child</code> étant un seul nœud.</td>
+<td><code>ratio</code> : <code>16:9</code>, <code>21:9</code>, <code>32:9</code>, <code>4:3</code>, <code>3:1</code> ou <code>1:1</code>. <code>layers</code> : liste de <code>{anchor, child}</code>, <code>child</code> étant un seul nœud. Les calques qui partagent une ancre se placent l'un sous l'autre, dans leur ordre.</td>
 </tr>
 <tr>
 <td><code>input</code></td>
@@ -3959,6 +3993,7 @@ servis, ce sont :</p>
   fond depuis l'ouverture de son écran de lecture jusqu'à sa fermeture ;</li>
 <li>un client qui ne joue aucune vidéo dessine <code>poster</code> comme une image,
   ou rien.</li>
+<li>un <strong><code>overlay</code></strong> est une seconde boucle dessinée par-dessus les calques qui le précèdent, en mélange <code>screen</code> (le noir disparaît, la lumière s'ajoute), découpée au cadre et sans rien mélanger hors de lui. Lisez-le et libérez-le comme la <code>video</code>, sans affiche ; hors d'une zone <code>layers</code>, ou dans un client qui ne sait pas mélanger, ne dessinez rien. Un document en porte au plus un.</li>
 </ul>
 </li>
 <li><strong><code>input</code>.</strong> Un champ de texte d'une seule ligne, avec son <code>label</code>, son
@@ -4027,7 +4062,7 @@ quand même : un client peut être plus ancien que le serveur auquel il parle.</
 <p>Un serveur ne sert jamais que la version demandée dans <code>version</code>. Un serveur
 plus récent qui parle plusieurs versions continue de répondre <code>version=1</code> à
 un client qui la demande.</p>
-<p>La version 1 a déjà grandi ainsi une fois : <code>image</code>, <code>video</code>, <code>layers</code>,
+<p>La version 1 a déjà grandi ainsi une fois : <code>image</code>, <code>video</code>, <code>overlay</code>, <code>layers</code>,
 <code>input</code>, <code>options</code> et le <code>size</code> d'un texte ont été ajoutés après sa première
 publication. Un client écrit pour les sept premiers types de nœuds dessine
 leur <code>fallback</code>, ou les saute, et reste correct.</p>
@@ -4126,7 +4161,7 @@ rate limit: cmd/evey/http.go - pluginSduiRL
       <nav class="md-footer__inner md-grid" aria-label="Pied de page">
         
           
-          <a href="../playback-client/" class="md-footer__link md-footer__link--prev" aria-label="Précédent: Écrire un client de lecture">
+          <a href="../web-push/" class="md-footer__link md-footer__link--prev" aria-label="Précédent: Web Push">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
@@ -4136,7 +4171,7 @@ rate limit: cmd/evey/http.go - pluginSduiRL
                 Précédent
               </span>
               <div class="md-ellipsis">
-                Écrire un client de lecture
+                Web Push
               </div>
             </div>
           </a>

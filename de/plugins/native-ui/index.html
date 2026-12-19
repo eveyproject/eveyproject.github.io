@@ -2764,6 +2764,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#overlay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        overlay
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#layers" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3000,6 +3011,8 @@
       
         
       
+        
+      
     
     
     
@@ -3072,6 +3085,34 @@
     
   
     Einen Wiedergabe-Client schreiben
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/web-push/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web Push
   
 
     
@@ -3682,6 +3723,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#overlay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        overlay
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#layers" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3854,7 +3906,7 @@ Knoten des Schemas:</p>
   Panel (<code>button</code> und seine drei Aktionen, die Identität des Zuschauers, ein
   Fallback);</li>
 <li><a href="https://github.com/eveyproject/evey/blob/master/examples/plugins/sdui-weather/README.md"><code>sdui-weather</code></a>: Bilder und
-  Eingabe (<code>layers</code>, <code>video</code>, <code>image</code>, <code>input</code>, <code>options</code>), auf dem
+  Eingabe (<code>layers</code>, <code>video</code>, <code>overlay</code>, <code>image</code>, <code>input</code>, <code>options</code>), auf dem
   Startbildschirm, in den Einstellungen jedes Profils und in der
   Administration.</li>
 </ul>
@@ -4136,7 +4188,8 @@ gekürzt. Was validiert wird:</p>
 <div class="language-json highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"text"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Nothing here yet."</span><span class="p">,</span><span class="w"> </span><span class="nt">"tone"</span><span class="p">:</span><span class="w"> </span><span class="s2">"muted"</span><span class="p">,</span><span class="w"> </span><span class="nt">"size"</span><span class="p">:</span><span class="w"> </span><span class="s2">"md"</span><span class="w"> </span><span class="p">}</span>
 </span></code></pre></div>
 <p><code>size</code> ist <code>sm</code>, <code>md</code> (der Standard), <code>lg</code> oder <code>xl</code>: Stufen der eigenen
-Schriftskala der App, kein Maß.</p>
+Schriftskala der App, kein Maß. <code>weight</code> ist <code>regular</code> (der Standard)
+oder <code>bold</code>.</p>
 <h3 id="kv">kv<a class="headerlink" href="#kv" title="Permanent link">¶</a></h3>
 <p>Beschriftete Werte, einer pro Zeile.</p>
 <div class="language-json highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"kv"</span><span class="p">,</span><span class="w"> </span><span class="nt">"pairs"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"k"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Films"</span><span class="p">,</span><span class="w"> </span><span class="nt">"v"</span><span class="p">:</span><span class="w"> </span><span class="s2">"120"</span><span class="p">,</span><span class="w"> </span><span class="nt">"tone"</span><span class="p">:</span><span class="w"> </span><span class="s2">"accent"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
@@ -4281,18 +4334,45 @@ Fokus. Ein Dokument trägt <strong>ein</strong> Video; ein zweites wird durch se
 <code>fallback</code> ersetzt. Nennen Sie das Video des Zustands, in dem das Dokument
 ist (den Himmel dieser Stunde), nicht eines pro Zustand: Ein Client lädt
 herunter, was das Dokument nennt, und sonst nichts.</p>
+<h3 id="overlay">overlay<a class="headerlink" href="#overlay" title="Permanent link">¶</a></h3>
+<p>Ein kurzes, stummes Video in Schleife, im Modus <code>screen</code> über die Ebenen davor gezeichnet: sein Schwarz verschwindet, sein Licht kommt zum Bild hinzu. Regen oder Schnee, allein auf Schwarz aufgenommen, über einen Himmel gelegt.</p>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"overlay"</span><span class="p">,</span><span class="w"> </span><span class="nt">"src"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fx/rain.mp4"</span><span class="p">,</span><span class="w"> </span><span class="nt">"blend"</span><span class="p">:</span><span class="w"> </span><span class="s2">"screen"</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wert</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src</code></td>
+<td>Eine MP4-Datei unter dem <code>web_root</code> des Plugins, in H.264 kodiert, hell auf Schwarz.</td>
+</tr>
+<tr>
+<td><code>blend</code></td>
+<td><code>screen</code>, die einzige Mischung; jeder andere Wert gilt als <code>screen</code>.</td>
+</tr>
+<tr>
+<td><code>rev</code></td>
+<td>Wie bei einem Bild.</td>
+</tr>
+</tbody>
+</table>
+<p>Es wird nur als Ebene eines <code>layers</code>-Rahmens gezeichnet, über dem, was davor kommt, und läuft wie ein <code>video</code>: stumm, in Schleife, ohne Vorschaubild. Ein Dokument trägt <strong>ein</strong> Overlay; ein zweites wird durch seinen <code>fallback</code> ersetzt. Ein Client, der es nicht kennt, überspringt es: das Bild darunter erscheint, wie es ist. Vom Himmel getrennt dienen dieselben drei Schleifen aus Regen und Schnee jedem Himmel eines Plugins, statt dass jeder Himmel seine eigene trägt.</p>
 <h3 id="layers">layers<a class="headerlink" href="#layers" title="Permanent link">¶</a></h3>
 <p>Ein Rahmen, dessen Kinder übereinander gezeichnet werden: ein Hintergrund
 und das, was darüber gelesen wird.</p>
-<div class="language-json highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="p">{</span>
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"layers"</span><span class="p">,</span>
-</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">  </span><span class="nt">"ratio"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3:1"</span><span class="p">,</span>
-</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="w">  </span><span class="nt">"layers"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"anchor"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fill"</span><span class="p">,</span><span class="w"> </span><span class="nt">"child"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"video"</span><span class="p">,</span><span class="w"> </span><span class="nt">"src"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sky/clear-day.mp4"</span><span class="p">,</span><span class="w"> </span><span class="nt">"poster"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sky/clear-day.jpg"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
-</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"anchor"</span><span class="p">:</span><span class="w"> </span><span class="s2">"top-end"</span><span class="p">,</span><span class="w"> </span><span class="nt">"child"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"image"</span><span class="p">,</span><span class="w"> </span><span class="nt">"src"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sun.png"</span><span class="p">,</span><span class="w"> </span><span class="nt">"alt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Sun"</span><span class="p">,</span><span class="w"> </span><span class="nt">"size"</span><span class="p">:</span><span class="w"> </span><span class="s2">"lg"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
-</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"anchor"</span><span class="p">:</span><span class="w"> </span><span class="s2">"start"</span><span class="p">,</span><span class="w"> </span><span class="nt">"child"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"text"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"7 °C"</span><span class="p">,</span><span class="w"> </span><span class="nt">"size"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xl"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
-</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="w">  </span><span class="p">]</span>
-</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="p">}</span>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="p">{</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"layers"</span><span class="p">,</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">  </span><span class="nt">"ratio"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3:1"</span><span class="p">,</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="w">  </span><span class="nt">"layers"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"anchor"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fill"</span><span class="p">,</span><span class="w"> </span><span class="nt">"child"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"video"</span><span class="p">,</span><span class="w"> </span><span class="nt">"src"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sky/clear-day.mp4"</span><span class="p">,</span><span class="w"> </span><span class="nt">"poster"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sky/clear-day.jpg"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"anchor"</span><span class="p">:</span><span class="w"> </span><span class="s2">"top-end"</span><span class="p">,</span><span class="w"> </span><span class="nt">"child"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"image"</span><span class="p">,</span><span class="w"> </span><span class="nt">"src"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sun.png"</span><span class="p">,</span><span class="w"> </span><span class="nt">"alt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Sun"</span><span class="p">,</span><span class="w"> </span><span class="nt">"size"</span><span class="p">:</span><span class="w"> </span><span class="s2">"lg"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"anchor"</span><span class="p">:</span><span class="w"> </span><span class="s2">"start"</span><span class="p">,</span><span class="w"> </span><span class="nt">"child"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"text"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"7 °C"</span><span class="p">,</span><span class="w"> </span><span class="nt">"size"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xl"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a><span class="w">  </span><span class="p">]</span>
+</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a><span class="p">}</span>
 </span></code></pre></div>
 <table>
 <thead>
@@ -4304,7 +4384,7 @@ und das, was darüber gelesen wird.</p>
 <tbody>
 <tr>
 <td><code>ratio</code></td>
-<td>Die Form des Rahmens: <code>16:9</code> (der Standard), <code>21:9</code>, <code>32:9</code>, <code>4:3</code>, <code>3:1</code> oder <code>1:1</code>. Seine Breite ist die der Fläche.</td>
+<td>Die Form des Rahmens: <code>16:9</code> (der Standard), <code>21:9</code>, <code>32:9</code>, <code>4:3</code>, <code>3:1</code> oder <code>1:1</code>. Seine Breite ist die der Fläche. In <code>home.section</code> nimmt der Rahmen die Höhe, die die Startseite jedem Plugin dort gibt, auch einem Webmodul, und das Seitenverhältnis gilt nicht.</td>
 </tr>
 <tr>
 <td><code>layers</code></td>
@@ -4316,17 +4396,19 @@ und das, was darüber gelesen wird.</p>
 </tr>
 <tr>
 <td><code>layers[].child</code></td>
-<td>Ein Knoten: <code>text</code>, <code>image</code>, <code>video</code>, <code>kv</code>, <code>statBar</code>, <code>link</code> oder <code>button</code>.</td>
+<td>Ein Knoten: <code>text</code>, <code>image</code>, <code>video</code>, <code>overlay</code>, <code>kv</code>, <code>statBar</code>, <code>link</code> oder <code>button</code>.</td>
 </tr>
 </tbody>
 </table>
+<p>Ebenen mit demselben Anker stehen untereinander, in ihrer Reihenfolge: eine
+Temperatur mit der Stadt darunter sind zwei <code>top-end</code>-Ebenen.</p>
 <p>Es gibt keine Koordinaten: Ein Anker nennt eine Ecke, eine Kante oder die
 Mitte, und die App hält einen Rand ein. Text über einem Bild wird hell mit
 einem Schatten gezeichnet, unabhängig vom Theme; halten Sie das Bild darunter
 also dunkel genug, damit er lesbar bleibt.</p>
 <h3 id="input">input<a class="headerlink" href="#input" title="Permanent link">¶</a></h3>
 <p>Ein Textfeld, dessen Wert an das Plugin geschickt wird.</p>
-<div class="language-json highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"input"</span><span class="p">,</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"q"</span><span class="p">,</span><span class="w"> </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Change city"</span><span class="p">,</span><span class="w"> </span><span class="nt">"placeholder"</span><span class="p">:</span><span class="w"> </span><span class="s2">"City name"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span><span class="w"> </span><span class="nt">"submit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Search"</span><span class="p">,</span><span class="w"> </span><span class="nt">"action"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"invoke"</span><span class="p">,</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"search"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"input"</span><span class="p">,</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"q"</span><span class="p">,</span><span class="w"> </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Change city"</span><span class="p">,</span><span class="w"> </span><span class="nt">"placeholder"</span><span class="p">:</span><span class="w"> </span><span class="s2">"City name"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span><span class="w"> </span><span class="nt">"submit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Search"</span><span class="p">,</span><span class="w"> </span><span class="nt">"action"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"invoke"</span><span class="p">,</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"search"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
 </span></code></pre></div>
 <table>
 <thead>
@@ -4366,13 +4448,13 @@ dem neuen Dokument, in dem der <code>value</code> des Feldes auf das Gesuchte ge
 ist, und den Ergebnissen darunter.</p>
 <h3 id="options">options<a class="headerlink" href="#options" title="Permanent link">¶</a></h3>
 <p>Eine Liste, in der der Zuschauer eine Zeile auswählt.</p>
-<div class="language-json highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="p">{</span>
-</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"options"</span><span class="p">,</span>
-</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">  </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Choose a city"</span><span class="p">,</span>
-</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="w">  </span><span class="nt">"items"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Springfield"</span><span class="p">,</span><span class="w"> </span><span class="nt">"detail"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Illinois, United States"</span><span class="p">,</span><span class="w"> </span><span class="nt">"selected"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nt">"action"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"invoke"</span><span class="p">,</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"city"</span><span class="p">,</span><span class="w"> </span><span class="nt">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"lat"</span><span class="p">:</span><span class="w"> </span><span class="s2">"39.80172"</span><span class="p">,</span><span class="w"> </span><span class="nt">"lon"</span><span class="p">:</span><span class="w"> </span><span class="s2">"-89.64371"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
-</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="w">  </span><span class="p">]</span>
-</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="p">}</span>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="p">{</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"options"</span><span class="p">,</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="w">  </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Choose a city"</span><span class="p">,</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="w">  </span><span class="nt">"items"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Springfield"</span><span class="p">,</span><span class="w"> </span><span class="nt">"detail"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Illinois, United States"</span><span class="p">,</span><span class="w"> </span><span class="nt">"selected"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nt">"action"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"invoke"</span><span class="p">,</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"city"</span><span class="p">,</span><span class="w"> </span><span class="nt">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"lat"</span><span class="p">:</span><span class="w"> </span><span class="s2">"39.80172"</span><span class="p">,</span><span class="w"> </span><span class="nt">"lon"</span><span class="p">:</span><span class="w"> </span><span class="s2">"-89.64371"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="w">  </span><span class="p">]</span>
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="p">}</span>
 </span></code></pre></div>
 <table>
 <thead>
@@ -4407,7 +4489,7 @@ ist, und den Ergebnissen darunter.</p>
 <h2 id="pictures">Bilder<a class="headerlink" href="#pictures" title="Permanent link">¶</a></h2>
 <p>Ein <code>image</code> und ein <code>video</code> nennen eine <strong>Datei des Plugins</strong>, durch ihren
 Pfad unter dem <code>web_root</code> des Plugins:</p>
-<div class="language-yaml highlight"><span class="filename">plugin.yaml</span><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="nt">web_root</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">assets</span><span class="w">          </span><span class="c1"># assets/sky/clear-day.mp4 ist "sky/clear-day.mp4"</span>
+<div class="language-yaml highlight"><span class="filename">plugin.yaml</span><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="nt">web_root</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">assets</span><span class="w">          </span><span class="c1"># assets/sky/clear-day.mp4 ist "sky/clear-day.mp4"</span>
 </span></code></pre></div>
 <ul>
 <li>Ein Pfad besteht aus Namen aus Buchstaben, Ziffern und <code>. _ -</code>, getrennt
@@ -4521,12 +4603,12 @@ und jeder Client folgt denselben Regeln für das, was er nicht kennt:</p>
 </ul>
 <p>Mit <code>fallback</code> nutzt ein Plugin einen neueren Knoten, ohne älteren Clients
 eine Lücke zu hinterlassen:</p>
-<div class="language-json highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"gauge"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nt">"max"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nt">"fallback"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"text"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Score: 2 / 2"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"gauge"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nt">"max"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nt">"fallback"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"text"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Score: 2 / 2"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
 </span></code></pre></div>
 <p>Ein Client, der <code>gauge</code> kennt, zeichnet ihn; jeder andere zeichnet den Text.
 Ein Fallback kann selbst einen Fallback tragen.</p>
-<p><code>image</code>, <code>video</code>, <code>layers</code>, <code>input</code>, <code>options</code> und die <code>size</code> eines Textes
-sind nach der ersten Veröffentlichung zu Version 1 hinzugekommen. Eine App
+<p><code>image</code>, <code>video</code>, <code>overlay</code>, <code>layers</code>, <code>input</code>, <code>options</code>, <code>size</code> und <code>weight</code> eines
+Textes sowie auf einem Anker gestapelte Ebenen sind nach der ersten Veröffentlichung zu Version 1 hinzugekommen. Eine App
 aus der Zeit davor folgt den Regeln oben: Geben Sie jedem dieser Knoten einen
 <code>fallback</code>, wenn die Fläche an dieser Stelle trotzdem etwas sagen muss (die
 Zahlen eines <code>layers</code>-Rahmens als <code>panel</code>, ein <code>video</code> als sein Standbild
@@ -4573,7 +4655,7 @@ angibt, wird vom Server abgelehnt und von keinem Client gezeichnet.</p>
 Abhängigkeit, und läuft daher unter jedem Test-Runner ohne Server. Um zu
 sehen, was der Server aus einem Dokument macht, installieren Sie das Plugin
 und lesen Sie, was ein Client erhält:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>curl<span class="w"> </span>-s<span class="w"> </span><span class="s2">"</span><span class="nv">$SERVER</span><span class="s2">/api/v1/plugins/</span><span class="nv">$PLUGIN_ID</span><span class="s2">/sdui/home.section"</span><span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$TOKEN</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>jq
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>curl<span class="w"> </span>-s<span class="w"> </span><span class="s2">"</span><span class="nv">$SERVER</span><span class="s2">/api/v1/plugins/</span><span class="nv">$PLUGIN_ID</span><span class="s2">/sdui/home.section"</span><span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$TOKEN</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>jq
 </span></code></pre></div>
 <p>Die <a href="../../api/native-ui-client/#conformance-vectors">Konformitätsvektoren</a>
 führen Fall für Fall auf, was die Validierung mit einem Dokument macht.</p>

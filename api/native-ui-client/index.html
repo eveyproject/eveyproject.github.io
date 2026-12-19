@@ -10,7 +10,7 @@
         <link rel="canonical" href="https://eveyproject.org/api/native-ui-client/">
       
       
-        <link rel="prev" href="../playback-client/">
+        <link rel="prev" href="../web-push/">
       
       
         <link rel="next" href="../public/">
@@ -2690,6 +2690,8 @@
       
         
       
+        
+      
     
     
     
@@ -2762,6 +2764,34 @@
     
   
     Writing a playback client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../web-push/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web Push
   
 
     
@@ -3804,7 +3834,7 @@ next one finds.</p>
 </tr>
 <tr>
 <td><code>text</code></td>
-<td><code>value</code>: text. <code>tone</code>. <code>size</code>: <code>sm</code>, <code>md</code>, <code>lg</code> or <code>xl</code>.</td>
+<td><code>value</code>: text. <code>tone</code>. <code>size</code>: <code>sm</code>, <code>md</code>, <code>lg</code> or <code>xl</code>. <code>weight</code>: <code>regular</code> or <code>bold</code>.</td>
 </tr>
 <tr>
 <td><code>kv</code></td>
@@ -3835,8 +3865,12 @@ next one finds.</p>
 <td><code>src</code>: a picture's path, an MP4. <code>poster</code>: a picture's path or empty. <code>alt</code>: text. <code>rev</code>.</td>
 </tr>
 <tr>
+<td><code>overlay</code></td>
+<td><code>src</code>: a picture's path, an MP4. <code>blend</code>: <code>screen</code>. <code>rev</code>.</td>
+</tr>
+<tr>
 <td><code>layers</code></td>
-<td><code>ratio</code>: <code>16:9</code>, <code>21:9</code>, <code>32:9</code>, <code>4:3</code>, <code>3:1</code> or <code>1:1</code>. <code>layers</code>: list of <code>{anchor, child}</code>, <code>child</code> one node.</td>
+<td><code>ratio</code>: <code>16:9</code>, <code>21:9</code>, <code>32:9</code>, <code>4:3</code>, <code>3:1</code> or <code>1:1</code>. <code>layers</code>: list of <code>{anchor, child}</code>, <code>child</code> one node. Layers sharing an anchor stand one under the other, in their order.</td>
 </tr>
 <tr>
 <td><code>input</code></td>
@@ -3939,6 +3973,11 @@ next one finds.</p>
   holds every background video from the moment its player screen opens
   until it closes;</li>
 <li>a client that plays no video draws <code>poster</code> as an image, or nothing.</li>
+<li>an <strong><code>overlay</code></strong> is a second loop drawn over the layers before it with
+  the <code>screen</code> blend (black vanishes, light adds), clipped to the frame
+  and blending with nothing outside it. Play and release it like the
+  <code>video</code>, with no poster; outside a <code>layers</code> frame, or in a client
+  that cannot blend, draw nothing. A document holds at most one.</li>
 </ul>
 </li>
 <li><strong><code>input</code>.</strong> A single-line text field with its <code>label</code>, <code>placeholder</code>
@@ -4005,7 +4044,7 @@ client may be older than the server it talks to.</p>
 <p>A server only ever serves the version asked for in <code>version</code>. A newer server
 that speaks several versions keeps answering <code>version=1</code> to a client that
 asks for it.</p>
-<p>Version 1 grew this way once already: <code>image</code>, <code>video</code>, <code>layers</code>, <code>input</code>,
+<p>Version 1 grew this way once already: <code>image</code>, <code>video</code>, <code>overlay</code>, <code>layers</code>, <code>input</code>,
 <code>options</code> and the <code>size</code> of a text were added after its first release. A
 client written against the seven first node types draws their <code>fallback</code>,
 or skips them, and stays correct.</p>
@@ -4102,7 +4141,7 @@ rate limit: cmd/evey/http.go - pluginSduiRL
       <nav class="md-footer__inner md-grid" aria-label="Footer">
         
           
-          <a href="../playback-client/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Writing a playback client">
+          <a href="../web-push/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Web Push">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
@@ -4112,7 +4151,7 @@ rate limit: cmd/evey/http.go - pluginSduiRL
                 Previous
               </span>
               <div class="md-ellipsis">
-                Writing a playback client
+                Web Push
               </div>
             </div>
           </a>

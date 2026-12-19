@@ -2779,6 +2779,8 @@
       
         
       
+        
+      
     
     
     
@@ -2848,6 +2850,34 @@
     
   
     Writing a playback client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/web-push/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web Push
   
 
     
@@ -3396,7 +3426,7 @@ as explained in <a href="../how-playback-is-decided/">How playback is decided</a
 <td>Join without an account</td>
 <td><strong>Watch together</strong> on the sign-in page, with the code</td>
 <td>Same</td>
-<td>-</td>
+<td>Same</td>
 </tr>
 </tbody>
 </table>
@@ -3477,7 +3507,7 @@ guest token: internal/adapters/driving/http/syncplay_handler.go - syncplayJoinBy
 guest revoked with the room: internal/app/syncplay/hub.go - revokeGuestTokens
 access and parental: internal/adapters/driving/grpcapi/syncplay_handler.go - requireMediaAccess
 web controls: frontend/apps/web/src/features/syncplay/SyncPlayBar.tsx - onResync, onCatchUp ; frontend/apps/web/src/features/syncplay/useSyncPlay.ts - sendResync, sendCatchUp ; frontend/apps/web/src/routes/_auth/player/$mediaId.lazy.tsx (no sendPlay/sendPause/sendSeek from the video player)
-mobile and TV controls: frontend/apps/mobile/app/(auth)/player/[id].tsx (sendPlay, sendPause, sendSeek) ; frontend/apps/tv/app/(auth)/player/[id].tsx (sendPlay, sendPause only) ; frontend/apps/tv/app/(auth)/syncplay/index.tsx (join only) ; frontend/apps/tv/app/(auth)/(tabs)/settings.tsx (Watch together section)
+mobile and TV controls: frontend/apps/mobile/app/(auth)/player/[id].tsx (sendPlay, sendPause, sendSeek) ; frontend/apps/tv/app/(auth)/player/[id].tsx (sendPlay, sendPause only) ; frontend/apps/tv/app/(auth)/syncplay/index.tsx (join only) ; frontend/apps/tv/app/watch-together.tsx and frontend/apps/tv/app/watch/[id].tsx (guest, from frontend/apps/tv/app/login.tsx) ; frontend/apps/tv/app/(auth)/(tabs)/settings.tsx (Watch together section)
 labels: i18n media.syncplay.title, join, joinByCode, resyncAll, catchUp ; auth.login.guestJoinTrigger ; common.nav.syncplay
 viewer steps: i18n player.watchTogether, auth.login.guestJoinTrigger
 -->

@@ -10,7 +10,7 @@
         <link rel="canonical" href="https://eveyproject.org/hi/api/native-ui-client/">
       
       
-        <link rel="prev" href="../playback-client/">
+        <link rel="prev" href="../web-push/">
       
       
         <link rel="next" href="../public/">
@@ -2690,6 +2690,8 @@
       
         
       
+        
+      
     
     
     
@@ -2762,6 +2764,34 @@
     
   
     प्लेबैक क्लाइंट लिखना
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../web-push/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    वेब पुश
   
 
     
@@ -3805,7 +3835,7 @@
 </tr>
 <tr>
 <td><code>text</code></td>
-<td><code>value</code>: टेक्स्ट। <code>tone</code>। <code>size</code>: <code>sm</code>, <code>md</code>, <code>lg</code> या <code>xl</code>।</td>
+<td><code>value</code>: टेक्स्ट। <code>tone</code>। <code>size</code>: <code>sm</code>, <code>md</code>, <code>lg</code> या <code>xl</code>। <code>weight</code>: <code>regular</code> या <code>bold</code>।</td>
 </tr>
 <tr>
 <td><code>kv</code></td>
@@ -3836,8 +3866,12 @@
 <td><code>src</code>: तस्वीर का पथ, एक MP4। <code>poster</code>: तस्वीर का पथ या ख़ाली। <code>alt</code>: टेक्स्ट। <code>rev</code>।</td>
 </tr>
 <tr>
+<td><code>overlay</code></td>
+<td><code>src</code>: तस्वीर का पथ, एक MP4। <code>blend</code>: <code>screen</code>। <code>rev</code>।</td>
+</tr>
+<tr>
 <td><code>layers</code></td>
-<td><code>ratio</code>: <code>16:9</code>, <code>21:9</code>, <code>32:9</code>, <code>4:3</code>, <code>3:1</code> या <code>1:1</code>। <code>layers</code>: <code>{anchor, child}</code> की सूची, <code>child</code> एक नोड।</td>
+<td><code>ratio</code>: <code>16:9</code>, <code>21:9</code>, <code>32:9</code>, <code>4:3</code>, <code>3:1</code> या <code>1:1</code>। <code>layers</code>: <code>{anchor, child}</code> की सूची, <code>child</code> एक नोड। एक ही एंकर वाली लेयर अपने क्रम में एक के नीचे एक रखी जाती हैं।</td>
 </tr>
 <tr>
 <td><code>input</code></td>
@@ -3942,6 +3976,7 @@
   है;</li>
 <li>जो क्लाइंट कोई वीडियो नहीं चलाता वह <code>poster</code> को तस्वीर की तरह बनाता
   है, या कुछ नहीं।</li>
+<li><strong><code>overlay</code></strong> एक दूसरा लूप है जो अपने से पहले की परतों के ऊपर <code>screen</code> मिश्रण से बनता है (काला गायब होता है, रोशनी जुड़ती है), फ़्रेम तक काटा हुआ और उसके बाहर कुछ नहीं मिलाता। इसे <code>video</code> की तरह चलाएँ और छोड़ें, बिना पोस्टर के; <code>layers</code> फ़्रेम के बाहर, या ऐसे क्लाइंट में जो मिला नहीं सकता, कुछ न बनाएँ। एक दस्तावेज़ में ज़्यादा से ज़्यादा एक होता है।</li>
 </ul>
 </li>
 <li><strong><code>input</code>।</strong> एक पंक्ति का टेक्स्ट फ़ील्ड, अपने <code>label</code>, <code>placeholder</code> और
@@ -4008,7 +4043,7 @@
 </table>
 <p>सर्वर सिर्फ़ वही संस्करण देता है जो <code>version</code> में माँगा गया है। कई संस्करण
 बोलने वाला नया सर्वर <code>version=1</code> माँगने वाले क्लाइंट को वही देता रहता है।</p>
-<p>संस्करण 1 एक बार इसी तरह बढ़ चुका है: <code>image</code>, <code>video</code>, <code>layers</code>, <code>input</code>,
+<p>संस्करण 1 एक बार इसी तरह बढ़ चुका है: <code>image</code>, <code>video</code>, <code>overlay</code>, <code>layers</code>, <code>input</code>,
 <code>options</code> और टेक्स्ट का <code>size</code> उसकी पहली रिलीज़ के बाद जोड़े गए। पहले सात
 नोड टाइप के हिसाब से लिखा गया क्लाइंट उनका <code>fallback</code> बनाता है, या उन्हें
 छोड़ देता है, और सही बना रहता है।</p>
@@ -4105,7 +4140,7 @@ rate limit: cmd/evey/http.go - pluginSduiRL
       <nav class="md-footer__inner md-grid" aria-label="फुटर">
         
           
-          <a href="../playback-client/" class="md-footer__link md-footer__link--prev" aria-label="पिछला: प्लेबैक क्लाइंट लिखना">
+          <a href="../web-push/" class="md-footer__link md-footer__link--prev" aria-label="पिछला: वेब पुश">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
@@ -4115,7 +4150,7 @@ rate limit: cmd/evey/http.go - pluginSduiRL
                 पिछला
               </span>
               <div class="md-ellipsis">
-                प्लेबैक क्लाइंट लिखना
+                वेब पुश
               </div>
             </div>
           </a>

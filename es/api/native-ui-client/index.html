@@ -10,7 +10,7 @@
         <link rel="canonical" href="https://eveyproject.org/es/api/native-ui-client/">
       
       
-        <link rel="prev" href="../playback-client/">
+        <link rel="prev" href="../web-push/">
       
       
         <link rel="next" href="../public/">
@@ -2690,6 +2690,8 @@
       
         
       
+        
+      
     
     
     
@@ -2762,6 +2764,34 @@
     
   
     Escribir un cliente de reproducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../web-push/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web Push
   
 
     
@@ -3812,7 +3842,7 @@ son:</p>
 </tr>
 <tr>
 <td><code>text</code></td>
-<td><code>value</code>: texto. <code>tone</code>. <code>size</code>: <code>sm</code>, <code>md</code>, <code>lg</code> o <code>xl</code>.</td>
+<td><code>value</code>: texto. <code>tone</code>. <code>size</code>: <code>sm</code>, <code>md</code>, <code>lg</code> o <code>xl</code>. <code>weight</code>: <code>regular</code> o <code>bold</code>.</td>
 </tr>
 <tr>
 <td><code>kv</code></td>
@@ -3843,8 +3873,12 @@ son:</p>
 <td><code>src</code>: la ruta de una imagen, un MP4. <code>poster</code>: la ruta de una imagen o vacío. <code>alt</code>: texto. <code>rev</code>.</td>
 </tr>
 <tr>
+<td><code>overlay</code></td>
+<td><code>src</code>: la ruta de una imagen, un MP4. <code>blend</code>: <code>screen</code>. <code>rev</code>.</td>
+</tr>
+<tr>
 <td><code>layers</code></td>
-<td><code>ratio</code>: <code>16:9</code>, <code>21:9</code>, <code>32:9</code>, <code>4:3</code>, <code>3:1</code> o <code>1:1</code>. <code>layers</code>: lista de <code>{anchor, child}</code>, <code>child</code> un nodo.</td>
+<td><code>ratio</code>: <code>16:9</code>, <code>21:9</code>, <code>32:9</code>, <code>4:3</code>, <code>3:1</code> o <code>1:1</code>. <code>layers</code>: lista de <code>{anchor, child}</code>, <code>child</code> un nodo. Las capas que comparten un ancla se colocan una debajo de otra, en su orden.</td>
 </tr>
 <tr>
 <td><code>input</code></td>
@@ -3955,6 +3989,7 @@ son:</p>
   cierra;</li>
 <li>un cliente que no reproduce vídeo dibuja <code>poster</code> como una imagen, o
   nada.</li>
+<li>un <strong><code>overlay</code></strong> es un segundo bucle dibujado sobre las capas que lo preceden con la mezcla <code>screen</code> (el negro desaparece, la luz se suma), recortado al marco y sin mezclar nada fuera de él. Reprodúzcalo y libérelo como el <code>video</code>, sin póster; fuera de un marco <code>layers</code>, o en un cliente que no sabe mezclar, no dibuje nada. Un documento lleva como mucho uno.</li>
 </ul>
 </li>
 <li><strong><code>input</code>.</strong> Un campo de texto de una sola línea con su <code>label</code>, su
@@ -4023,7 +4058,7 @@ habla.</p>
 <p>Un servidor solo sirve la versión pedida en <code>version</code>. Un servidor más
 reciente que hable varias versiones sigue respondiendo <code>version=1</code> a un
 cliente que la pide.</p>
-<p>La versión 1 ya creció así una vez: <code>image</code>, <code>video</code>, <code>layers</code>, <code>input</code>,
+<p>La versión 1 ya creció así una vez: <code>image</code>, <code>video</code>, <code>overlay</code>, <code>layers</code>, <code>input</code>,
 <code>options</code> y el <code>size</code> de un texto se añadieron después de su primera
 publicación. Un cliente escrito para los siete primeros tipos de nodo dibuja
 su <code>fallback</code>, o se los salta, y sigue siendo correcto.</p>
@@ -4121,7 +4156,7 @@ rate limit: cmd/evey/http.go - pluginSduiRL
       <nav class="md-footer__inner md-grid" aria-label="Pie">
         
           
-          <a href="../playback-client/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Escribir un cliente de reproducción">
+          <a href="../web-push/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Web Push">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
@@ -4131,7 +4166,7 @@ rate limit: cmd/evey/http.go - pluginSduiRL
                 Anterior
               </span>
               <div class="md-ellipsis">
-                Escribir un cliente de reproducción
+                Web Push
               </div>
             </div>
           </a>
